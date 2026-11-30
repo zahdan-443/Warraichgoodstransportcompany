@@ -146,7 +146,12 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
   };
 
   const areaServed = [
-    ...MASTER_CITIES.map((city) => ({ '@type': 'City', name: city.nameEnglish })),
+    { '@type': 'AdministrativeArea', name: 'Tehsil Samundri, District Faisalabad' },
+    { '@type': 'City', name: 'Samundri' },
+    { '@type': 'City', name: 'Faisalabad' },
+    ...MASTER_CITIES.filter(
+      (city) => city.id !== 'samundri' && city.id !== 'faisalabad'
+    ).map((city) => ({ '@type': 'City', name: city.nameEnglish })),
     { '@type': 'Country', name: 'Pakistan' },
   ];
 
@@ -246,6 +251,8 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     contactPoint,
     areaServed,
     knowsAbout: [
+      'Goods Transport in Samundri',
+      'Commercial Trucking in Samundri & District Faisalabad',
       'Full Truckload (FTL) Freight Transport',
       'Home Shifting & Household Furniture Relocation',
       'Office Relocation',
@@ -267,7 +274,7 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
       'Warraich Goods Transport Samundri',
     ],
     disambiguatingDescription:
-      'Commercial Goods Transport, Full Truckload (FTL) Freight, Home Shifting & Office Relocation Company',
+      'Goods Transport Company & Commercial Trucking in Samundri, District Faisalabad — Full Truckload (FTL) Freight, Home Shifting & Office Relocation',
     url: `${BASE_SITE_URL}/`,
     logo: { '@id': logoId },
     image: [
@@ -283,8 +290,19 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     founder: { '@id': personId },
     employee: { '@id': personId },
     description:
-      'Warraich Goods Transport Company provides home shifting, office relocation, and inter-city goods transport across Pakistan, serving since 2008. Office at Okara Bypass, Near 466 Chowk, Samundri, District Faisalabad.',
+      'Warraich Goods Transport Company provides commercial goods transport in Samundri & District Faisalabad, home shifting, office relocation, and inter-city FTL freight across Pakistan since 2008. Head office at Okara Bypass, Near 466 Chowk, Samundri.',
     address: postalAddress,
+    location: {
+      '@type': 'Place',
+      name: 'Warraich Goods Transport Company — Okara Bypass, Near 466 Chowk, Samundri',
+      address: postalAddress,
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 31.0638,
+        longitude: 72.9522,
+      },
+      hasMap: GOOGLE_MAPS_URL,
+    },
     geo: {
       '@type': 'GeoCoordinates',
       latitude: 31.0638,
@@ -298,7 +316,7 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     priceRange: 'PKR',
     currenciesAccepted: 'PKR',
     paymentAccepted: 'Cash, Bank Transfer',
-    openingHours: 'Mo-Su 00:00-23:59',
+    openingHours: 'Mo-Su 09:00-18:00',
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -311,8 +329,8 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
           'Saturday',
           'Sunday',
         ],
-        opens: '00:00',
-        closes: '23:59',
+        opens: '09:00',
+        closes: '18:00',
       },
     ],
     areaServed,
@@ -342,8 +360,20 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Transport & Shifting Services',
+      name: 'Goods Transport, Trucking & Shifting Services',
       itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Goods Transport in Samundri & District Faisalabad',
+            serviceType: 'Commercial Goods Transport & Trucking Service',
+            description:
+              'Direct full truckload goods transport dispatched from Okara Bypass, Near 466 Chowk, Samundri across Faisalabad and all cities in Pakistan.',
+            provider: { '@id': businessId },
+            areaServed: ['Samundri', 'Faisalabad', 'Pakistan'],
+          },
+        },
         {
           '@type': 'Offer',
           itemOffered: {

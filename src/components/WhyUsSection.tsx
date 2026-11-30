@@ -38,9 +38,9 @@ export const WhyUsSection: React.FC = () => {
     },
     {
       id: 'dispatch',
-      titleEn: '24/7 Truck Booking',
-      titleUr: '24/7 نان اسٹاپ روانگی',
-      descEn: 'Call anytime for quick truck booking and direct phone contact with the driver.',
+      titleEn: 'Direct Truck Booking',
+      titleUr: 'تیز رفتار ٹرک بکنگ',
+      descEn: 'Quick truck booking for local and inter-city routes with direct driver phone contact.',
       descUr: 'ڈرائیور کا ذاتی رابطہ اور موٹروے پر نان اسٹاپ سفر، بروقت اور محفوظ ترسیل۔',
       to: '/booking',
       image: './images/why-24-7-truck-booking.webp',

@@ -88,24 +88,34 @@ export const HomeSeoAuthoritySection: React.FC = () => {
             <div className={isUrdu ? 'font-urdu' : 'font-sans'}>
               <h3 className="text-lg font-bold text-slate-950">
                 {isUrdu
-                  ? 'اہم تجارتی روٹس اور واپسی لوڈ گائیڈز'
-                  : 'Primary Freight Corridors & Backhaul Route Guides'}
+                  ? 'سمندری سے اہم دو طرفہ تجارتی روٹس اور بیک ہال گائیڈز'
+                  : 'Primary Two-Way Corridors & Samundri Dispatch Guides'}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                 {isUrdu
-                  ? 'ہر روٹ کے ہائی وے سفر، متوقع وقت اور کرایہ کی تفصیلات دیکھیں'
-                  : 'Explore dedicated highway routes, transit estimates, and truck options for key cities.'}
+                  ? 'سمندری 466 چوک دفتر سے روانگی اور واپسی لوڈ کے تمام روٹس کی تفصیلات دیکھیں'
+                  : 'Explore outbound & return highway routes dispatched from Okara Bypass, Near 466 Chowk, Samundri.'}
               </p>
             </div>
-            <Link
-              to="/service-areas"
-              className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-600 whitespace-nowrap shrink-0 ${
-                isUrdu ? 'font-urdu' : 'font-sans'
-              }`}
-            >
-              <span>{isUrdu ? 'تمام 42+ شہر دیکھیں' : 'View all 42+ cities'}</span>
-              <ArrowRight className={`w-4 h-4 ${isUrdu ? 'rotate-180' : ''}`} />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <Link
+                to="/about"
+                className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-700 hover:text-amber-600 whitespace-nowrap shrink-0 ${
+                  isUrdu ? 'font-urdu' : 'font-sans'
+                }`}
+              >
+                <span>{isUrdu ? 'سمندری دفتر و میپ لوکیشن' : 'Samundri office & map'}</span>
+              </Link>
+              <Link
+                to="/service-areas"
+                className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-600 whitespace-nowrap shrink-0 ${
+                  isUrdu ? 'font-urdu' : 'font-sans'
+                }`}
+              >
+                <span>{isUrdu ? 'تمام 42+ شہر دیکھیں' : 'View all 42+ cities'}</span>
+                <ArrowRight className={`w-4 h-4 ${isUrdu ? 'rotate-180' : ''}`} />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">

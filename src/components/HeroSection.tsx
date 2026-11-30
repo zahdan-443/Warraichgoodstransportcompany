@@ -93,7 +93,7 @@ export const HeroSection: React.FC = () => {
           <div className="hero-stagger-3">
             <p className={`text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-3xl mx-auto ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               {isUrdu
-                ? 'گھریلو سامان شفٹنگ، دفتری منتقلی اور کمرشل مال برداری کے لیے مزدا ٹرک، شہزور پک اپ اور ہیوی ٹرکس کی 24/7 تیز رفتار بکنگ۔ محفوظ ہینڈلنگ، کمپیوٹرائزڈ بلٹی اور مناسب ترین ریٹ۔'
+                ? 'گھریلو سامان شفٹنگ، دفتری منتقلی اور کمرشل مال برداری کے لیے مزدا ٹرک، شہزور پک اپ اور ہیوی ٹرکس کی تیز رفتار بکنگ۔ محفوظ ہینڈلنگ، کمپیوٹرائزڈ بلٹی اور مناسب ترین ریٹ۔'
                 : 'Dedicated Shahzore pickups, Mazda 6-wheelers, Sample trucks, and Bedford haulers booked strictly for your load. Fair upfront rates, computer scale slips, and written bilty.'}
             </p>
           </div>
@@ -127,7 +127,7 @@ export const HeroSection: React.FC = () => {
             </a>
           </div>
 
-          {/* Real Facts Stats Row with CountUp (18+ Years, 4 Fleet Truck Types, 24/7 Booking & Support) */}
+          {/* Real Facts Stats Row with CountUp (18+ Years, 4 Fleet Truck Types, 42+ Cities Nationwide) */}
           <div className="pt-8 sm:pt-10 max-w-3xl mx-auto border-t border-slate-800/80">
             <div className="grid grid-cols-3 gap-2 sm:gap-6 text-center items-center">
               
@@ -159,13 +159,13 @@ export const HeroSection: React.FC = () => {
                 </span>
               </div>
 
-              {/* Stat 3: 24/7 | Booking & Support */}
+              {/* Stat 3: 42+ | Cities Nationwide */}
               <div className="space-y-1">
                 <span className="text-2xl sm:text-3xl lg:text-4xl font-black font-mono tabular-nums text-emerald-400 block tracking-tight">
-                  <CountUp end={24} start={0} suffix="/7" duration={600} />
+                  <CountUp end={42} start={1} suffix="+" duration={600} />
                 </span>
                 <span className={`text-xs sm:text-sm font-bold text-white block ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                  {isUrdu ? 'بکنگ و سپورٹ' : 'Booking & Support'}
+                  {isUrdu ? 'پاکستان بھر کے شہر' : 'Cities Nationwide'}
                 </span>
               </div>
 

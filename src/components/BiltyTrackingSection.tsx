@@ -516,8 +516,8 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   </p>
                   <p className="text-xs text-slate-100 leading-relaxed font-urdu drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
                     {language === 'ur'
-                      ? 'گاڑی لوڈ ہو کر روانہ ہوتے ہی گاہک کو ڈرائیور کا موبائل نمبر فراہم کیا جاتا ہے تاکہ سفر کے دوران کسی بھی وقت براہ راست بات کی جا سکے۔'
-                      : 'Once the truck is loaded, you get the driver’s mobile number so you can call directly anytime during the trip.'}
+                      ? 'گاڑی لوڈ ہو کر روانہ ہوتے ہی گاہک کو ڈرائیور کا موبائل نمبر فراہم کیا جاتا ہے تاکہ سفر کے دوران براہ راست بات کی جا سکے۔'
+                      : 'Once the truck is loaded, you get the driver’s mobile number so you can call directly during the trip.'}
                   </p>
                 </div>
               </div>

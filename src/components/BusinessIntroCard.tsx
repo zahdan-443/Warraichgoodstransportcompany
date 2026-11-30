@@ -11,7 +11,6 @@ import {
   UserCheck, 
   Clock, 
   Download, 
-  Award,
   ExternalLink,
   MessageCircle
 } from 'lucide-react';
@@ -20,6 +19,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { useInView } from '../hooks/useMotion';
 import { CountUp } from './MotionPrimitives';
+import { SamundriLocationPanel } from './SamundriLocationPanel';
 
 const HOME_PREVIEW_CITY_IDS = [
   'samundri',
@@ -59,11 +59,12 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
         
         {/* Section Heading */}
         <div data-reveal="" className={`text-center max-w-3xl mx-auto mb-8 sm:mb-12 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-          <div className="inline-flex items-center gap-2 bg-amber-50 text-amber-900 border border-amber-200 px-3.5 py-1 rounded-full text-xs font-bold mb-3 shadow-sm">
-            <Award className="w-4 h-4 text-amber-700" />
-            <span>{isUrdu ? 'کمپنی کی معلومات و رابطہ کوائف' : 'Official Company Information'}</span>
-          </div>
-          <HeadingTag className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight">
+          <p className="text-xs font-semibold tracking-wide text-amber-700 mb-2">
+            {isUrdu
+              ? 'کمپنی کی معلومات و رابطہ کوائف · سمندری، ضلع فیصل آباد'
+              : 'Official Company Information · Samundri, District Faisalabad'}
+          </p>
+          <HeadingTag className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight text-balance">
             {isUrdu ? 'کمپنی کا تعارف، دفتر کا پتہ اور رابطہ' : 'Company Information & Office Address'}
           </HeadingTag>
           <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -166,7 +167,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                   </div>
                   <p className={`text-xs sm:text-[13px] text-slate-700 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     {isUrdu 
-                      ? 'ہم پورے پاکستان کے لیے محفوظ اور بروقت مال برداری اور شفٹنگ کی خدمات فراہم کرتے ہیں۔ مناسب ریٹ اور بہترین سروس ہماری پہچان ہے۔ وڑائچ گڈز ٹرانسپورٹ کمپنی گھر کی شفٹنگ، دفتری منتقلی، کمرشل مال برداری اور 24/7 تیز رفتار گاڑی بکنگ کی قابل اعتماد سہولت فراہم کرتی ہے۔'
+                      ? 'ہم پورے پاکستان کے لیے محفوظ اور بروقت مال برداری اور شفٹنگ کی خدمات فراہم کرتے ہیں۔ مناسب ریٹ اور بہترین سروس ہماری پہچان ہے۔ وڑائچ گڈز ٹرانسپورٹ کمپنی گھر کی شفٹنگ، دفتری منتقلی، کمرشل مال برداری اور تیز رفتار گاڑی بکنگ کی قابل اعتماد سہولت فراہم کرتی ہے۔'
                       : 'Warraich Goods Transport Company handles home shifting, office relocation, and local or inter-city freight across Pakistan. Whether you are moving household furniture or sending commercial stock to another city, we arrange the right truck quickly with careful handling, clear bilty records, and fair rates.'}
                   </p>
                 </div>
@@ -263,10 +264,9 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
             <div id="branches" className="pt-8 border-t border-slate-200 scroll-mt-24">
               
               <div className="text-center sm:text-start mb-6">
-                <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-full text-xs font-bold mb-2.5">
-                  <MapPin className="w-3.5 h-3.5 text-amber-700" />
-                  <span>{isUrdu ? 'ملک گیر سروس نیٹ ورک' : 'Nationwide Service Network'}</span>
-                </div>
+                <p className={`text-xs font-semibold text-amber-700 mb-1 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                  {isUrdu ? 'ملک گیر سروس نیٹ ورک · 42+ شہر' : 'Nationwide Service Network · 42+ Cities'}
+                </p>
                 <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-950 font-urdu tracking-tight">
                   {isUrdu ? 'ہمارے سروس علاقے' : 'Our Service Areas'}
                 </h2>
@@ -332,7 +332,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
             </div>
 
             {/* 4. Office Address & Single Written Contact Details */}
-            <div className="mt-6 bg-slate-900 text-white rounded-lg p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className={`mt-6 bg-slate-900 text-white rounded-lg p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 ${headingAs === 'h1' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-5`}>
               {/* Office Address */}
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center flex-shrink-0">
@@ -405,21 +405,25 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                 </div>
               </div>
 
-              {/* Operating Hours */}
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center flex-shrink-0">
-                  <Clock className="w-5 h-5 text-amber-400" />
+              {/* Office Hours (Shown on About Page Only) */}
+              {headingAs === 'h1' && (
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center flex-shrink-0">
+                    <Clock className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <div>
+                    <span className={`text-[11px] text-slate-400 uppercase tracking-wider block ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
+                      {isUrdu ? 'دفتری اوقات' : 'Office Hours'}
+                    </span>
+                    <p className={`text-xs sm:text-sm font-bold text-slate-100 mt-0.5 tabular-nums ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                      {isUrdu ? COMPANY_INFO.officeHoursUrdu : COMPANY_INFO.officeHoursEnglish}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <span className={`text-[11px] text-slate-400 uppercase tracking-wider block ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
-                    {isUrdu ? 'ورکنگ اوقات' : 'Operating Hours'}
-                  </span>
-                  <p className={`text-xs sm:text-sm font-bold text-emerald-400 mt-0.5 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                    {isUrdu ? '24/7 سروس دستیاب' : '24/7 Round-the-Clock'}
-                  </p>
-                </div>
-              </div>
+              )}
             </div>
+
+            {headingAs === 'h1' && <SamundriLocationPanel />}
 
           </div>
 

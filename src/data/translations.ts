@@ -33,15 +33,15 @@ export const TRANSLATIONS = {
         trucksVal: 'مزدا، شہزور و ہیوی ٹرکس',
         coverage: 'روٹ نیٹ ورک',
         coverageVal: 'پورے پاکستان میں سروس',
-        support: 'سروس و رابطہ',
-        supportVal: '24 گھنٹے دستیاب',
+        support: 'دفتری اوقات',
+        supportVal: 'صبح 9 تا شام 6 (پیر تا اتوار)',
       },
       trustCounters: [
         {
           num: '18+ سال',
           badge: 'قیام',
           title: '2008 سے خدمت میں',
-          sub: '24/7 ملک گیر سروس نیٹ ورک',
+          sub: 'ملک گیر سروس نیٹ ورک',
         },
         {
           num: '100%',
@@ -56,10 +56,10 @@ export const TRANSLATIONS = {
           sub: 'مزدا، شہزور اور ہیوی ٹرکس',
         },
         {
-          num: '24/7',
-          badge: 'دستیابی',
-          title: 'آن کال و واٹس ایپ',
-          sub: 'پورے پاکستان میں سروس',
+          num: '42+',
+          badge: 'کوریج',
+          title: 'پاکستان بھر کے شہر',
+          sub: 'پنجاب و دیگر صوبوں میں سروس',
         },
       ],
     },
@@ -67,7 +67,7 @@ export const TRANSLATIONS = {
     fleet: {
       badge: 'ہماری گاڑیاں (فلیٹ)',
       title: 'کمرشل ٹرک، شہزور اور ہیوی ہالر فلیٹ',
-      subtitle: 'گھر کی شفٹنگ، دفتری منتقلی اور کمرشل مال برداری کے لیے شہزور پک اپ، مزدا 6 وہیلر، سیمپل اور بیڈفورڈ ٹرکس 24 گھنٹے دستیاب ہیں۔',
+      subtitle: 'گھر کی شفٹنگ، دفتری منتقلی اور کمرشل مال برداری کے لیے شہزور پک اپ، مزدا 6 وہیلر، سیمپل اور بیڈفورڈ ٹرکس دستیاب ہیں۔',
       capacityLabel: 'وزن کی گنجائش:',
       dimensionsLabel: 'باڈی کا سائز:',
       idealForLabel: 'کس کام کے لیے بہترین ہے:',
@@ -198,8 +198,8 @@ export const TRANSLATIONS = {
         trucksVal: 'Mazda, Shahzore & Heavy Trucks',
         coverage: 'Routes',
         coverageVal: 'All Cities in Pakistan',
-        support: 'Working Hours',
-        supportVal: 'Open 24/7',
+        support: 'Office Hours',
+        supportVal: 'Mon–Sun: 9 AM – 6 PM',
       },
       trustCounters: [
         {
@@ -221,10 +221,10 @@ export const TRANSLATIONS = {
           sub: 'Shahzore, Mazda & Heavy Haulers',
         },
         {
-          num: '24/7',
-          badge: 'BOOKING',
-          title: 'Always Available',
-          sub: 'Call or WhatsApp anytime',
+          num: '42+',
+          badge: 'COVERAGE',
+          title: 'Cities Nationwide',
+          sub: 'Across Punjab & All Pakistan',
         },
       ],
     },

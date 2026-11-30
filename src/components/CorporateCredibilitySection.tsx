@@ -539,15 +539,11 @@ export const CorporateCredibilitySection: React.FC = () => {
                       {isUrdu ? 'پنجاب، سندھ، خیبر پختونخوا، بلوچستان اور ملک بھر کے تمام کمرشل و انڈسٹریل روٹس' : 'Punjab, Sindh, KPK, Balochistan & all major commercial routes nationwide'}
                     </span>
                   </div>
-                  <div className="py-1 border-b border-slate-100">
+                  <div className="py-1">
                     <span className="text-slate-500 block mb-0.5">{isUrdu ? 'بکنگ کا طریقہ کار:' : 'Booking Mode:'}</span>
                     <span className="font-semibold text-slate-900 block font-urdu">
-                      {isUrdu ? '24 گھنٹے ڈائریکٹ فلیٹ ڈسپیچ و آن لائن کرایہ انکوائری' : '24/7 Direct Fleet Dispatch & Online Rate Inquiry'}
+                      {isUrdu ? 'ڈائریکٹ فلیٹ ڈسپیچ و آن لائن کرایہ انکوائری' : 'Direct Fleet Dispatch & Online Rate Inquiry'}
                     </span>
-                  </div>
-                  <div className="flex justify-between py-1">
-                    <span className="text-slate-500">{isUrdu ? 'آپریشنل اوقات:' : 'Operating Hours:'}</span>
-                    <span className="font-bold text-slate-900">24/7 Round the Clock (7 Days)</span>
                   </div>
                 </div>
 

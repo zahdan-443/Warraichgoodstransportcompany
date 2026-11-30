@@ -77,7 +77,7 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
       titleEnglish: 'Industrial Cargo & Machinery (Dedicated FTL)',
       badgeUrdu: 'کمرشل مال برداری و تیز رفتار گاڑی بکنگ',
       badgeEnglish: 'Commercial Freight & Fast Booking',
-      descriptionUrdu: 'صنعتی مشینیں، موٹرز، جنریٹرز، کیمیکل کے ڈرمز، پیویسی پائپ اور فیکٹری خام مال۔ ملک بھر کے صنعتی علاقوں کے لیے 24/7 تیز رفتار فل ٹرک بکنگ۔',
+      descriptionUrdu: 'صنعتی مشینیں، موٹرز، جنریٹرز، کیمیکل کے ڈرمز، پیویسی پائپ اور فیکٹری خام مال۔ ملک بھر کے صنعتی علاقوں کے لیے تیز رفتار فل ٹرک بکنگ۔',
       descriptionEnglish: 'Direct truck booking for factory machines, heavy generators, chemical drums, PVC pipes, hardware, and raw supplies across Pakistan.',
       detailsUrdu: [
         'ہیوی کرین لوڈنگ و ان لوڈنگ کے لیے اوپن باڈی گاڑیاں',
@@ -103,7 +103,7 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
       titleEnglish: 'Construction Materials & Steel (Full Load)',
       badgeUrdu: 'ملک گیر ہیوی ٹرانسپورٹ کمپنی',
       badgeEnglish: 'Nationwide Heavy Transport',
-      descriptionUrdu: 'اسٹیل گارڈرز، سریا، سیمنٹ بوری، ریت، بجری، ٹائلز، ماربل سلیبز اور میگا پراجیکٹ بلڈنگ میٹریل۔ ہیوی بیڈفورڈ و ٹریلر ٹرانسپورٹ کی 24 گھنٹے فراہمی۔',
+      descriptionUrdu: 'اسٹیل گارڈرز، سریا، سیمنٹ بوری، ریت، بجری، ٹائلز، ماربل سلیبز اور میگا پراجیکٹ بلڈنگ میٹریل۔ ہیوی بیڈفورڈ و ٹریلر ٹرانسپورٹ کی ملک گیر فراہمی۔',
       descriptionEnglish: 'Heavy haulage for steel bars, girders, cement bags, tiles, marble slabs, and project building materials anywhere in Pakistan.',
       detailsUrdu: [
         'انتہائی وزنی اور سخت سامان کے لیے مضبوط فرش والے ہیوی ٹرک',

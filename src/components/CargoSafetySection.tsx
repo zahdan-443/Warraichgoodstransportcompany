@@ -37,10 +37,10 @@ export const CargoSafetySection: React.FC = () => {
       borderColor: 'border-slate-200 hover:border-blue-400',
     },
     {
-      titleUrdu: '24 گھنٹے لائیو ڈرائیور رابطہ',
+      titleUrdu: 'لائیو ڈرائیور رابطہ',
       titleEnglish: 'Direct Driver Contact',
-      descUrdu: 'گاڑی روانہ ہونے کے بعد آپ کو ڈرائیور کا موبائل نمبر فراہم کیا جاتا ہے تاکہ آپ کسی بھی وقت لوکیشن معلوم کر سکیں۔',
-      descEnglish: 'We share the driver’s direct mobile number as soon as the truck leaves so you can check on your load anytime.',
+      descUrdu: 'گاڑی روانہ ہونے کے بعد آپ کو ڈرائیور کا موبائل نمبر فراہم کیا جاتا ہے تاکہ آپ لوکیشن معلوم کر سکیں۔',
+      descEnglish: 'We share the driver’s direct mobile number as soon as the truck leaves so you can check on your load directly.',
       borderColor: 'border-blue-200 hover:border-blue-400',
     },
     {

@@ -512,7 +512,7 @@ async function prerender() {
         <a class="btn secondary" href="${BASE_SITE_URL}/faq/">FAQs</a>
       </nav>
       <div class="contact">
-        Warraich Goods Transport Company · Okara Bypass, Near 466 Chowk, Samundri · 24/7 Dispatch: 0300-5370443
+        Warraich Goods Transport Company · Okara Bypass, Near 466 Chowk, Samundri · Office: Mon–Sun 9:00 AM – 6:00 PM · 0300-5370443
       </div>
     </main>
   </body>

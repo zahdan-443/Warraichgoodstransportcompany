@@ -83,9 +83,9 @@ export const FtlWorkflowSection: React.FC = () => {
     },
     {
       titleUrdu: 'آپ کی مرضی کا شیڈول اور ٹائمنگ',
-      titleEnglish: 'You Choose the Timing',
-      descUrdu: 'گاڑی کب لوڈ ہونی ہے اور کب پہنچنی ہے، یہ وقت آپ اپنی کاروباری ضرورت کے مطابق طے کرتے ہیں۔ 24 گھنٹے سروس دستیاب ہے۔',
-      descEnglish: 'Book your truck at whatever time suits your schedule. We take bookings 24 hours a day, 7 days a week.',
+      titleEnglish: 'You Choose the Schedule',
+      descUrdu: 'گاڑی کب لوڈ ہونی ہے اور کب پہنچنی ہے، یہ شیڈول آپ اپنی کاروباری یا گھریلو ضرورت کے مطابق طے کر سکتے ہیں۔',
+      descEnglish: 'Coordinate your loading date and delivery schedule according to your factory or household moving timeline.',
     }
   ];
 

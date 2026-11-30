@@ -23,13 +23,13 @@ export const DriverAppSection: React.FC = () => {
     {
       titleEn: '2. Loading Details & Bilty Records',
       titleUr: '2. لوڈنگ تفصیلات اور بلٹی ریکارڈ',
-      descEn: 'Check bilty numbers, computer scale slips, and delivery receipts anytime.',
+      descEn: 'Check bilty numbers, computer scale slips, and delivery receipts online.',
       descUr: 'کانٹا پرچی، بلٹی نمبرز اور ترسیلی رسیدوں تک فوری رسائی۔'
     },
     {
-      titleEn: '3. 24/7 Office Support',
-      titleUr: '3. 24 گھنٹے دفتر سے فوری رابطہ',
-      descEn: 'Connect with our Samundri office anytime for quick truck booking and dispatch help.',
+      titleEn: '3. Direct Office Support',
+      titleUr: '3. دفتر سے براہِ راست رابطہ',
+      descEn: 'Connect with our Samundri office for quick truck booking and dispatch help.',
       descUr: 'گاڑی بک کرنے اور رہنمائی کے لیے ہمارے دفتر سے رابطہ۔'
     }
   ];

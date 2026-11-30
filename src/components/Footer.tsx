@@ -290,13 +290,20 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright and Back to Top */}
+        {/* Bottom Bar: Copyright, Office Hours and Back to Top */}
         <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-urdu text-slate-400">
-          <p className="text-center sm:text-start">
-            {isUrdu 
-              ? `© ${new Date().getFullYear()} ${COMPANY_INFO.nameUrdu} — جملہ حقوق بحقِ ادارہ محفوظ ہیں۔` 
-              : `© ${new Date().getFullYear()} ${COMPANY_INFO.nameEnglish}. All rights reserved.`}
-          </p>
+          <div className="text-center sm:text-start space-y-1">
+            <p>
+              {isUrdu 
+                ? `© ${new Date().getFullYear()} ${COMPANY_INFO.nameUrdu} — جملہ حقوق بحقِ ادارہ محفوظ ہیں۔` 
+                : `© ${new Date().getFullYear()} ${COMPANY_INFO.nameEnglish}. All rights reserved.`}
+            </p>
+            <p className="text-[11px] text-slate-400 tabular-nums">
+              {isUrdu
+                ? `${COMPANY_INFO.addressUrdu} · دفتری اوقات: ${COMPANY_INFO.officeHoursUrdu} · فون: ${COMPANY_INFO.phone1}`
+                : `${COMPANY_INFO.addressEnglish} · Office Hours: ${COMPANY_INFO.officeHoursEnglish} · Tel: ${COMPANY_INFO.phone1}`}
+            </p>
+          </div>
 
           <button
             onClick={scrollToTop}

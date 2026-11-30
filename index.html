@@ -202,6 +202,8 @@
             "availableLanguage": ["Urdu", "Punjabi", "English"]
           },
           "knowsAbout": [
+            "Goods Transport in Samundri",
+            "Commercial Trucking in Samundri & District Faisalabad",
             "Full Truckload (FTL) Freight Transport",
             "Home Shifting & Household Furniture Relocation",
             "Office Relocation",
@@ -233,7 +235,7 @@
             "وڑائچ گڈز ٹرانسپورٹ کمپنی",
             "Warraich Goods Transport Samundri"
           ],
-          "disambiguatingDescription": "Commercial Goods Transport, Full Truckload (FTL) Freight, Home Shifting & Office Relocation Company",
+          "disambiguatingDescription": "Goods Transport Company & Commercial Trucking in Samundri, District Faisalabad — Full Truckload (FTL) Freight, Home Shifting & Office Relocation",
           "url": "https://warraichgoods.eu.cc/",
           "logo": { "@id": "https://warraichgoods.eu.cc/#logo" },
           "image": [
@@ -260,13 +262,30 @@
           "parentOrganization": { "@id": "https://warraichgoods.eu.cc/#organization" },
           "founder": { "@id": "https://warraichgoods.eu.cc/#person" },
           "employee": { "@id": "https://warraichgoods.eu.cc/#person" },
-          "description": "Warraich Goods Transport Company provides home shifting, office relocation, and inter-city goods transport across Pakistan, serving since 2008. Office at Okara Bypass, Near 466 Chowk, Samundri, District Faisalabad.",
+          "description": "Warraich Goods Transport Company provides commercial goods transport in Samundri & District Faisalabad, home shifting, office relocation, and inter-city FTL freight across Pakistan since 2008. Head office at Okara Bypass, Near 466 Chowk, Samundri.",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Okara Bypass, Near 466 Chowk",
             "addressLocality": "Samundri",
             "addressRegion": "Punjab",
             "addressCountry": "PK"
+          },
+          "location": {
+            "@type": "Place",
+            "name": "Warraich Goods Transport Company — Okara Bypass, Near 466 Chowk, Samundri",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Okara Bypass, Near 466 Chowk",
+              "addressLocality": "Samundri",
+              "addressRegion": "Punjab",
+              "addressCountry": "PK"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 31.0638,
+              "longitude": 72.9522
+            },
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=Warraich+Goods+Transport+Company+Okara+Bypass+Near+466+Chowk+Samundri"
           },
           "geo": {
             "@type": "GeoCoordinates",
@@ -289,7 +308,7 @@
           "priceRange": "PKR",
           "currenciesAccepted": "PKR",
           "paymentAccepted": "Cash, Bank Transfer",
-          "openingHours": "Mo-Su 00:00-23:59",
+          "openingHours": "Mo-Su 09:00-18:00",
           "openingHoursSpecification": [
             {
               "@type": "OpeningHoursSpecification",
@@ -302,8 +321,8 @@
                 "Saturday",
                 "Sunday"
               ],
-              "opens": "00:00",
-              "closes": "23:59"
+              "opens": "09:00",
+              "closes": "18:00"
             }
           ],
           "potentialAction": [
@@ -331,13 +350,14 @@
             }
           ],
           "areaServed": [
+            { "@type": "AdministrativeArea", "name": "Tehsil Samundri, District Faisalabad" },
             { "@type": "City", "name": "Samundri" },
+            { "@type": "City", "name": "Faisalabad" },
             { "@type": "City", "name": "Gojra" },
             { "@type": "City", "name": "Tandlianwala" },
             { "@type": "City", "name": "Toba Tek Singh" },
             { "@type": "City", "name": "Jaranwala" },
             { "@type": "City", "name": "Kamalia" },
-            { "@type": "City", "name": "Faisalabad" },
             { "@type": "City", "name": "Chiniot" },
             { "@type": "City", "name": "Jhang" },
             { "@type": "City", "name": "Sahiwal" },
@@ -378,8 +398,19 @@
           ],
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Transport & Shifting Services",
+            "name": "Goods Transport, Trucking & Shifting Services",
             "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Goods Transport in Samundri & District Faisalabad",
+                  "serviceType": "Commercial Goods Transport & Trucking Service",
+                  "description": "Direct full truckload goods transport dispatched from Okara Bypass, Near 466 Chowk, Samundri across Faisalabad and all cities in Pakistan.",
+                  "provider": { "@id": "https://warraichgoods.eu.cc/#business" },
+                  "areaServed": ["Samundri", "Faisalabad", "Pakistan"]
+                }
+              },
               {
                 "@type": "Offer",
                 "itemOffered": {
@@ -552,7 +583,7 @@
               "name": "How can I book a truck for house shifting or commercial delivery?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use the Call or WhatsApp buttons in our homepage hero, the floating WhatsApp button, or our Rates & Booking page anytime to share your route and load details for a quick quote."
+                "text": "Use the Call or WhatsApp buttons in our homepage hero, the floating WhatsApp button, or our Rates & Booking page to share your route and load details for a quick quote."
               }
             },
             {
@@ -569,6 +600,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. Every shipment includes a bilty receipt with consignment details and computerized weighbridge scale slips."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are your office hours, and can I book via WhatsApp after hours?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our Samundri head office and phone dispatch operate Monday to Sunday from 9:00 AM to 6:00 PM. WhatsApp booking inquiries on 0300-5370443 are accepted 24/7, and our team confirms schedules promptly."
               }
             }
           ]
