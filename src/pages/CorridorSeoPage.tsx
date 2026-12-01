@@ -16,13 +16,20 @@ import {
   ArrowLeftRight,
   Scale,
   Home,
+  ExternalLink,
+  Star,
 } from 'lucide-react';
 import {
   CORRIDOR_BY_PATH,
   CORRIDOR_SEO_PAGES,
   CorridorSeoEntry,
 } from '../data/corridorsData';
-import { COMPANY_INFO, FLEET_DATA } from '../data/companyData';
+import {
+  COMPANY_INFO,
+  FLEET_DATA,
+  GOOGLE_MAPS_URL,
+  GOOGLE_REVIEW_URL,
+} from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { SamundriLocationPanel } from '../components/SamundriLocationPanel';
@@ -263,6 +270,61 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           {/* Hub HQ: Embedded Samundri Map Panel */}
           {corridor.layoutVariant === 'hub-hq' && <SamundriLocationPanel compact />}
+
+          {/* Non-Hub Pages: Compact Samundri Google Business Profile HQ Verification Bar */}
+          {corridor.layoutVariant !== 'hub-hq' && (
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4 text-amber-700" />
+                </div>
+                <div className="min-w-0 space-y-0.5">
+                  <p
+                    className={`text-xs font-bold text-amber-800 ${
+                      isUrdu ? 'font-urdu' : 'font-sans'
+                    }`}
+                  >
+                    {isUrdu
+                      ? 'سمندری گوگل بزنس پروفائل ہیڈ آفس سے مرکزی ڈسپیچ'
+                      : 'Dispatched from Verified Samundri Google Business Profile HQ'}
+                  </p>
+                  <p
+                    className={`text-xs sm:text-sm font-semibold text-slate-900 tabular-nums ${
+                      isUrdu ? 'font-urdu' : 'font-sans'
+                    }`}
+                  >
+                    {isUrdu
+                      ? `${COMPANY_INFO.addressUrdu} · فون: ${COMPANY_INFO.phone1} · NTN ${COMPANY_INFO.ntn}`
+                      : `${COMPANY_INFO.addressEnglish} · Dispatch: ${COMPANY_INFO.phone1} · FBR NTN ${COMPANY_INFO.ntn}`}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg text-xs transition-colors whitespace-nowrap shrink-0 ${
+                    isUrdu ? 'font-urdu' : 'font-sans'
+                  }`}
+                >
+                  <span>{isUrdu ? 'گوگل میپس ہیڈ آفس' : 'Samundri HQ on Google Maps'}</span>
+                  <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
+                </a>
+                <a
+                  href={GOOGLE_REVIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center justify-center gap-1.5 bg-white hover:bg-amber-50 border border-slate-300 text-slate-900 font-bold px-3.5 py-2 rounded-lg text-xs transition-colors whitespace-nowrap shrink-0 ${
+                    isUrdu ? 'font-urdu' : 'font-sans'
+                  }`}
+                >
+                  <Star className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
+                  <span>{isUrdu ? 'گوگل ریویوز دیکھیں' : 'Google Reviews'}</span>
+                </a>
+              </div>
+            </div>
+          )}
 
           {/* National FTL: Dedicated Truck vs Mixed Adda Comparison Table */}
           {corridor.layoutVariant === 'national-ftl' && (

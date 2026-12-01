@@ -1442,6 +1442,1290 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     ],
     expectedText: 'Peshawar ↔ Samundri Inter-Provincial Truck Freight',
   },
+  {
+    slug: 'goods-transport-gojra',
+    path: '/goods-transport-gojra',
+    layoutVariant: 'express-corridor',
+    leadVehicleId: 'mazda',
+    titleEn: 'Gojra Goods Transport & Shifting',
+    titleUr: 'گوجرہ گڈز ٹرانسپورٹ اور شفٹنگ',
+    metaTitle: 'Goods Transport & Truck Booking Gojra | Warraich Goods',
+    metaDescription:
+      'Dedicated full-truckload goods transport and home shifting in Gojra across Pakistan. Book Shahzore, Mazda, Sample & Bedford via M-4. Call 0300-5370443.',
+    badgeEn: 'Gojra & M-4 Interchange · Dispatched from Samundri HQ · Since 2008',
+    badgeUr: 'گوجرہ و M-4 انٹرچینج · مرکزی دفتر سمندری ڈسپیچ · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Gojra',
+    h1Ur: 'گوجرہ میں بااعتماد گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
+    heroSummaryEn:
+      'Located just 25–30 km from our Okara Bypass, 466 Chowk Samundri head office, Warraich Goods Transport Company provides fast Shahzore, Mazda, Sample, and Bedford truck positioning across Gojra Ghalla Mandi, M-4 Interchange, and residential colonies for nationwide FTL freight and home shifting.',
+    heroSummaryUr:
+      'سمندری 466 چوک ہیڈ آفس سے محض 25 تا 30 کلومیٹر کی مسافت پر وڑائچ گڈز ٹرانسپورٹ کمپنی گوجرہ غلہ منڈی، شوگر ملز، M-4 انٹرچینج اور رہائشی کالونیوں سے پورے پاکستان کے لیے مکمل گاڑی (FTL) اور گھریلو شفٹنگ کی تیز رفتار سروس فراہم کرتی ہے۔',
+    originId: 'gojra',
+    destinationId: 'samundri',
+    highwayEn: 'Samundri–Gojra Road & M-4 Motorway Interchange',
+    highwayUr: 'سمندری گوجرہ روڈ اور M-4 موٹروے انٹرچینج',
+    transitEn: '30 – 45 Mins Truck Positioning',
+    transitUr: '30 تا 45 منٹ میں گاڑی پہنچ',
+    distanceEn: '28 km from Samundri HQ · All Pakistan',
+    distanceUr: 'سمندری ہیڈ آفس سے 28 کلومیٹر · ملک بھر',
+    image: 'images/cargo-agricultural-produce-grains.webp',
+    imageAltEn: 'Commercial grain and industrial freight loading in Gojra by Warraich Goods',
+    imageAltUr: 'گوجرہ غلہ منڈی اور صنعتی کارگو لوڈنگ - وڑائچ گڈز ٹرانسپورٹ کمپنی',
+    shortLinkLabelEn: 'Gojra Transport',
+    shortLinkLabelUr: 'گوجرہ ٹرانسپورٹ',
+    highlightsTitleEn: 'Gojra & M-4 Dispatch Capabilities',
+    highlightsTitleUr: 'گوجرہ اور M-4 انٹرچینج ٹرانسپورٹ خصوصیات',
+    highlightsEn: [
+      'Rapid 30–45 minute truck arrival in Gojra from our verified 466 Chowk, Samundri head office',
+      'Direct M-4 Motorway access for fast shipments toward Lahore, Multan, Islamabad & Karachi',
+      'Full-truckload agricultural grain, sugar, flour, and poultry feed transport with waterproof tarpaulins',
+      'Dedicated family home shifting and office relocation with FBR NTN 7779394-1 official bilty',
+    ],
+    highlightsUr: [
+      'سمندری 466 چوک ہیڈ آفس سے گوجرہ میں 30 تا 45 منٹ میں گاڑی کی فوری آمد',
+      'لاہور، ملتان، اسلام آباد اور کراچی کے لیے M-4 موٹروے انٹرچینج تک براہِ راست رسائی',
+      'غلہ منڈی، چینی، آٹا اور پولٹری فیڈ کی ڈبل واٹر پروف ترپال کے ساتھ مکمل گاڑی لوڈنگ',
+      'گھریلو سامان کی محفوظ شفٹنگ اور کارپوریٹ مال کے لیے NTN 7779394-1 آفیشل بلٹی',
+    ],
+    cargoTitleEn: 'Common Gojra Commercial & Household Loads',
+    cargoTitleUr: 'گوجرہ سے عام لوڈ ہونے والا سامان',
+    cargoTagsEn: [
+      'Wheat & Corn Sacks',
+      'Sugar & Flour Mill Stock',
+      'Poultry Feed & Chicks Supplies',
+      'Home Furniture Shifting',
+      'Cotton & Agro Hardware',
+      'Shop & Wholesale Inventory',
+    ],
+    cargoTagsUr: [
+      'گندم، مکئی اور اجناس',
+      'چینی و آٹا ملز اسٹاک',
+      'پولٹری فیڈ و فارم سپلائز',
+      'گھریلو فرنیچر شفٹنگ',
+      'کپاس و زرعی آلات',
+      'دکانوں کا تھوک سامان',
+    ],
+    checkpointsTitleEn: 'Gojra Loading Zones & Landmarks',
+    checkpointsTitleUr: 'گوجرہ کے اہم لوڈنگ پوائنٹس',
+    checkpointsEn: [
+      'Gojra Ghalla Mandi',
+      'M-4 Gojra Motorway Interchange',
+      'Samundri–Gojra Road',
+      'Jhang Road & Pensra Belt',
+      'Toba Road Industrial Units',
+      'Housing & Model Town Colonies',
+    ],
+    checkpointsUr: [
+      'گوجرہ غلہ منڈی',
+      'M-4 گوجرہ موٹروے انٹرچینج',
+      'سمندری گوجرہ روڈ',
+      'جھنگ روڈ و پینسرہ بیلٹ',
+      'ٹوبہ روڈ ملز ایریا',
+      'ماڈل ٹاؤن و رہائشی کالونیاں',
+    ],
+    twoWayNoteEn:
+      'Direct outbound full truckloads from Gojra across Pakistan and discounted return backhauls from Karachi, Lahore & Islamabad to Gojra.',
+    twoWayNoteUr:
+      'گوجرہ سے پورے پاکستان کے لیے براہِ راست فل ٹرک لوڈ اور کراچی، لاہور و اسلام آباد سے گوجرہ واپسی بیک ہال کی سہولت۔',
+    specLabelEn:
+      'Dispatched from verified Samundri Google Maps HQ · Written bilty, computer scale slip & double tarpaulins.',
+    specLabelUr:
+      'مصدقہ سمندری گوگل میپس ہیڈ آفس سے ڈسپیچ · تحریری بلٹی، کمپیوٹر کانٹا پرچی اور ڈبل ترپال۔',
+    fleetHeadingEn: 'Trucks Available for Gojra FTL & Shifting',
+    fleetHeadingUr: 'گوجرہ کے لیے دستیاب کمرشل اور شفٹنگ گاڑیاں',
+    sections: [
+      {
+        headingEn: '01. Fast Dispatch from Samundri HQ to Gojra Mandis & Mills',
+        headingUr: '01. سمندری ہیڈ آفس سے گوجرہ منڈیوں اور ملز کے لیے فوری ڈسپیچ',
+        bodyEn: [
+          'Because Gojra lies roughly 28 km west of our Okara Bypass, 466 Chowk Samundri yard along the direct Samundri–Gojra Road, we position empty Shahzore, Mazda, Sample, and Bedford trucks quickly without middleman delays.',
+          'Grain commission agents in Gojra Ghalla Mandi, flour millers, and poultry feed suppliers rely on our single-party full truckload policy so crops and mill stock never mix with unknown parcels.',
+        ],
+        bodyUr: [
+          'گوجرہ، اوکاڑہ بائی پاس 466 چوک سمندری سے سمندری گوجرہ روڈ پر محض 28 کلومیٹر کے فاصلے پر واقع ہے۔ اسی وجہ سے ہم بغیر کسی بروکر تاخیر کے شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیاں فوری پہنچا دیتے ہیں۔',
+          'گوجرہ غلہ منڈی کے آڑھتی، فلور ملز اور پولٹری فیڈ ڈیلرز ہماری سنگل پارٹی فل لوڈ پالیسی پر اعتماد کرتے ہیں تاکہ مال کسی دوسرے پارسل کے ساتھ مکس نہ ہو۔',
+        ],
+      },
+      {
+        headingEn: '02. Dedicated Home & Office Shifting from Gojra Nationwide',
+        headingUr: '02. گوجرہ سے پورے پاکستان میں گھریلو اور دفتری شفٹنگ',
+        bodyEn: [
+          'Families moving between Gojra and Lahore, Islamabad, Rawalpindi, Multan, or Karachi can book a dedicated 10–12 ft Shahzore pickup for 1–2 room flats or a 14–18 ft Mazda 6-Wheeler for full 5-Marla to 1-Kanal houses.',
+          'Every shifting vehicle arrives clean with heavy waterproof tarpaulins, verified driver contact details, and direct door-to-door unloading without intermediate stand transfers.',
+        ],
+        bodyUr: [
+          'گوجرہ سے لاہور، اسلام آباد، راولپنڈی، ملتان یا کراچی منتقل ہونے والے خاندان 1 تا 2 کمروں کے لیے شہزور پک اپ اور پورے گھر کے فرنیچر کے لیے 14 تا 18 فٹ مزدا 6 وہیلر بک کر سکتے ہیں۔',
+          'ہر شفٹنگ گاڑی صاف ستھری باڈی، مضبوط واٹر پروف ترپال اور ڈرائیور کے ذاتی موبائل نمبر کے ساتھ دروازے سے دروازے تک براہِ راست ڈلیوری فراہم کرتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '03. M-4 Motorway Connectivity & Return Backhaul Savings',
+        headingUr: '03. M-4 موٹروے کنیکٹیویٹی اور واپسی لوڈ (بیک ہال) بچت',
+        bodyEn: [
+          'With the M-4 Gojra Interchange linking directly to Faisalabad, Multan, M-2 Islamabad, and M-5/N-5 Karachi corridors, freight moves smoothly on schedule with computerized weighbridge slips.',
+          'Businesses importing raw materials or machinery back into Gojra also save on freight through our active return backhaul trucks managed directly via 0300-5370443.',
+        ],
+        bodyUr: [
+          'M-4 گوجرہ انٹرچینج کی بدولت فیصل آباد، ملتان، M-2 اسلام آباد اور کراچی کوریڈور تک سفر تیز اور بروقت رہتا ہے، اور کمپیوٹرائزڈ کانٹا پرچی فوری فراہم کی جاتی ہے۔',
+          'دیگر شہروں سے گوجرہ خام مال یا مشینری منگوانے والے کاروباری حضرات 0300-5370443 پر واپسی بیک ہال گاڑیوں سے کرایہ میں واضح بچت حاصل کر سکتے ہیں۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'How quickly can a truck reach Gojra after booking?',
+        questionUr: 'بکنگ کے بعد گوجرہ میں گاڑی کتنی دیر میں پہنچ جاتی ہے؟',
+        answerEn:
+          'Since our Samundri dispatch yard is about 28 km away, matched Shahzore and Mazda trucks usually reach Gojra within 30 to 45 minutes.',
+        answerUr:
+          'ہمارا سمندری دفتر گوجرہ سے تقریباً 28 کلومیٹر کے فاصلے پر ہے، اس لیے شہزور یا مزدا گاڑی عموماً 30 سے 45 منٹ میں لوڈنگ پوائنٹ پر پہنچ جاتی ہے۔',
+      },
+      {
+        questionEn: 'Do you provide home shifting from Gojra to Islamabad or Lahore?',
+        questionUr: 'کیا گوجرہ سے اسلام آباد یا لاہور گھر شفٹ کرنے کے لیے گاڑی مل جاتی ہے؟',
+        answerEn:
+          'Yes. We provide dedicated Shahzore and Mazda trucks via the M-4 Motorway for direct door-to-door household shifting from Gojra to Lahore, Islamabad, Rawalpindi, Multan, and Karachi.',
+        answerUr:
+          'جی ہاں، گوجرہ سے لاہور، اسلام آباد، راولپنڈی، ملتان اور کراچی کے لیے M-4 موٹروے کے ذریعے مخصوص شہزور اور مزدا گاڑیاں دستیاب ہیں۔',
+      },
+      {
+        questionEn: 'Is FBR NTN invoicing available for Gojra mills and traders?',
+        questionUr: 'کیا گوجرہ کی ملز اور تاجروں کے لیے ایف بی آر بلٹی اور انوائس ملتی ہے؟',
+        answerEn:
+          'Yes. Warraich Goods Transport Company operates as an active FBR taxpayer (NTN 7779394-1) with written bilties, computer scale slips, and signed PODs.',
+        answerUr:
+          'جی ہاں، وڑائچ گڈز ٹرانسپورٹ کمپنی ایف بی آر رجسٹرڈ (NTN 7779394-1) ہے اور تحریری بلٹی، کانٹا پرچی و دستخط شدہ POD فراہم کرتی ہے۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-toba-tek-singh',
+      'goods-transport-faisalabad-samundri',
+      'lahore-to-samundri',
+      'karachi-to-samundri',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Gojra',
+  },
+  {
+    slug: 'goods-transport-toba-tek-singh',
+    path: '/goods-transport-toba-tek-singh',
+    layoutVariant: 'shifting-corridor',
+    leadVehicleId: 'mazda',
+    titleEn: 'Toba Tek Singh Goods Transport',
+    titleUr: 'ٹوبہ ٹیک سنگھ گڈز ٹرانسپورٹ',
+    metaTitle: 'Goods Transport Toba Tek Singh | Warraich Goods',
+    metaDescription:
+      'Reliable truck booking & home shifting in Toba Tek Singh across Pakistan. Shahzore, Mazda, Sample & Bedford via M-4 & Rajana Road. Call 0300-5370443.',
+    badgeEn: 'Toba Tek Singh & Rajana Belt · Samundri HQ Dispatch · Since 2008',
+    badgeUr: 'ٹوبہ ٹیک سنگھ و رجانہ روڈ · مرکزی دفتر سمندری ڈسپیچ · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Toba Tek Singh',
+    h1Ur: 'ٹوبہ ٹیک سنگھ میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
+    heroSummaryEn:
+      'Serving Toba Tek Singh, Rajana, and the M-4 Motorway corridor directly from our Samundri head office (Okara Bypass, Near 466 Chowk), Warraich Goods provides dedicated full-truckload cargo transport and family home shifting anywhere in Pakistan.',
+    heroSummaryUr:
+      'اوکاڑہ بائی پاس، نزد 466 چوک سمندری ہیڈ آفس سے ٹوبہ ٹیک سنگھ، رجانہ اور M-4 موٹروے کوریڈور کے لیے پورے پاکستان میں مکمل کمرشل گاڑی (FTL) اور بااعتماد گھریلو شفٹنگ کی سہولت۔',
+    originId: 'toba-tek-singh',
+    destinationId: 'samundri',
+    highwayEn: 'Samundri–Rajana–TTS Road & M-4 Motorway',
+    highwayUr: 'سمندری رجانہ ٹوبہ روڈ اور M-4 موٹروے',
+    transitEn: '45 – 60 Mins Truck Positioning',
+    transitUr: '45 تا 60 منٹ میں گاڑی پہنچ',
+    distanceEn: '56 km via Rajana · Nationwide FTL',
+    distanceUr: 'سمندری سے 56 کلومیٹر براستہ رجانہ · ملک بھر',
+    image: 'images/cargo-home-shifting-relocation.webp',
+    imageAltEn: 'Dedicated household shifting and commercial truck transport in Toba Tek Singh',
+    imageAltUr: 'ٹوبہ ٹیک سنگھ میں گھریلو شفٹنگ اور کمرشل ٹرک ٹرانسپورٹ',
+    shortLinkLabelEn: 'Toba Tek Singh',
+    shortLinkLabelUr: 'ٹوبہ ٹیک سنگھ',
+    highlightsTitleEn: 'Toba Tek Singh Dispatch Standards',
+    highlightsTitleUr: 'ٹوبہ ٹیک سنگھ ڈسپیچ کی خصوصیات',
+    highlightsEn: [
+      'Direct dispatch via dualized Samundri–Rajana–Toba Tek Singh Road in 45–60 minutes',
+      'Full household & office shifting with clean dedicated Mazda 6-Wheeler and Shahzore pickups',
+      'Agricultural grains, citrus/produce packaging, textile stock, and poultry supplies across Pakistan',
+      'Central verified booking at 0300-5370443 with written bilty (NTN 7779394-1) and scale slip',
+    ],
+    highlightsUr: [
+      'سمندری رجانہ ٹوبہ دو رویہ روڈ کے ذریعے 45 تا 60 منٹ میں گاڑی کی فوری دستیابی',
+      'مکمل گھر اور دفتر شفٹنگ کے لیے صاف ستھری مزدا 6 وہیلر اور شہزور گاڑیاں',
+      'زرعی اجناس، کینو/پھل پیکجنگ، ٹیکسٹائل اور پولٹری سپلائز کی ملک گیر ترسیل',
+      'مرکزی دفتر نمبر 0300-5370443 پر فوری بکنگ مع تحریری بلٹی و کانٹا پرچی',
+    ],
+    cargoTitleEn: 'Cargo & Shifting Handled in Toba Tek Singh',
+    cargoTitleUr: 'ٹوبہ ٹیک سنگھ سے اہم کارگو و شفٹنگ کیٹیگریز',
+    cargoTagsEn: [
+      'Household Furniture',
+      'Office Relocation',
+      'Wheat & Maize Sacks',
+      'Citrus & Packaging Cartons',
+      'Poultry & Dairy Feed',
+      'Cotton & Textile Yarn',
+    ],
+    cargoTagsUr: [
+      'گھریلو فرنیچر و سامان',
+      'دفتری منتقلی',
+      'گندم و مکئی کی بوریاں',
+      'پھل و پیکجنگ کارٹن',
+      'پولٹری و ڈیری فیڈ',
+      'کپاس و ٹیکسٹائل دھاگہ',
+    ],
+    checkpointsTitleEn: 'Toba Tek Singh Coverage Zones',
+    checkpointsTitleUr: 'ٹوبہ ٹیک سنگھ کے کوریج ایریاز',
+    checkpointsEn: [
+      'Toba Tek Singh Ghalla Mandi',
+      'M-4 Toba Tek Singh Interchange',
+      'Rajana & Adda Rajana',
+      'Shorkot & Gojra Link Roads',
+      'Housing Societies & Canal View',
+      'District Courts & Govt Offices',
+    ],
+    checkpointsUr: [
+      'ٹوبہ ٹیک سنگھ غلہ منڈی',
+      'M-4 ٹوبہ ٹیک سنگھ انٹرچینج',
+      'رجانہ اور اڈہ رجانہ',
+      'شورکوٹ و گوجرہ لنک روڈز',
+      'ہاؤسنگ سوسائٹیز و کینال ویو',
+      'کچہری و سرکاری دفاتر ایریا',
+    ],
+    twoWayNoteEn:
+      'Full two-way transport linking Toba Tek Singh & Rajana with Lahore, Islamabad, Multan, Peshawar, and Karachi Port.',
+    twoWayNoteUr:
+      'ٹوبہ ٹیک سنگھ اور رجانہ سے لاہور، اسلام آباد، ملتان، پشاور اور کراچی پورٹ کے درمیان دو طرفہ ٹرانسپورٹ۔',
+    specLabelEn:
+      'Central Samundri Google Maps HQ verification · Direct driver phone & double waterproof tarpaulins.',
+    specLabelUr:
+      'مصدقہ سمندری گوگل میپس ہیڈ آفس سے نگرانی · ڈرائیور کا نمبر اور ڈبل واٹر پروف ترپال۔',
+    fleetHeadingEn: 'Fleet Options for Toba Tek Singh Routes',
+    fleetHeadingUr: 'ٹوبہ ٹیک سنگھ کے روٹس کے لیے گاڑیوں کی تفصیل',
+    sections: [
+      {
+        headingEn: '01. Express Samundri–Rajana–Toba Tek Singh Dispatch',
+        headingUr: '01. سمندری رجانہ ٹوبہ ٹیک سنگھ ایکسپریس سروس',
+        bodyEn: [
+          'Connected by the upgraded Samundri–Rajana–Toba Tek Singh highway and the M-4 Motorway Interchange, our trucks move seamlessly between our 466 Chowk Samundri yard and every commercial mandi or residential neighborhood in Toba Tek Singh.',
+          'Whether you are dispatching bulk grain sacks from Ghalla Mandi or shifting household belongings for a government or private job transfer, every vehicle is reserved strictly for one customer.',
+        ],
+        bodyUr: [
+          'سمندری، رجانہ اور ٹوبہ ٹیک سنگھ کی دو رویہ شاہراہ اور M-4 انٹرچینج کی بدولت ہماری گاڑیاں 466 چوک سمندری سے ٹوبہ ٹیک سنگھ کی ہر منڈی اور رہائشی کالونی میں تیزی سے پہنچتی ہیں۔',
+          'چاہے غلہ منڈی سے اجناس کی بلک ترسیل ہو یا سرکاری و پرائیویٹ تبادلے پر گھر کی شفٹنگ، پوری گاڑی صرف ایک ہی گاہک کے لیے مخصوص رہتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '02. Safe Family & Office Shifting Across Pakistan',
+        headingUr: '02. ٹوبہ ٹیک سنگھ سے ملک بھر میں محفوظ فیملی و آفس شفٹنگ',
+        bodyEn: [
+          'We match your home or office inventory to the exact truck size — Shahzore pickups for compact 1–2 room moves, Mazda 6-Wheelers for 5-Marla to 1-Kanal residences, and Sample extended trucks for larger commercial or institutional moves.',
+          'Double waterproof PVC tarpaulins protect furniture, mattresses, and electronics against highway dust and sudden rain from loading gate to destination.',
+        ],
+        bodyUr: [
+          'ہم آپ کے سامان کے مطابق درست گاڑی فراہم کرتے ہیں — 1 تا 2 کمروں کے لیے شہزور پک اپ، 5 مرلہ تا 1 کنال گھر کے لیے مزدا 6 وہیلر، اور بڑے دفاتر کے لیے سیمپل ایکسٹینڈڈ ٹرک۔',
+          'ڈبل واٹر پروف ترپال فرنیچر، گدوں اور الیکٹرانکس کو راستے کی دھول اور بارش سے مکمل محفوظ رکھتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '03. Transparent Rates & Verified Return Backhauls',
+        headingUr: '03. شفاف کرایہ اور واپسی بیک ہال کی سہولت',
+        bodyEn: [
+          'All freight quotes are finalized upfront with toll clarity and computerized weighbridge verification — zero surprise offloading fees.',
+          'Because our trucks frequently deliver to Lahore, Islamabad, Multan, and Karachi, return backhaul availability keeps rates fair for inbound cargo to Toba Tek Singh.',
+        ],
+        bodyUr: [
+          'تمام کرایہ اور ٹول ٹیکس کی شرائط لوڈنگ سے پہلے واضح طے کی جاتی ہیں اور کمپیوٹرائزڈ کانٹا پرچی دی جاتی ہے۔',
+          'لاہور، اسلام آباد، ملتان اور کراچی سے واپسی گاڑیوں (بیک ہال) کی دستیابی سے ٹوبہ ٹیک سنگھ مال منگوانے کا کرایہ مناسب رہتا ہے۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'Do you cover Rajana and nearby chak villages around Toba Tek Singh?',
+        questionUr: 'کیا ٹوبہ ٹیک سنگھ کے ساتھ رجانہ اور قریبی چکوں سے بھی لوڈنگ ہوتی ہے؟',
+        answerEn:
+          'Yes. Our trucks regularly load from Rajana, Toba Tek Singh city, and nearby rural farm gates and mandis along the Samundri–TTS corridor.',
+        answerUr:
+          'جی ہاں، رجانہ، ٹوبہ ٹیک سنگھ شہر اور ملحقہ دیہی فارمز و منڈیوں سے براہِ راست لوڈنگ کی جاتی ہے۔',
+      },
+      {
+        questionEn: 'Which truck is best for a 3-bedroom house move from Toba Tek Singh?',
+        questionUr: 'ٹوبہ ٹیک سنگھ سے 3 بیڈروم گھر شفٹ کرنے کے لیے کون سی گاڑی بہتر ہے؟',
+        answerEn:
+          'A 14–18 ft Mazda 6-Wheeler is ideal for most 3-bedroom or 5–10 Marla house moves, carrying all furniture and appliances in one dedicated trip.',
+        answerUr:
+          '3 بیڈروم یا 5 تا 10 مرلہ گھر کا مکمل سامان ایک ہی ٹرپ میں محفوظ طریقے سے لے جانے کے لیے 14 تا 18 فٹ مزدا 6 وہیلر سب سے موزوں ہے۔',
+      },
+      {
+        questionEn: 'How do I confirm a truck rate from Toba Tek Singh?',
+        questionUr: 'ٹوبہ ٹیک سنگھ سے ٹرک کا کرایہ کیسے معلوم اور کنفرم کیا جائے؟',
+        answerEn:
+          'Use our online Rate Calculator or call/WhatsApp our Samundri central desk at 0300-5370443 with your destination city and truck size.',
+        answerUr:
+          'آپ ہماری ویب سائٹ کے ریٹ کیلکولیٹر یا مرکزی نمبر 0300-5370443 پر کال یا واٹس ایپ کر کے فوری کرایہ معلوم کر سکتے ہیں۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-gojra',
+      'goods-transport-kamalia',
+      'goods-transport-faisalabad-samundri',
+      'islamabad-to-samundri',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Toba Tek Singh',
+  },
+  {
+    slug: 'goods-transport-tandlianwala',
+    path: '/goods-transport-tandlianwala',
+    layoutVariant: 'hub-hq',
+    leadVehicleId: 'shehzore',
+    titleEn: 'Tandlianwala Goods Transport',
+    titleUr: 'تاندلیانوالہ گڈز ٹرانسپورٹ',
+    metaTitle: 'Goods Transport Tandlianwala | Warraich Goods',
+    metaDescription:
+      'Nearest truck transport in Tandlianwala (~22 km from Samundri HQ). Book Shahzore, Mazda, Sample & Bedford for sugar, grain & home shifting. Call 0300-5370443.',
+    badgeEn: 'Tandlianwala & M-3 Corridor · 22 km from Samundri HQ · Since 2008',
+    badgeUr: 'تاندلیانوالہ و M-3 کوریڈور · سمندری آفس سے 22 کلومیٹر · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Tandlianwala',
+    h1Ur: 'تاندلیانوالہ میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
+    heroSummaryEn:
+      'Only 21–23 km east of our Okara Bypass, 466 Chowk Samundri head office, Warraich Goods Transport Company dispatches dedicated Shahzore, Mazda, Sample, and Bedford trucks to Tandlianwala sugar mills, Ghalla Mandi, Kanjwani, and residential areas for nationwide transport.',
+    heroSummaryUr:
+      'اوکاڑہ بائی پاس 466 چوک سمندری سے محض 21 تا 23 کلومیٹر کے فاصلے پر واقع تاندلیانوالہ کی شوگر ملز، غلہ منڈی، کنجوانی اور رہائشی علاقوں کے لیے پورے پاکستان میں فوری فل ٹرک لوڈ اور گھریلو شفٹنگ سروس۔',
+    originId: 'tandlianwala',
+    destinationId: 'samundri',
+    highwayEn: 'Samundri–Tandlianwala Road & M-3 Motorway',
+    highwayUr: 'سمندری تاندلیانوالہ روڈ اور M-3 موٹروے',
+    transitEn: '25 – 35 Mins Truck Positioning',
+    transitUr: '25 تا 35 منٹ میں گاڑی پہنچ',
+    distanceEn: '22 km from Samundri HQ · All Pakistan',
+    distanceUr: 'سمندری ہیڈ آفس سے 22 کلومیٹر · ملک بھر',
+    image: 'images/fleet-shahzore-pickup.webp',
+    imageAltEn: 'Shahzore and commercial truck transport in Tandlianwala by Warraich Goods',
+    imageAltUr: 'تاندلیانوالہ میں شہزور اور کمرشل ٹرک ٹرانسپورٹ - وڑائچ گڈز',
+    shortLinkLabelEn: 'Tandlianwala',
+    shortLinkLabelUr: 'تاندلیانوالہ',
+    highlightsTitleEn: 'Tandlianwala Fast Dispatch Advantages',
+    highlightsTitleUr: 'تاندلیانوالہ فوری سروس کی نمایاں باتیں',
+    highlightsEn: [
+      'Fastest 25–35 minute truck arrival from our neighboring 466 Chowk, Samundri office',
+      'Experienced with sugar mill dispatches, molasses/bagged sugar, wheat, corn & cotton loads',
+      'Direct M-3 Motorway entry for rapid runs to Lahore, Islamabad, Multan & Karachi Port',
+      'Dedicated household furniture shifting with double waterproof tarpaulins & written bilty',
+    ],
+    highlightsUr: [
+      'قریبی سمندری 466 چوک آفس سے محض 25 تا 35 منٹ میں گاڑی کی لوڈنگ پوائنٹ پر آمد',
+      'شوگر ملز، چینی کی بوریاں، گندم، مکئی اور کپاس کی بلک لوڈنگ کا وسیع تجربہ',
+      'لاہور، اسلام آباد، ملتان اور کراچی کے لیے M-3 موٹروے تک براہِ راست رسائی',
+      'گھریلو فرنیچر کی محفوظ شفٹنگ مع ڈبل واٹر پروف ترپال اور تحریری بلٹی',
+    ],
+    cargoTitleEn: 'Tandlianwala Commercial & Residential Freight',
+    cargoTitleUr: 'تاندلیانوالہ سے لوڈ ہونے والا اہم مال',
+    cargoTagsEn: [
+      'Sugar Mill Bagged Cargo',
+      'Wheat, Maize & Sugarcane Products',
+      'Fertilizer & Seed Bags',
+      'Home Shifting & Furniture',
+      'Cotton & Agro Supplies',
+      'Hardware & Shop Stock',
+    ],
+    cargoTagsUr: [
+      'شوگر ملز چینی و صنعتی مال',
+      'گندم، مکئی و زرعی اجناس',
+      'کھاد اور بیج کے تھیلے',
+      'گھریلو سامان و فرنیچر',
+      'کپاس و زرعی سپلائز',
+      'ہارڈ ویئر و دکان اسٹاک',
+    ],
+    checkpointsTitleEn: 'Tandlianwala Pickup Locations',
+    checkpointsTitleUr: 'تاندلیانوالہ کے اہم لوڈنگ پوائنٹس',
+    checkpointsEn: [
+      'Tandlianwala Ghalla Mandi',
+      'Samundri–Tandlianwala Road',
+      'Sugar Mills Industrial Belt',
+      'Kanjwani & Mamunkanjan Link',
+      'M-3 Tandlianwala / Samundri Link',
+      'City Wards & Nearby Villages',
+    ],
+    checkpointsUr: [
+      'تاندلیانوالہ غلہ منڈی',
+      'سمندری تاندلیانوالہ روڈ',
+      'شوگر ملز انڈسٹریل ایریا',
+      'کنجوانی و ماموں کانجن لنک',
+      'M-3 موٹروے انٹرچینج لنک',
+      'شہری و قریبی دیہی علاقے',
+    ],
+    twoWayNoteEn:
+      'Immediate two-way dispatch between Tandlianwala and Lahore, Faisalabad, Multan, Islamabad, and Karachi via Samundri HQ.',
+    twoWayNoteUr:
+      'تاندلیانوالہ سے لاہور، فیصل آباد، ملتان، اسلام آباد اور کراچی کے لیے براہِ راست دو طرفہ ٹرانسپورٹ۔',
+    specLabelEn:
+      'Backed by our nearby Okara Bypass, 466 Chowk Samundri Google Maps HQ & NTN 7779394-1.',
+    specLabelUr:
+      'قریبی 466 چوک سمندری گوگل میپس ہیڈ آفس اور NTN 7779394-1 کے ساتھ مکمل تصدیق شدہ۔',
+    fleetHeadingEn: 'Commercial & Shifting Fleet in Tandlianwala',
+    fleetHeadingUr: 'تاندلیانوالہ کے لیے دستیاب گاڑیاں',
+    sections: [
+      {
+        headingEn: '01. 25-Minute Neighboring Dispatch from 466 Chowk, Samundri',
+        headingUr: '01. سمندری 466 چوک سے تاندلیانوالہ میں 25 منٹ میں گاڑی دستیابی',
+        bodyEn: [
+          'Because Tandlianwala sits right next door to Samundri (~22 km away), Warraich Goods serves as the most reliable local dispatch partner for sugar mills, grain dealers, and families across Tehsil Tandlianwala and Kanjwani.',
+          'Customers can inspect vehicles or finalize written documentation directly at our nearby 466 Chowk, Okara Bypass office or book immediately on 0300-5370443.',
+        ],
+        bodyUr: [
+          'تاندلیانوالہ، سمندری سے محض 22 کلومیٹر کے فاصلے پر واقع ہے، جس کی وجہ سے وڑائچ گڈز تحصیل تاندلیانوالہ اور کنجوانی کی شوگر ملز، غلہ منڈی اور خاندانوں کے لیے فوری دستیاب مقامی پارٹنر ہے۔',
+          'آپ قریبی 466 چوک، اوکاڑہ بائی پاس سمندری دفتر میں بالمشافہ مل کر یا فون 0300-5370443 پر فوری گاڑی بک کروا سکتے ہیں۔',
+        ],
+      },
+      {
+        headingEn: '02. Sugar Mill, Agri-Mandi & Nationwide FTL Loads',
+        headingUr: '02. شوگر ملز، غلہ منڈی اور ملک گیر کمرشل لوڈنگ',
+        bodyEn: [
+          'From 3-ton Shahzore seed and fertilizer deliveries to 16-ton Sample and 28-ton Bedford sugar and grain shipments bound for KP, Sindh, or major Punjab cities, every truck operates under strict single-party FTL terms.',
+          'We issue computerized weighbridge slips immediately after loading and protect bagged commodities with double waterproof tarpaulins.',
+        ],
+        bodyUr: [
+          'کھاد و بیج کی 3 ٹن شہزور لوڈنگ سے لے کر کے پی کے، سندھ اور پنجاب کے بڑے شہروں کے لیے 16 ٹن سیمپل اور 28 ٹن بیڈفورڈ چینی و اجناس کی ترسیل تک تمام کام سنگل پارٹی فل لوڈ اصول کے تحت ہوتا ہے۔',
+          'لوڈنگ کے فوراً بعد کمپیوٹر کانٹا پرچی اور بارش سے بچاؤ کے لیے ڈبل واٹر پروف ترپال یقینی بنائی جاتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '03. Stress-Free Home Shifting from Tandlianwala',
+        headingUr: '03. تاندلیانوالہ سے گھر اور دفتر کی محفوظ شفٹنگ',
+        bodyEn: [
+          'Moving household goods from Tandlianwala or Kanjwani to Faisalabad, Lahore, or Islamabad is handled with dedicated Shahzore and Mazda trucks, careful tie-downs, and direct delivery without stand transfers.',
+        ],
+        bodyUr: [
+          'تاندلیانوالہ یا کنجوانی سے فیصل آباد، لاہور یا اسلام آباد گھر شفٹ کرنے کے لیے مخصوص شہزور اور مزدا گاڑیاں بغیر کسی اڈہ تبدیلی کے براہِ راست منزل پر پہنچتی ہیں۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'How far is your head office from Tandlianwala?',
+        questionUr: 'تاندلیانوالہ سے آپ کا مرکزی دفتر کتنے فاصلے پر ہے؟',
+        answerEn:
+          'Our office at Okara Bypass, Near 466 Chowk, Samundri is roughly 22 km from Tandlianwala, allowing trucks to reach within 25 to 35 minutes.',
+        answerUr:
+          'ہمارا دفتر اوکاڑہ بائی پاس، نزد 466 چوک سمندری تاندلیانوالہ سے تقریباً 22 کلومیٹر دور ہے، جہاں سے گاڑی 25 سے 35 منٹ میں پہنچ جاتی ہے۔',
+      },
+      {
+        questionEn: 'Can you load heavy Bedford or Sample trucks for sugar & grain mills?',
+        questionUr: 'کیا شوگر ملز اور غلہ منڈی کے لیے بیڈفورڈ یا سیمپل ٹرک دستیاب ہیں؟',
+        answerEn:
+          'Yes. 8–16 ton Sample trucks and 15–28+ ton Bedford haulers are available with FBR NTN 7779394-1 billing and computerized weight slips.',
+        answerUr:
+          'جی ہاں، 8 تا 16 ٹن سیمپل اور 15 تا 28+ ٹن بیڈفورڈ ٹرک NTN 7779394-1 بلٹی اور کانٹا پرچی کے ساتھ دستیاب ہیں۔',
+      },
+      {
+        questionEn: 'Do you also serve Kanjwani and Mamunkanjan near Tandlianwala?',
+        questionUr: 'کیا کنجوانی اور ماموں کانجن سے بھی گاڑی بک کی جا سکتی ہے؟',
+        answerEn:
+          'Yes, our trucks pick up commercial loads and household shifting consignments from Tandlianwala, Kanjwani, and Mamunkanjan for all Pakistani cities.',
+        answerUr:
+          'جی ہاں، تاندلیانوالہ کے ساتھ کنجوانی اور ماموں کانجن سے بھی پورے پاکستان کے لیے کمرشل اور گھریلو لوڈنگ دستیاب ہے۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-faisalabad-samundri',
+      'goods-transport-okara',
+      'goods-transport-jaranwala',
+      'lahore-to-samundri',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Tandlianwala',
+  },
+  {
+    slug: 'goods-transport-kamalia',
+    path: '/goods-transport-kamalia',
+    layoutVariant: 'national-ftl',
+    leadVehicleId: 'sample',
+    titleEn: 'Kamalia Goods & Khaddar Transport',
+    titleUr: 'کمالیہ گڈز اور کھدر ٹرانسپورٹ',
+    metaTitle: 'Goods Transport Kamalia & Khaddar | Warraich Goods',
+    metaDescription:
+      'Dedicated truck transport in Kamalia for Khaddar textiles, sugar mills, grains & home shifting across Pakistan. Book Shahzore, Mazda & Sample. 0300-5370443.',
+    badgeEn: 'Kamalia Khaddar & Agro Belt · Samundri HQ Dispatch · Since 2008',
+    badgeUr: 'کمالیہ کھدر و زرعی کوریڈور · سمندری ہیڈ آفس ڈسپیچ · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Kamalia',
+    h1Ur: 'کمالیہ میں کھدر، کمرشل کارگو اور گھریلو شفٹنگ سروس',
+    heroSummaryEn:
+      'Serving Kamalia’s renowned Khaddar weaving hubs, sugar mills, poultry farms, and residential neighborhoods, Warraich Goods dispatches moisture-protected Shahzore, Mazda, Sample, and Bedford trucks nationwide from our nearby Samundri head office.',
+    heroSummaryUr:
+      'کمالیہ کے مشہور کھدر بازار، پاور لومز، شوگر ملز، پولٹری فارمز اور رہائشی علاقوں کے لیے سمندری ہیڈ آفس سے پورے پاکستان میں مکمل واٹر پروف گاڑیوں کے ذریعے کمرشل مال برداری اور گھریلو شفٹنگ۔',
+    originId: 'kamalia',
+    destinationId: 'samundri',
+    highwayEn: 'Kamalia–Rajana–Samundri Road & M-3/M-4 Links',
+    highwayUr: 'کمالیہ رجانہ سمندری روڈ اور M-3/M-4 لنک',
+    transitEn: '50 – 65 Mins Truck Positioning',
+    transitUr: '50 تا 65 منٹ میں گاڑی پہنچ',
+    distanceEn: '53 km from Samundri HQ · All Pakistan',
+    distanceUr: 'سمندری ہیڈ آفس سے 53 کلومیٹر · ملک بھر',
+    image: 'images/cargo-textile-industrial-supplies.webp',
+    imageAltEn: 'Kamalia Khaddar fabric and commercial freight transport by Warraich Goods',
+    imageAltUr: 'کمالیہ کھدر کپڑا اور تجارتی کارگو ٹرانسپورٹ - وڑائچ گڈز',
+    shortLinkLabelEn: 'Kamalia Transport',
+    shortLinkLabelUr: 'کمالیہ ٹرانسپورٹ',
+    highlightsTitleEn: 'Kamalia Specialized Freight Standards',
+    highlightsTitleUr: 'کمالیہ ٹرانسپورٹ کے خصوصی معیارات',
+    highlightsEn: [
+      'Double waterproof tarpaulin sealing to keep Kamalia Khaddar fabric bales completely dry',
+      'Zero parcel mixing — dedicated trucks for textile wholesalers, sugar mills & grain traders',
+      'Direct M-3 & M-4 access toward Lahore, Karachi Port, Rawalpindi, Islamabad & Peshawar',
+      'Reliable full-truckload household and office shifting with clear written bilty (NTN 7779394-1)',
+    ],
+    highlightsUr: [
+      'کمالیہ کھدر کے بنڈلوں کو نمی اور بارش سے بچانے کے لیے ڈبل واٹر پروف ترپال',
+      'کسی دوسرے پارسل کی مکسنگ کے بغیر کھدر تاجروں، شوگر ملز اور آڑھتیوں کے لیے مخصوص گاڑی',
+      'لاہور، کراچی پورٹ، راولپنڈی، اسلام آباد اور پشاور کے لیے تیز موٹروے روٹس',
+      'گھریلو اور دفتری شفٹنگ کے لیے محفوظ گاڑی اور NTN 7779394-1 تحریری بلٹی',
+    ],
+    cargoTitleEn: 'Primary Cargo Types from Kamalia',
+    cargoTitleUr: 'کمالیہ سے روانہ ہونے والا اہم سامان',
+    cargoTagsEn: [
+      'Kamalia Khaddar & Fabric Bales',
+      'Power-Loom Yarn & Cloth',
+      'Sugar & Cane Mill Cargo',
+      'Wheat, Corn & Vegetables',
+      'Home Furniture & Shifting',
+      'Poultry Feed & Supplies',
+    ],
+    cargoTagsUr: [
+      'کمالیہ کھدر اور کپڑے کی گانٹھیں',
+      'پاور لومز دھاگہ و کپڑا',
+      'شوگر ملز کا مال',
+      'گندم، مکئی اور سبزیاں',
+      'گھریلو فرنیچر و شفٹنگ',
+      'پولٹری فیڈ و فارم سامان',
+    ],
+    checkpointsTitleEn: 'Kamalia Dispatch Points',
+    checkpointsTitleUr: 'کمالیہ کے اہم لوڈنگ پوائنٹس',
+    checkpointsEn: [
+      'Kamalia Khaddar Market & Looms',
+      'Kamalia Ghalla Mandi',
+      'Chichawatni–Kamalia Road',
+      'Rajana–Kamalia Highway',
+      'Sugar Mill & Agro Zones',
+      'City Colonies & Residential Sectors',
+    ],
+    checkpointsUr: [
+      'کمالیہ کھدر مارکیٹ و لومز',
+      'کمالیہ غلہ منڈی',
+      'چیچہ وطنی کمالیہ روڈ',
+      'رجانہ کمالیہ ہائی وے',
+      'شوگر ملز و زرعی علاقے',
+      'شہری و رہائشی کالونیاں',
+    ],
+    twoWayNoteEn:
+      'Dedicated nationwide dispatch from Kamalia plus cost-effective return trucks bringing yarn, fabric, and wholesale stock back into Kamalia.',
+    twoWayNoteUr:
+      'کمالیہ سے پورے پاکستان کے لیے براہِ راست ٹرک اور واپسی پر دھاگہ، کپڑا و تجارتی مال کمالیہ لانے کے لیے بیک ہال سہولت۔',
+    specLabelEn:
+      'Operated from Samundri Google Maps HQ (0300-5370443) · Moisture-safe tarpaulins & signed POD.',
+    specLabelUr:
+      'سمندری گوگل میپس ہیڈ آفس (0300-5370443) سے منسلک · محفوظ ترپال اور دستخط شدہ POD۔',
+    fleetHeadingEn: 'Recommended Fleet for Kamalia Shipments',
+    fleetHeadingUr: 'کمالیہ کے کارگو اور شفٹنگ کے لیے گاڑیاں',
+    sections: [
+      {
+        headingEn: '01. Protecting Kamalia Khaddar & Textile Bales in Transit',
+        headingUr: '01. کمالیہ کھدر اور ٹیکسٹائل کارگو کی محفوظ ترسیل',
+        bodyEn: [
+          'Kamalia Khaddar traders and weaving factories ship high-value fabric lots to wholesale markets in Lahore, Karachi, Rawalpindi, Islamabad, and Peshawar. Even minor moisture or friction from mixed freight can damage finished cloth.',
+          'Warraich Goods assigns strictly dedicated Shahzore, Mazda, and Sample trucks with clean decks, rope tie-downs, and double waterproof PVC tarpaulins so every bale arrives dry and intact.',
+        ],
+        bodyUr: [
+          'کمالیہ کے کھدر تاجر اور ویونگ فیکٹریاں لاہور، کراچی، راولپنڈی، اسلام آباد اور پشاور کی منڈیوں میں قیمتی کپڑا بھجواتی ہیں۔ عام مکس گاڑیوں میں نمی یا رگڑ سے کپڑے کو نقصان کا خطرہ رہتا ہے۔',
+          'وڑائچ گڈز میں آپ کو صاف ستھری باڈی، مضبوط رسے اور ڈبل واٹر پروف ترپال کے ساتھ 100% مخصوص شہزور، مزدا یا سیمپل گاڑی دی جاتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '02. Sugar Mill, Grain & Household Shifting Coverage',
+        headingUr: '02. شوگر ملز، زرعی اجناس اور گھریلو شفٹنگ سروس',
+        bodyEn: [
+          'Alongside textile freight, we handle bulk grain, maize, sugar mill supplies, and complete house or office moves from Kamalia to any city across Punjab, Sindh, and KP.',
+          'Our 53 km proximity from Samundri ensures fast vehicle positioning without inflated out-of-station deadhead charges.',
+        ],
+        bodyUr: [
+          'ٹیکسٹائل کے ساتھ ساتھ ہم کمالیہ سے گندم، مکئی، شوگر ملز کا مال اور مکمل گھر یا دفتر کی شفٹنگ پنجاب، سندھ اور کے پی کے کے تمام شہروں تک انجام دیتے ہیں۔',
+          'سمندری سے محض 53 کلومیٹر کے فاصلے کی وجہ سے گاڑی بروقت اور مناسب کرایہ پر دستیاب ہوتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '03. Verified Paperwork & Return Yarn/Stock Backhauls',
+        headingUr: '03. تصدیق شدہ بلٹی اور واپسی دھاگہ و خام مال بیک ہال',
+        bodyEn: [
+          'Every trip includes an official written bilty under FBR NTN 7779394-1, direct driver phone contact, and return backhaul options for weavers bringing yarn or machinery from Faisalabad, Lahore, or Karachi.',
+        ],
+        bodyUr: [
+          'ہر ٹرپ میں NTN 7779394-1 کے تحت تحریری بلٹی، ڈرائیور کا نمبر اور فیصل آباد، لاہور یا کراچی سے دھاگہ و مشینری منگوانے کے لیے واپسی بیک ہال سہولت شامل ہے۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'How do you protect Kamalia Khaddar bales from rain?',
+        questionUr: 'کمالیہ کھدر کے بنڈلوں کو بارش اور نمی سے کیسے محفوظ رکھا جاتا ہے؟',
+        answerEn:
+          'Every open or framed truck is sealed with double heavy-duty waterproof tarpaulins and inspected before departure from your Kamalia loading gate.',
+        answerUr:
+          'ہر گاڑی پر دوہری مضبوط واٹر پروف ترپال کس کر باندھی جاتی ہے اور روانگی سے قبل مکمل جانچ کی جاتی ہے۔',
+      },
+      {
+        questionEn: 'Can I book a single Shahzore or Mazda from Kamalia to Lahore or Karachi?',
+        questionUr: 'کیا کمالیہ سے لاہور یا کراچی کے لیے شہزور یا مزدا بک ہو سکتی ہے؟',
+        answerEn:
+          'Yes. Dedicated Shahzore pickups, Mazda 6-Wheelers, Sample trucks, and Bedford haulers are available year-round via 0300-5370443.',
+        answerUr:
+          'جی ہاں، کمالیہ سے لاہور، کراچی اور دیگر تمام شہروں کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیاں 0300-5370443 پر بک کی جا سکتی ہیں۔',
+      },
+      {
+        questionEn: 'Do you handle household furniture shifting from Kamalia?',
+        questionUr: 'کیا کمالیہ سے گھر کا فرنیچر اور سامان شفٹ کرنے کی سروس موجود ہے؟',
+        answerEn:
+          'Yes, we arrange full-load trucks specifically for your household furniture and appliances with direct delivery anywhere in Pakistan.',
+        answerUr:
+          'جی ہاں، گھریلو فرنیچر اور سامان کی ملک بھر میں براہِ راست ترسیل کے لیے مکمل مخصوص گاڑی فراہم کی جاتی ہے۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-toba-tek-singh',
+      'goods-transport-sahiwal',
+      'goods-transport-gojra',
+      'karachi-to-samundri',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Kamalia',
+  },
+  {
+    slug: 'goods-transport-jaranwala',
+    path: '/goods-transport-jaranwala',
+    layoutVariant: 'express-corridor',
+    leadVehicleId: 'mazda',
+    titleEn: 'Jaranwala Goods Transport & Shifting',
+    titleUr: 'جڑانوالہ گڈز ٹرانسپورٹ اور شفٹنگ',
+    metaTitle: 'Goods Transport & Shifting Jaranwala | Warraich Goods',
+    metaDescription:
+      'Fast full-truckload transport & home shifting in Jaranwala. Book Shahzore, Mazda, Sample & Bedford for rice, cotton, textiles & moves. Call 0300-5370443.',
+    badgeEn: 'Jaranwala Agri & Textile Belt · M-3 Access · Since 2008',
+    badgeUr: 'جڑانوالہ زرعی و ٹیکسٹائل بیلٹ · M-3 موٹروے رسائی · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Jaranwala',
+    h1Ur: 'جڑانوالہ میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
+    heroSummaryEn:
+      'Connecting Jaranwala’s rice and flour mills, cotton ginning units, sugar mills, and residential sectors with Lahore, Karachi, Islamabad, and all major Pakistani markets using dedicated Shahzore, Mazda, Sample, and Bedford trucks.',
+    heroSummaryUr:
+      'جڑانوالہ کی رائس و فلور ملز، کاٹن جننگ فیکٹریوں، شوگر ملز اور رہائشی علاقوں کو لاہور، کراچی، اسلام آباد اور ملک بھر کی منڈیوں سے ملانے والی تیز اور محفوظ فل ٹرک لوڈ (FTL) اور گھریلو شفٹنگ سروس۔',
+    originId: 'jaranwala',
+    destinationId: 'samundri',
+    highwayEn: 'Jaranwala–Lahore Road, Faisalabad Road & M-3 Motorway',
+    highwayUr: 'جڑانوالہ لاہور روڈ، فیصل آباد روڈ اور M-3 موٹروے',
+    transitEn: '45 – 60 Mins Truck Positioning',
+    transitUr: '45 تا 60 منٹ میں گاڑی پہنچ',
+    distanceEn: '58 km via Faisalabad Belt · Nationwide',
+    distanceUr: 'فیصل آباد بیلٹ سے 58 کلومیٹر · ملک بھر',
+    image: 'images/fleet-mazda-6-wheeler.webp',
+    imageAltEn: 'Mazda 6-wheeler and commercial freight trucks serving Jaranwala - Warraich Goods',
+    imageAltUr: 'جڑانوالہ کے لیے مزدا 6 وہیلر اور کمرشل ٹرک سروس - وڑائچ گڈز',
+    shortLinkLabelEn: 'Jaranwala Transport',
+    shortLinkLabelUr: 'جڑانوالہ ٹرانسپورٹ',
+    highlightsTitleEn: 'Jaranwala Freight & Shifting Highlights',
+    highlightsTitleUr: 'جڑانوالہ ٹرانسپورٹ کی نمایاں خوبیاں',
+    highlightsEn: [
+      'Direct highway positioning via Satiana/Samundri link and M-3 Jaranwala/Nankana corridors',
+      'Specialized FTL dispatch for rice mills, cotton ginning bales, fertilizer & textile looms',
+      'Same-day Lahore industrial deliveries and long-haul Karachi Port & KP transport',
+      'Dedicated household & office shifting with FBR NTN 7779394-1 official bilty & POD',
+    ],
+    highlightsUr: [
+      'ستیانہ سمندری لنک اور M-3 موٹروے کوریڈور کے ذریعے فوری گاڑی کی فراہمی',
+      'رائس ملز، کاٹن جننگ بیلز، کھاد اور ٹیکسٹائل ملز کے لیے خصوصی فل لوڈ ڈسپیچ',
+      'لاہور انڈسٹریل اسٹیٹس میں اسی روز ڈلیوری اور کراچی پورٹ و کے پی کے روٹس',
+      'گھریلو و دفتری شفٹنگ مع NTN 7779394-1 تحریری بلٹی اور دستخط شدہ POD',
+    ],
+    cargoTitleEn: 'Jaranwala Freight & Relocation Scope',
+    cargoTitleUr: 'جڑانوالہ سے لوڈ ہونے والا سامان',
+    cargoTagsEn: [
+      'Rice, Wheat & Corn Bags',
+      'Cotton Ginning Bales & Yarn',
+      'Sugar & Flour Mill Output',
+      'Home Shifting & Appliances',
+      'Fertilizer & Agro Chemicals',
+      'Industrial Cartons & Machinery',
+    ],
+    cargoTagsUr: [
+      'چاول، گندم اور مکئی بوریاں',
+      'کاٹن بیلز اور دھاگہ',
+      'چینی و آٹا ملز اسٹاک',
+      'گھریلو فرنیچر و برقی آلات',
+      'کھاد اور زرعی ادویات',
+      'صنعتی کارٹن و مشینری',
+    ],
+    checkpointsTitleEn: 'Jaranwala Loading Zones',
+    checkpointsTitleUr: 'جڑانوالہ کے اہم لوڈنگ زونز',
+    checkpointsEn: [
+      'Jaranwala Ghalla Mandi',
+      'Faisalabad–Jaranwala Industrial Belt',
+      'Jaranwala–Lahore Road',
+      'M-3 Jaranwala / Nankana Access',
+      'Satiana & Khurrianwala Link',
+      'Residential Towns & Colonies',
+    ],
+    checkpointsUr: [
+      'جڑانوالہ غلہ منڈی',
+      'فیصل آباد جڑانوالہ صنعتی بیلٹ',
+      'جڑانوالہ لاہور روڈ',
+      'M-3 جڑانوالہ و ننکانہ لنک',
+      'ستیانہ و کھرڑیانوالہ روڈ',
+      'رہائشی ٹاؤنز و کالونیاں',
+    ],
+    twoWayNoteEn:
+      'Two-way commercial FTL and return backhaul coordination connecting Jaranwala with Lahore, Faisalabad, Islamabad, and Karachi.',
+    twoWayNoteUr:
+      'جڑانوالہ سے لاہور، فیصل آباد، اسلام آباد اور کراچی کے لیے دو طرفہ کمرشل لوڈ اور واپسی بیک ہال کی سہولت۔',
+    specLabelEn:
+      'Central booking via Samundri Google Maps HQ (0300-5370443) · Weighbridge slip & waterproof tarpaulin.',
+    specLabelUr:
+      'سمندری گوگل میپس ہیڈ آفس (0300-5370443) سے بکنگ · کانٹا پرچی اور واٹر پروف ترپال۔',
+    fleetHeadingEn: 'Commercial Trucks Serving Jaranwala',
+    fleetHeadingUr: 'جڑانوالہ کے لیے دستیاب کمرشل فلیٹ',
+    sections: [
+      {
+        headingEn: '01. Rapid Connections to Lahore, Khurrianwala & M-3 Industrial City',
+        headingUr: '01. لاہور، کھرڑیانوالہ اور M-3 انڈسٹریل سٹی سے تیز رابطہ',
+        bodyEn: [
+          'Sitting directly between Faisalabad’s Khurrianwala industrial corridor and the Lahore–Jaranwala highway, Jaranwala businesses require dependable single-party trucks that load on time without waiting at crowded stands.',
+          'Our Samundri dispatch desk coordinates Shahzore, Mazda, Sample, and Bedford trucks straight to your factory gate or Ghalla Mandi shop.',
+        ],
+        bodyUr: [
+          'فیصل آباد کھرڑیانوالہ انڈسٹریل کوریڈور اور لاہور جڑانوالہ شاہراہ کے درمیان واقع ہونے کی وجہ سے جڑانوالہ کے تاجروں کو بروقت سنگل پارٹی ٹرک کی ضرورت رہتی ہے۔',
+          'ہمارا سمندری ڈسپیچ ڈیسک شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیاں براہِ راست فیکٹری گیٹ یا غلہ منڈی کی دکان پر پہنچاتا ہے۔',
+        ],
+      },
+      {
+        headingEn: '02. Rice, Cotton & Mill Supply Transport Across Provinces',
+        headingUr: '02. چاول، کپاس اور ملز کے سامان کی بین الصوبائی ترسیل',
+        bodyEn: [
+          'From bagged Basmati rice and cotton bales to sugar mill and fertilizer consignments, every load is weighed on a computerized weighbridge and sealed under double waterproof tarpaulins before highway entry.',
+        ],
+        bodyUr: [
+          'باسمتی چاول، کپاس کی گانٹھوں، چینی اور کھاد کے تمام لوڈز کو کمپیوٹرائزڈ کانٹا پرچی اور ڈبل واٹر پروف ترپال کے ساتھ ہائی وے پر روانہ کیا جاتا ہے۔',
+        ],
+      },
+      {
+        headingEn: '03. Direct Household & Office Relocation from Jaranwala',
+        headingUr: '03. جڑانوالہ سے گھر اور دفتر کی براہِ راست منتقلی',
+        bodyEn: [
+          'Families shifting between Jaranwala and Lahore, Islamabad, Rawalpindi, or Multan get dedicated vehicles scaled to their room count, with zero parcel mixing and upfront PKR rates.',
+        ],
+        bodyUr: [
+          'جڑانوالہ سے لاہور، اسلام آباد، راولپنڈی یا ملتان گھر شفٹ کرنے والے خاندانوں کو سامان کے مطابق مخصوص گاڑی مناسب اور طے شدہ کرایہ پر فراہم کی جاتی ہے۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'How long does it take to position a truck in Jaranwala?',
+        questionUr: 'جڑانوالہ میں گاڑی پہنچنے میں کتنا وقت لگتا ہے؟',
+        answerEn:
+          'Depending on vehicle size and exact loading point around Jaranwala or Satiana Road, matched trucks typically arrive within 45 to 60 minutes.',
+        answerUr:
+          'گاڑی کے سائز اور جڑانوالہ یا ستیانہ روڈ کی لوکیشن کے مطابق ٹرک عموماً 45 سے 60 منٹ میں پہنچ جاتا ہے۔',
+      },
+      {
+        questionEn: 'Do you cover rice mills and factories along Lahore–Jaranwala Road?',
+        questionUr: 'کیا لاہور جڑانوالہ روڈ کی رائس ملز اور فیکٹریوں سے مال لوڈ ہوتا ہے؟',
+        answerEn:
+          'Yes. We serve rice mills, cotton factories, and industrial godowns along Lahore–Jaranwala Road, Khurrianwala link, and Ghalla Mandi.',
+        answerUr:
+          'جی ہاں، لاہور جڑانوالہ روڈ، کھرڑیانوالہ لنک اور غلہ منڈی کی تمام رائس ملز و فیکٹریوں سے مال لوڈ کیا جاتا ہے۔',
+      },
+      {
+        questionEn: 'Are return loads available back into Jaranwala from Karachi or Lahore?',
+        questionUr: 'کیا کراچی یا لاہور سے جڑانوالہ کے لیے واپسی بیک ہال گاڑی مل جاتی ہے؟',
+        answerEn:
+          'Yes. Call or WhatsApp 0300-5370443 for active backhaul slots returning from Lahore, Karachi, or Islamabad toward Jaranwala and Faisalabad.',
+        answerUr:
+          'جی ہاں، لاہور، کراچی یا اسلام آباد سے جڑانوالہ اور فیصل آباد واپسی بیک ہال گاڑیوں کے لیے 0300-5370443 پر رابطہ کریں۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-faisalabad-samundri',
+      'goods-transport-tandlianwala',
+      'lahore-to-samundri',
+      'full-truckload-services-pakistan',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Jaranwala',
+  },
+  {
+    slug: 'goods-transport-okara',
+    path: '/goods-transport-okara',
+    layoutVariant: 'long-haul',
+    leadVehicleId: 'bedford',
+    titleEn: 'Okara Goods Transport & Shifting',
+    titleUr: 'اوکاڑہ گڈز ٹرانسپورٹ اور شفٹنگ',
+    metaTitle: 'Goods Transport & Truck Booking Okara | Warraich Goods',
+    metaDescription:
+      'Trusted FTL truck transport & home shifting in Okara via Okara Bypass & N-5. Book Shahzore, Mazda, Sample & Bedford for potato, maize & cargo. 0300-5370443.',
+    badgeEn: 'Okara Bypass & N-5 GT Road · Direct Link to Samundri HQ · Since 2008',
+    badgeUr: 'اوکاڑہ بائی پاس و N-5 جی ٹی روڈ · سمندری آفس سے براہِ راست لنک · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Okara',
+    h1Ur: 'اوکاڑہ میں گڈز ٹرانسپورٹ، کولڈ اسٹوریج کارگو اور شفٹنگ',
+    heroSummaryEn:
+      'Anchored directly along the Okara Bypass corridor linking Samundri and N-5 National Highway, Warraich Goods serves Okara’s potato cold storages, maize/rice mills, dairy farms, and residential sectors with nationwide full-truckload transport and home shifting.',
+    heroSummaryUr:
+      'اوکاڑہ بائی پاس اور N-5 جی ٹی روڈ کوریڈور سے براہِ راست منسلک وڑائچ گڈز ٹرانسپورٹ کمپنی اوکاڑہ کے آلو کولڈ اسٹوریجز، مکئی و رائس ملز، ڈیری فارمز اور رہائشی علاقوں کے لیے پورے پاکستان میں فل ٹرک لوڈ اور گھریلو شفٹنگ فراہم کرتی ہے۔',
+    originId: 'okara',
+    destinationId: 'samundri',
+    highwayEn: 'Okara Bypass, N-5 GT Road & Samundri–Okara Road',
+    highwayUr: 'اوکاڑہ بائی پاس، N-5 جی ٹی روڈ اور سمندری اوکاڑہ روڈ',
+    transitEn: '55 – 75 Mins Truck Positioning',
+    transitUr: '55 تا 75 منٹ میں گاڑی پہنچ',
+    distanceEn: '63 km from Samundri HQ · All Pakistan',
+    distanceUr: 'سمندری ہیڈ آفس سے 63 کلومیٹر · ملک بھر',
+    image: 'images/fleet-sample-extended.webp',
+    imageAltEn: 'Sample and Bedford heavy truck freight in Okara by Warraich Goods',
+    imageAltUr: 'اوکاڑہ میں سیمپل اور بیڈفورڈ ہیوی ٹرک ٹرانسپورٹ - وڑائچ گڈز',
+    shortLinkLabelEn: 'Okara Transport',
+    shortLinkLabelUr: 'اوکاڑہ ٹرانسپورٹ',
+    highlightsTitleEn: 'Okara & N-5 Freight Capabilities',
+    highlightsTitleUr: 'اوکاڑہ اور N-5 ٹرانسپورٹ کی خصوصیات',
+    highlightsEn: [
+      'Direct Samundri–Okara Bypass link (~63 km) for fast truck arrival at cold storages & mandis',
+      'High-volume Sample (16T) and Bedford (28T+) trucks for potato, maize, rice & feed bags',
+      'N-5 GT Road & M-3/M-5 connectivity to Lahore, Karachi Sabzi Mandi, Islamabad & Peshawar',
+      'Dedicated household and military/government transfer shifting with FBR NTN 7779394-1 bilty',
+    ],
+    highlightsUr: [
+      'سمندری اوکاڑہ بائی پاس روڈ (63 کلومیٹر) کے ذریعے کولڈ اسٹوریجز اور منڈیوں تک فوری رسائی',
+      'آلو، مکئی، چاول اور فیڈ کی بوریاں لے جانے کے لیے سیمپل (16 ٹن) اور بیڈفورڈ (28+ ٹن) ٹرک',
+      'لاہور، کراچی سبزی منڈی، اسلام آباد اور پشاور کے لیے N-5 اور موٹروے روٹس',
+      'گھریلو اور ملازمتی تبادلہ شفٹنگ مع NTN 7779394-1 تحریری بلٹی اور کانٹا پرچی',
+    ],
+    cargoTitleEn: 'Okara Agricultural, Cold-Storage & Shifting Loads',
+    cargoTitleUr: 'اوکاڑہ سے لوڈ ہونے والا اہم سامان',
+    cargoTagsEn: [
+      'Potato & Seed Cold-Storage Bags',
+      'Maize, Rice & Wheat Sacks',
+      'Dairy & Cattle Feed Stock',
+      'Home & Officer Transfer Shifting',
+      'Cotton & Agro Packaging',
+      'Industrial & Hardware Loads',
+    ],
+    cargoTagsUr: [
+      'آلو اور بیج کولڈ اسٹوریج بوریاں',
+      'مکئی، چاول اور گندم',
+      'ڈیری و ونڈا فیڈ اسٹاک',
+      'گھریلو و تبادلہ شفٹنگ',
+      'کپاس و زرعی پیکجنگ',
+      'صنعتی و ہارڈ ویئر سامان',
+    ],
+    checkpointsTitleEn: 'Okara Dispatch & Loading Areas',
+    checkpointsTitleUr: 'اوکاڑہ کے اہم لوڈنگ علاقے',
+    checkpointsEn: [
+      'Okara Sabzi & Ghalla Mandi',
+      'Okara Bypass Cold Storage Belt',
+      'N-5 GT Road & Renala Khurd',
+      'Depalpur & Haveli Lakha Link',
+      'Okara Cantt & Residential Sectors',
+      'M-3 & N-5 Highway Junctions',
+    ],
+    checkpointsUr: [
+      'اوکاڑہ سبزی و غلہ منڈی',
+      'اوکاڑہ بائی پاس کولڈ اسٹوریج بیلٹ',
+      'N-5 جی ٹی روڈ و رینالہ خورد',
+      'دیپالپور و حویلی لکھا لنک',
+      'اوکاڑہ کینٹ و رہائشی سیکٹرز',
+      'M-3 اور N-5 ہائی وے لنکس',
+    ],
+    twoWayNoteEn:
+      'Two-way full truckload dispatches linking Okara, Renala Khurd & Depalpur with Karachi, Lahore, Islamabad, and Peshawar.',
+    twoWayNoteUr:
+      'اوکاڑہ، رینالہ خورد اور دیپالپور سے کراچی، لاہور، اسلام آباد اور پشاور کے درمیان دو طرفہ فل ٹرک لوڈ سروس۔',
+    specLabelEn:
+      'Coordinated from Samundri Google Maps HQ (0300-5370443) · Axle-compliant scale slips & double tarps.',
+    specLabelUr:
+      'سمندری گوگل میپس ہیڈ آفس (0300-5370443) سے منسلک · ایکسل قوانین کے مطابق کانٹا پرچی اور ڈبل ترپال۔',
+    fleetHeadingEn: 'Heavy & Shifting Fleet Available in Okara',
+    fleetHeadingUr: 'اوکاڑہ کے لیے دستیاب ہیوی اور شفٹنگ گاڑیاں',
+    sections: [
+      {
+        headingEn: '01. Cold-Storage Potato, Maize & Agro Dispatch from Okara',
+        headingUr: '01. اوکاڑہ کولڈ اسٹوریج، آلو اور مکئی کی ملک گیر ترسیل',
+        bodyEn: [
+          'Okara is one of Pakistan’s largest hubs for potato and maize production. During peak harvest and cold-storage dispatch windows, traders need reliable 10-ton Mazda, 16-ton Sample, and 28-ton Bedford haulers that reach loading docks promptly.',
+          'Our Samundri office connects straight onto Okara Bypass (~63 km), supplying inspected trucks with NHA axle-compliant computer scale slips and double tarpaulins.',
+        ],
+        bodyUr: [
+          'اوکاڑہ پاکستان میں آلو اور مکئی کی پیداوار کا سب سے بڑا مرکز ہے۔ سیزن اور کولڈ اسٹوریج ڈسپیچ کے دوران تاجروں کو بروقت مزدا، سیمپل اور بیڈفورڈ گاڑیوں کی ضرورت ہوتی ہے۔',
+          'ہمارا سمندری ہیڈ آفس اوکاڑہ بائی پاس کے ذریعے براہِ راست 63 کلومیٹر کے فاصلے سے ایکسل قوانین کے مطابق کانٹا پرچی اور ڈبل ترپال والی گاڑیاں فراہم کرتا ہے۔',
+        ],
+      },
+      {
+        headingEn: '02. N-5 GT Road Long-Haul & Karachi/KP Supply Runs',
+        headingUr: '02. N-5 جی ٹی روڈ سے کراچی اور کے پی کے طویل روٹس',
+        bodyEn: [
+          'Positioned along N-5 National Highway, cargo from Okara, Renala Khurd, and Depalpur moves cleanly north toward Lahore, Islamabad, and Peshawar or south toward Multan and Karachi Port.',
+        ],
+        bodyUr: [
+          'N-5 نیشنل ہائی وے پر واقع ہونے کی بدولت اوکاڑہ، رینالہ خورد اور دیپالپور سے مال تیزی سے لاہور، اسلام آباد، پشاور یا جنوب میں ملتان اور کراچی پورٹ روانہ ہوتا ہے۔',
+        ],
+      },
+      {
+        headingEn: '03. Verified Household & Cantt Transfer Shifting in Okara',
+        headingUr: '03. اوکاڑہ میں گھریلو اور سرکاری تبادلہ شفٹنگ',
+        bodyEn: [
+          'We arrange dedicated Shahzore pickups and Mazda 6-Wheelers for families and officers transferring to or from Okara Cantt and residential colonies, complete with written bilty records and upfront rates.',
+        ],
+        bodyUr: [
+          'اوکاڑہ کینٹ اور رہائشی کالونیوں میں سرکاری و فیملی تبادلوں پر گھر شفٹنگ کے لیے تحریری بلٹی اور شفاف کرایہ کے ساتھ مخصوص شہزور اور مزدا گاڑیاں فراہم کی جاتی ہیں۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'Do you load potato and maize bags from Okara cold storages?',
+        questionUr: 'کیا اوکاڑہ کے کولڈ اسٹوریجز سے آلو اور مکئی کے فل ٹرک لوڈ کیے جاتے ہیں؟',
+        answerEn:
+          'Yes. We regularly dispatch Mazda, Sample, and Bedford trucks from Okara cold storages and mandis to Lahore, Islamabad, Peshawar, and Karachi.',
+        answerUr:
+          'جی ہاں، اوکاڑہ کے کولڈ اسٹوریجز اور منڈیوں سے لاہور، اسلام آباد، پشاور اور کراچی کے لیے مزدا، سیمپل اور بیڈفورڈ ٹرک باقاعدگی سے لوڈ ہوتے ہیں۔',
+      },
+      {
+        questionEn: 'Can families book home shifting from Okara Cantt or Bypass?',
+        questionUr: 'کیا اوکاڑہ کینٹ یا بائی پاس سے گھر شفٹ کرنے کے لیے گاڑی مل جاتی ہے؟',
+        answerEn:
+          'Yes. Call or WhatsApp 0300-5370443 to book a dedicated Shahzore or Mazda truck with double waterproof tarpaulins for any city in Pakistan.',
+        answerUr:
+          'جی ہاں، پورے پاکستان کے کسی بھی شہر میں گھر شفٹ کرنے کے لیے 0300-5370443 پر شہزور یا مزدا گاڑی بک کی جا سکتی ہے۔',
+      },
+      {
+        questionEn: 'Do you also pick up from Renala Khurd and Depalpur?',
+        questionUr: 'کیا رینالہ خورد اور دیپالپور سے بھی ٹرک بک ہو سکتے ہیں؟',
+        answerEn:
+          'Yes, our trucks cover Okara city, Renala Khurd, Depalpur, and neighboring agricultural belts.',
+        answerUr:
+          'جی ہاں، اوکاڑہ شہر کے ساتھ رینالہ خورد، دیپالپور اور ملحقہ زرعی علاقوں سے بھی سروس دستیاب ہے۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-sahiwal',
+      'goods-transport-tandlianwala',
+      'karachi-to-samundri',
+      'lahore-to-samundri',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Okara',
+  },
+  {
+    slug: 'goods-transport-sahiwal',
+    path: '/goods-transport-sahiwal',
+    layoutVariant: 'shifting-corridor',
+    leadVehicleId: 'mazda',
+    titleEn: 'Sahiwal Goods Transport & Shifting',
+    titleUr: 'ساہیوال گڈز ٹرانسپورٹ اور شفٹنگ',
+    metaTitle: 'Goods Transport & Shifting Sahiwal | Warraich Goods',
+    metaDescription:
+      'Dedicated truck booking & home shifting in Sahiwal, Chichawatni & Yusafwala across Pakistan. Book Shahzore, Mazda, Sample & Bedford. Call 0300-5370443.',
+    badgeEn: 'Sahiwal Industrial Estate & N-5 · Samundri HQ Link · Since 2008',
+    badgeUr: 'ساہیوال انڈسٹریل اسٹیٹ و N-5 · سمندری آفس لنک · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Sahiwal',
+    h1Ur: 'ساہیوال میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ سروس',
+    heroSummaryEn:
+      'Serving Sahiwal Small Industrial Estate, Yusafwala agro hubs, Harappa, and residential sectors directly from our Samundri head office (~53 km), Warraich Goods provides full-truckload commercial freight and door-to-door home shifting across Pakistan.',
+    heroSummaryUr:
+      'سمندری ہیڈ آفس سے تقریباً 53 کلومیٹر کے فاصلے پر واقع ساہیوال اسمال انڈسٹریل اسٹیٹ، یوسف والا، ہڑپہ اور رہائشی علاقوں کے لیے پورے پاکستان میں مکمل گاڑی (FTL) اور گھریلو شفٹنگ کی بااعتماد سہولت۔',
+    originId: 'sahiwal',
+    destinationId: 'samundri',
+    highwayEn: 'Samundri–Sahiwal Road & N-5 National Highway',
+    highwayUr: 'سمندری ساہیوال روڈ اور N-5 نیشنل ہائی وے',
+    transitEn: '50 – 65 Mins Truck Positioning',
+    transitUr: '50 تا 65 منٹ میں گاڑی پہنچ',
+    distanceEn: '53 km from Samundri HQ · All Pakistan',
+    distanceUr: 'سمندری ہیڈ آفس سے 53 کلومیٹر · ملک بھر',
+    image: 'images/corporate-factory-dispatch.webp',
+    imageAltEn: 'Factory dispatch and commercial goods transport in Sahiwal by Warraich Goods',
+    imageAltUr: 'ساہیوال انڈسٹریل اسٹیٹ اور فیکٹری مال برداری - وڑائچ گڈز',
+    shortLinkLabelEn: 'Sahiwal Transport',
+    shortLinkLabelUr: 'ساہیوال ٹرانسپورٹ',
+    highlightsTitleEn: 'Sahiwal Logistics & Shifting Advantages',
+    highlightsTitleUr: 'ساہیوال ٹرانسپورٹ و شفٹنگ کی خصوصیات',
+    highlightsEn: [
+      'Direct ~53 km access from Samundri HQ to Sahiwal Industrial Estate & Ghalla Mandi',
+      'Ideal for dairy/food packaging, maize, cotton ginning, cold-storage & machinery loads',
+      'Clean single-party Shahzore & Mazda trucks for family home & office shifting',
+      'Official FBR NTN 7779394-1 tax invoicing, computerized scale slips & signed PODs',
+    ],
+    highlightsUr: [
+      'سمندری ہیڈ آفس سے ساہیوال انڈسٹریل اسٹیٹ و غلہ منڈی تک محض 53 کلومیٹر کی تیز رسائی',
+      'ڈیری و فوڈ پیکجنگ، مکئی، کاٹن جننگ، کولڈ اسٹوریج اور مشینری کے فل لوڈز',
+      'فیملی گھر اور آفس شفٹنگ کے لیے صاف ستھری شہزور اور مزدا گاڑیاں',
+      'ایف بی آر NTN 7779394-1 انوائسنگ، کمپیوٹر کانٹا پرچی اور دستخط شدہ POD',
+    ],
+    cargoTitleEn: 'Commercial & Household Cargo in Sahiwal',
+    cargoTitleUr: 'ساہیوال سے عام لوڈ ہونے والا سامان',
+    cargoTagsEn: [
+      'Food & Dairy Packaging',
+      'Maize, Cotton & Wheat',
+      'Small Industrial Estate Goods',
+      'Home & Office Shifting',
+      'Potato Cold-Storage Lots',
+      'Steel & Hardware Stock',
+    ],
+    cargoTagsUr: [
+      'فوڈ و ڈیری پیکجنگ مال',
+      'مکئی، کپاس اور گندم',
+      'اسمال انڈسٹریل اسٹیٹ کارگو',
+      'گھر و دفتر شفٹنگ',
+      'کولڈ اسٹوریج آلو اسٹاک',
+      'اسٹیل و ہارڈ ویئر سامان',
+    ],
+    checkpointsTitleEn: 'Sahiwal Coverage Zones',
+    checkpointsTitleUr: 'ساہیوال کے لوڈنگ علاقے',
+    checkpointsEn: [
+      'Sahiwal Small Industrial Estate',
+      'Sahiwal Ghalla & Sabzi Mandi',
+      'Yusafwala & Harappa Corridor',
+      'N-5 GT Road & Bypass',
+      'Farid Town & Shadman Colonies',
+      'Chichawatni & Arifwala Links',
+    ],
+    checkpointsUr: [
+      'ساہیوال اسمال انڈسٹریل اسٹیٹ',
+      'ساہیوال غلہ و سبزی منڈی',
+      'یوسف والا و ہڑپہ کوریڈور',
+      'N-5 جی ٹی روڈ و بائی پاس',
+      'فرید ٹاؤن و شادمان کالونیاں',
+      'چیچہ وطنی و عارف والا لنکس',
+    ],
+    twoWayNoteEn:
+      'Two-way FTL and backhaul coverage connecting Sahiwal & Chichawatni with Lahore, Multan, Islamabad, and Karachi.',
+    twoWayNoteUr:
+      'ساہیوال اور چیچہ وطنی سے لاہور، ملتان، اسلام آباد اور کراچی کے درمیان دو طرفہ کمرشل و بیک ہال سروس۔',
+    specLabelEn:
+      'Dispatched under Samundri Google Maps HQ verification (0300-5370443) · NTN 7779394-1.',
+    specLabelUr:
+      'سمندری گوگل میپس ہیڈ آفس (0300-5370443) کی نگرانی میں · NTN 7779394-1 تصدیق شدہ۔',
+    fleetHeadingEn: 'Trucks Available for Sahiwal Dispatch',
+    fleetHeadingUr: 'ساہیوال کے لیے دستیاب گاڑیاں',
+    sections: [
+      {
+        headingEn: '01. Industrial Estate, Yusafwala & Agro-Processing Logistics',
+        headingUr: '01. ساہیوال انڈسٹریل اسٹیٹ اور زرعی ملز کے لیے کمرشل ٹرانسپورٹ',
+        bodyEn: [
+          'Sahiwal’s Small Industrial Estate, dairy and food processing plants, Yusafwala maize centers, and cotton ginning factories depend on timely full-truckload transport with proper tax invoicing.',
+          'Operating just 53 km away in Samundri, Warraich Goods provides dedicated Mazda, Sample, and Bedford trucks backed by FBR NTN 7779394-1 billing and signed delivery proofs.',
+        ],
+        bodyUr: [
+          'ساہیوال اسمال انڈسٹریل اسٹیٹ، ڈیری و فوڈ ملز، یوسف والا مکئی مراکز اور کاٹن فیکٹریوں کو بروقت گاڑی اور باقاعدہ ٹیکس انوائس کی ضرورت ہوتی ہے۔',
+          'محض 53 کلومیٹر کے فاصلے سے وڑائچ گڈز NTN 7779394-1 بلٹی اور دستخط شدہ POD کے ساتھ مزدا، سیمپل اور بیڈفورڈ گاڑیاں فراہم کرتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '02. Home & Office Shifting Across Punjab & Pakistan',
+        headingUr: '02. ساہیوال سے پنجاب اور ملک بھر میں گھریلو و دفتری شفٹنگ',
+        bodyEn: [
+          'Residents of Farid Town, Shadman Town, Scheme No. 2, and Civil Lines relocating to Lahore, Multan, Islamabad, or Karachi can book clean Shahzore or Mazda trucks dedicated solely to their household items.',
+        ],
+        bodyUr: [
+          'فرید ٹاؤن، شادمان ٹاؤن، سول لائنز اور دیگر کالونیوں سے لاہور، ملتان، اسلام آباد یا کراچی منتقل ہونے والے خاندان صرف اپنے سامان کے لیے مخصوص شہزور یا مزدا بک کر سکتے ہیں۔',
+        ],
+      },
+      {
+        headingEn: '03. N-5 Highway & Return Backhaul Availability',
+        headingUr: '03. N-5 ہائی وے اور واپسی لوڈ (بیک ہال) سہولت',
+        bodyEn: [
+          'Direct positioning on N-5 GT Road links Sahiwal smoothly to Lahore and Multan motorways while giving local traders access to cost-effective return trucks coming back from Karachi Port and northern cities.',
+        ],
+        bodyUr: [
+          'N-5 جی ٹی روڈ پر براہِ راست رسائی کے باعث ساہیوال سے لاہور، ملتان اور کراچی پورٹ تک آمدورفت تیز رہتی ہے اور واپسی بیک ہال گاڑیاں مناسب ریٹ پر ملتی ہیں۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'How long does it take for a truck to reach Sahiwal from your office?',
+        questionUr: 'آپ کے دفتر سے ساہیوال گاڑی پہنچنے میں کتنا وقت لگتا ہے؟',
+        answerEn:
+          'Sahiwal is roughly 53 km from our Samundri yard, so booked trucks normally arrive at Sahiwal loading gates within 50 to 65 minutes.',
+        answerUr:
+          'ساہیوال ہمارے سمندری دفتر سے تقریباً 53 کلومیٹر دور ہے، اس لیے گاڑی عموماً 50 سے 65 منٹ میں پہنچ جاتی ہے۔',
+      },
+      {
+        questionEn: 'Do you serve Yusafwala, Harappa, and Chichawatni as well?',
+        questionUr: 'کیا یوسف والا، ہڑپہ اور چیچہ وطنی سے بھی لوڈنگ دستیاب ہے؟',
+        answerEn:
+          'Yes. We cover Sahiwal city, Yusafwala, Harappa, and Chichawatni for both commercial FTL freight and home shifting.',
+        answerUr:
+          'جی ہاں، ساہیوال شہر کے ساتھ یوسف والا، ہڑپہ اور چیچہ وطنی سے بھی کمرشل اور گھریلو شفٹنگ کی جاتی ہے۔',
+      },
+      {
+        questionEn: 'Can corporate factories in Sahiwal get formal NTN tax invoices?',
+        questionUr: 'کیا ساہیوال کی فیکٹریوں کو باقاعدہ NTN ٹیکس انوائس مل سکتی ہے؟',
+        answerEn:
+          'Yes. We issue official tax invoices under NTN 7779394-1 along with computerized weighbridge slips and stamped POD receipts.',
+        answerUr:
+          'جی ہاں، NTN 7779394-1 کے تحت باقاعدہ ٹیکس انوائس، کانٹا پرچی اور وصول کنندہ کی دستخط شدہ POD دی جاتی ہے۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-okara',
+      'goods-transport-kamalia',
+      'multan-to-samundri',
+      'lahore-to-samundri',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Sahiwal',
+  },
+  {
+    slug: 'goods-transport-jhang',
+    path: '/goods-transport-jhang',
+    layoutVariant: 'national-ftl',
+    leadVehicleId: 'bedford',
+    titleEn: 'Jhang Goods Transport & Shifting',
+    titleUr: 'جھنگ گڈز ٹرانسپورٹ اور شفٹنگ',
+    metaTitle: 'Goods Transport & Shifting Jhang | Warraich Goods',
+    metaDescription:
+      'Dedicated full-truckload freight & home shifting in Jhang & Shorkot across Pakistan. Book Shahzore, Mazda, Sample & Bedford via M-4. Call 0300-5370443.',
+    badgeEn: 'Jhang, Shorkot & M-4 Access · Samundri HQ Dispatch · Since 2008',
+    badgeUr: 'جھنگ، شورکوٹ و M-4 کوریڈور · سمندری آفس ڈسپیچ · 2008 سے',
+    h1En: 'Goods Transport & Home Shifting in Jhang',
+    h1Ur: 'جھنگ میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ سروس',
+    heroSummaryEn:
+      'Serving Jhang Sadar, Satellite Town, Shorkot, and cotton/sugar mill zones across District Jhang, Warraich Goods dispatches dedicated Shahzore, Mazda, Sample, and Bedford trucks nationwide via M-4 Motorway links and our Samundri head office.',
+    heroSummaryUr:
+      'جھنگ صدر، سیٹلائٹ ٹاؤن، شورکوٹ اور ضلع جھنگ کی کاٹن و شوگر ملز کے لیے M-4 موٹروے اور سمندری ہیڈ آفس کے ذریعے پورے پاکستان میں مکمل گاڑی (FTL) اور گھریلو شفٹنگ کی سروس۔',
+    originId: 'jhang',
+    destinationId: 'samundri',
+    highwayEn: 'Jhang–Gojra / Toba Road & M-4 Motorway',
+    highwayUr: 'جھنگ گوجرہ / ٹوبہ روڈ اور M-4 موٹروے',
+    transitEn: '65 – 85 Mins Truck Positioning',
+    transitUr: '65 تا 85 منٹ میں گاڑی پہنچ',
+    distanceEn: '75 km via Gojra/TTS · All Pakistan',
+    distanceUr: 'گوجرہ/ٹوبہ سے 75 کلومیٹر · ملک بھر',
+    image: 'images/fleet-bedford-heavy.webp',
+    imageAltEn: 'Bedford heavy hauler and commercial freight in Jhang by Warraich Goods',
+    imageAltUr: 'جھنگ کے لیے بیڈفورڈ ہیوی ٹرک اور کمرشل مال برداری - وڑائچ گڈز',
+    shortLinkLabelEn: 'Jhang Transport',
+    shortLinkLabelUr: 'جھنگ ٹرانسپورٹ',
+    highlightsTitleEn: 'Jhang & Shorkot Freight Standards',
+    highlightsTitleUr: 'جھنگ اور شورکوٹ ٹرانسپورٹ خصوصیات',
+    highlightsEn: [
+      'Fast routing via Gojra/Toba Tek Singh & M-4 Motorway Interchanges (Shorkot & Gojra)',
+      'Heavy-duty Bedford (28T+) and Sample (16T) trucks for cotton ginning, sugar & grain mills',
+      'Clean Shahzore and Mazda trucks for safe family home shifting & officer relocations',
+      'Direct central dispatch at 0300-5370443 with NTN 7779394-1 bilty & double tarpaulins',
+    ],
+    highlightsUr: [
+      'گوجرہ، ٹوبہ ٹیک سنگھ اور M-4 شورکوٹ انٹرچینج کے ذریعے تیز رفتار رسائی',
+      'کاٹن جننگ، شوگر اور غلہ ملز کے لیے بیڈفورڈ (28+ ٹن) اور سیمپل (16 ٹن) ہیوی ٹرکس',
+      'خاندانوں اور سرکاری افسران کی گھریلو شفٹنگ کے لیے محفوظ شہزور و مزدا گاڑیاں',
+      'مرکزی نمبر 0300-5370443 پر بکنگ مع NTN 7779394-1 تحریری بلٹی و ڈبل ترپال',
+    ],
+    cargoTitleEn: 'Jhang Commercial & Shifting Categories',
+    cargoTitleUr: 'جھنگ سے لوڈ ہونے والا اہم مال',
+    cargoTagsEn: [
+      'Cotton Bales & Ginning Stock',
+      'Sugar, Rice & Wheat Sacks',
+      'Home & Cantt/Town Shifting',
+      'Steel, Cement & Hardware',
+      'Fertilizer & Agro Supplies',
+      'Industrial Machinery',
+    ],
+    cargoTagsUr: [
+      'کپاس کی گانٹھیں و جننگ اسٹاک',
+      'چینی، چاول اور گندم',
+      'گھریلو و ٹاؤن شفٹنگ',
+      'لوہا، سیمنٹ و ہارڈ ویئر',
+      'کھاد اور زرعی سپلائز',
+      'صنعتی مشینری',
+    ],
+    checkpointsTitleEn: 'Jhang & District Loading Points',
+    checkpointsTitleUr: 'ضلع جھنگ کے لوڈنگ پوائنٹس',
+    checkpointsEn: [
+      'Jhang Sadar & Ghalla Mandi',
+      'Satellite Town & Civil Lines',
+      'Shorkot & M-4 Shorkot Interchange',
+      'Jhang–Gojra & Jhang–Faisalabad Roads',
+      'Sugar & Cotton Mill Belts',
+      'Chiniot & Sargodha Link Roads',
+    ],
+    checkpointsUr: [
+      'جھنگ صدر اور غلہ منڈی',
+      'سیٹلائٹ ٹاؤن و سول لائنز',
+      'شورکوٹ اور M-4 شورکوٹ انٹرچینج',
+      'جھنگ گوجرہ و فیصل آباد روڈ',
+      'شوگر و کاٹن ملز ایریا',
+      'چنیوٹ و سرگودھا لنک روڈز',
+    ],
+    twoWayNoteEn:
+      'Direct outbound FTL dispatches from Jhang & Shorkot nationwide plus return backhaul trucks from Karachi, Lahore & Islamabad.',
+    twoWayNoteUr:
+      'جھنگ اور شورکوٹ سے پورے پاکستان کے لیے براہِ راست فل لوڈ اور کراچی، لاہور و اسلام آباد سے واپسی بیک ہال گاڑیاں۔',
+    specLabelEn:
+      'Verified central operations from Samundri Google Maps HQ (0300-5370443) · Written bilty & POD.',
+    specLabelUr:
+      'سمندری گوگل میپس ہیڈ آفس (0300-5370443) سے مرکزی ڈسپیچ · تحریری بلٹی اور POD۔',
+    fleetHeadingEn: 'Fleet Options Serving District Jhang',
+    fleetHeadingUr: 'ضلع جھنگ کے لیے دستیاب فلیٹ',
+    sections: [
+      {
+        headingEn: '01. Cotton Ginning, Sugar Mills & Heavy Bulk Loads from Jhang',
+        headingUr: '01. جھنگ کی کاٹن جننگ، شوگر ملز اور غلہ منڈی کے ہیوی لوڈز',
+        bodyEn: [
+          'District Jhang and Shorkot are major centers for cotton ginning, sugar production, and grain trading. Moving high-tonnage bales and sacks toward Faisalabad, Lahore, Multan, and Karachi Port requires reliable Sample and Bedford trucks with proper weighbridge compliance.',
+          'Warraich Goods dispatches pre-inspected trucks with double waterproof tarpaulins and FBR NTN 7779394-1 paperwork so mill shipments clear every provincial checkpoint smoothly.',
+        ],
+        bodyUr: [
+          'ضلع جھنگ اور شورکوٹ کاٹن جننگ، شوگر ملز اور اجناس کی تجارت کا اہم مرکز ہیں۔ کپاس کی گانٹھوں اور بوریوں کو فیصل آباد، لاہور، ملتان اور کراچی پورٹ پہنچانے کے لیے قابل اعتماد سیمپل اور بیڈفورڈ گاڑیاں درکار ہوتی ہیں۔',
+          'وڑائچ گڈز ڈبل واٹر پروف ترپال، کمپیوٹر کانٹا پرچی اور NTN 7779394-1 بلٹی کے ساتھ گاڑیاں فراہم کرتی ہے۔',
+        ],
+      },
+      {
+        headingEn: '02. Dedicated Home Shifting in Jhang Sadar, Satellite Town & Shorkot',
+        headingUr: '02. جھنگ صدر، سیٹلائٹ ٹاؤن اور شورکوٹ میں گھریلو شفٹنگ',
+        bodyEn: [
+          'Whether relocating a 2-room apartment in a Shahzore pickup or a full family residence in a 14–18 ft Mazda 6-Wheeler, your household goods travel exclusively in one vehicle directly to your new home.',
+        ],
+        bodyUr: [
+          'چاہے شہزور پک اپ میں مختصر سامان ہو یا 14 تا 18 فٹ مزدا میں پورے گھر کا فرنیچر، آپ کا سامان بغیر کسی مکسنگ کے براہِ راست نئے گھر پہنچایا جاتا ہے۔',
+        ],
+      },
+      {
+        headingEn: '03. M-4 Motorway Link & Return Freight Savings',
+        headingUr: '03. M-4 موٹروے لنک اور واپسی بیک ہال کی بچت',
+        bodyEn: [
+          'With M-4 interchanges at Gojra, Toba Tek Singh, and Shorkot connecting directly north toward Faisalabad/Islamabad and south toward Multan/Karachi, transit remains fast and predictable alongside return backhaul options.',
+        ],
+        bodyUr: [
+          'گوجرہ، ٹوبہ ٹیک سنگھ اور شورکوٹ میں M-4 موٹروے انٹرچینجز کے ذریعے فیصل آباد، اسلام آباد، ملتان اور کراچی تک سفر تیز رہتا ہے اور واپسی بیک ہال سے کرایہ میں بچت ہوتی ہے۔',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        questionEn: 'Do you provide trucks from Shorkot and Jhang Sadar?',
+        questionUr: 'کیا شورکوٹ اور جھنگ صدر سے ٹرک بک کیے جا سکتے ہیں؟',
+        answerEn:
+          'Yes. We serve Jhang Sadar, Satellite Town, Shorkot, and nearby cotton and sugar mills via Gojra/Toba Road and the M-4 Motorway.',
+        answerUr:
+          'جی ہاں، جھنگ صدر، سیٹلائٹ ٹاؤن، شورکوٹ اور ملحقہ کاٹن و شوگر ملز کے لیے مکمل گاڑی کی سہولت دستیاب ہے۔',
+      },
+      {
+        questionEn: 'Which heavy truck do you offer for cotton bales and grain from Jhang?',
+        questionUr: 'جھنگ سے کپاس کی گانٹھوں اور غلہ کے لیے کون سا ہیوی ٹرک دستیاب ہے؟',
+        answerEn:
+          'We offer 8–16 ton Sample extended trucks for high-volume cotton bales and 15–28+ ton Bedford haulers for long-haul bulk grain and industrial cargo.',
+        answerUr:
+          'کپاس کی گانٹھوں کے لیے 8 تا 16 ٹن سیمپل ایکسٹینڈڈ ٹرک اور طویل روٹس کے بھاری کارگو کے لیے 15 تا 28+ ٹن بیڈفورڈ ٹرک دستیاب ہیں۔',
+      },
+      {
+        questionEn: 'How do I book a home shifting truck from Jhang?',
+        questionUr: 'جھنگ سے گھر شفٹ کرنے کے لیے گاڑی کیسے بک کریں؟',
+        answerEn:
+          'Call or WhatsApp 0300-5370443 with your pickup neighborhood, destination city, and room count for an immediate transparent rate.',
+        answerUr:
+          'اپنے علاقے، منزل کے شہر اور سامان کی تفصیل کے ساتھ 0300-5370443 پر کال یا واٹس ایپ کر کے فوری کرایہ اور بکنگ کنفرم کریں۔',
+      },
+    ],
+    relatedSlugs: [
+      'goods-transport-gojra',
+      'goods-transport-toba-tek-singh',
+      'multan-to-samundri',
+      'full-truckload-services-pakistan',
+    ],
+    expectedText: 'Goods Transport & Home Shifting in Jhang',
+  },
 ];
 
 export const CORRIDOR_BY_PATH: Record<string, CorridorSeoEntry> = Object.fromEntries(

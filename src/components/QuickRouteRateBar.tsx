@@ -45,12 +45,19 @@ export const QuickRouteRateBar: React.FC = () => {
   const destCity = QUICK_BAR_CITIES.find((c) => c.id === destinationId);
   const selectedTruck = FLEET_DATA.find((v) => v.id === vehicleId) || FLEET_DATA[0];
 
-  const matchedCorridor = CORRIDOR_SEO_PAGES.find(
-    (c) =>
-      c.slug !== 'full-truckload-services-pakistan' &&
-      ((c.originId === originId && c.destinationId === destinationId) ||
-        (c.originId === destinationId && c.destinationId === originId))
-  );
+  const matchedCorridor =
+    CORRIDOR_SEO_PAGES.find(
+      (c) =>
+        c.slug !== 'full-truckload-services-pakistan' &&
+        ((c.originId === originId && c.destinationId === destinationId) ||
+          (c.originId === destinationId && c.destinationId === originId))
+    ) ||
+    CORRIDOR_SEO_PAGES.find(
+      (c) =>
+        c.slug.startsWith('goods-transport-') &&
+        c.slug !== 'goods-transport-faisalabad-samundri' &&
+        (c.originId === originId || c.originId === destinationId)
+    );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

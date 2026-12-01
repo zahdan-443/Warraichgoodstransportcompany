@@ -62,11 +62,13 @@ const IMAGE_METADATA_MAP: Record<string, { type: string; width: number; height: 
   'images/cargo-textile-industrial-supplies.webp': { type: 'image/webp', width: 720, height: 402 },
   'images/why-dedicated-trucks-only.webp': { type: 'image/webp', width: 640, height: 357 },
   'images/fleet-shahzore-pickup.webp': { type: 'image/webp', width: 560, height: 312 },
+  'images/fleet-mazda-6-wheeler.webp': { type: 'image/webp', width: 560, height: 312 },
   'images/fleet-bedford-heavy.webp': { type: 'image/webp', width: 560, height: 312 },
   'images/cargo-home-shifting-relocation.webp': { type: 'image/webp', width: 720, height: 402 },
   'images/cargo-agricultural-produce-grains.webp': { type: 'image/webp', width: 720, height: 402 },
   'images/fleet-sample-extended.webp': { type: 'image/webp', width: 560, height: 312 },
   'images/cargo-heavy-machinery-steel.webp': { type: 'image/webp', width: 600, height: 450 },
+  'images/corporate-factory-dispatch.webp': { type: 'image/webp', width: 720, height: 402 },
 };
 
 const MAIN_FAQS: { q: string; a: string }[] = SHARED_MAIN_FAQS.map((f) => ({
