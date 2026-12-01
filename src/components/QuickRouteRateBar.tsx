@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { MapPin, Truck, ArrowRight, Calculator } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { MapPin, Truck, ArrowRight, Calculator, Clock, Route as RouteIcon } from 'lucide-react';
 import { MASTER_CITIES, FLEET_DATA } from '../data/companyData';
+import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
 import { useLanguage } from '../context/LanguageContext';
 import { AnimatedNumberRoll, Reveal, RouteTruckTrack } from './MotionPrimitives';
 
@@ -43,6 +44,13 @@ export const QuickRouteRateBar: React.FC = () => {
   const originCity = QUICK_BAR_CITIES.find((c) => c.id === originId);
   const destCity = QUICK_BAR_CITIES.find((c) => c.id === destinationId);
   const selectedTruck = FLEET_DATA.find((v) => v.id === vehicleId) || FLEET_DATA[0];
+
+  const matchedCorridor = CORRIDOR_SEO_PAGES.find(
+    (c) =>
+      c.slug !== 'full-truckload-services-pakistan' &&
+      ((c.originId === originId && c.destinationId === destinationId) ||
+        (c.originId === destinationId && c.destinationId === originId))
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,6 +191,32 @@ export const QuickRouteRateBar: React.FC = () => {
                 />
               </div>
             </div>
+
+            {/* Matched Corridor Transit, Highway & Backhaul Guide Strip */}
+            {matchedCorridor && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] sm:text-xs">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-700">
+                  <span className={`inline-flex items-center gap-1.5 font-semibold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    <RouteIcon className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+                    <span>{isUrdu ? matchedCorridor.highwayUr : matchedCorridor.highwayEn}</span>
+                  </span>
+                  <span className={`inline-flex items-center gap-1.5 font-mono font-bold text-blue-700 ${isUrdu ? 'font-urdu' : ''}`}>
+                    <Clock className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>{isUrdu ? matchedCorridor.transitUr : matchedCorridor.transitEn}</span>
+                  </span>
+                  <span className={`text-emerald-700 font-semibold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    {isUrdu ? 'دو طرفہ بیک ہال دستیاب' : 'Two-way & backhaul available'}
+                  </span>
+                </div>
+                <Link
+                  to={matchedCorridor.path}
+                  className={`inline-flex items-center gap-1 font-bold text-blue-700 hover:text-amber-700 transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+                >
+                  <span>{isUrdu ? 'روٹ گائیڈ دیکھیں' : 'View Route Guide'}</span>
+                  <ArrowRight className={`w-3.5 h-3.5 ${isUrdu ? 'rotate-180' : ''}`} />
+                </Link>
+              </div>
+            )}
           </form>
         </Reveal>
       </div>

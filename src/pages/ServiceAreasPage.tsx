@@ -16,9 +16,21 @@ const REGION_GROUPS: {
   { id: 'rest-of-pakistan', titleEn: 'Rest of Pakistan', titleUr: 'پاکستان کے دیگر شہر' },
 ];
 
+const CITY_CORRIDOR_LINKS: Record<string, string> = {
+  samundri: '/goods-transport-faisalabad-samundri',
+  faisalabad: '/goods-transport-faisalabad-samundri',
+  lahore: '/lahore-to-samundri',
+  karachi: '/karachi-to-samundri',
+  islamabad: '/islamabad-to-samundri',
+  rawalpindi: '/rawalpindi-to-samundri',
+  multan: '/multan-to-samundri',
+  peshawar: '/peshawar-to-samundri',
+};
+
 const TOP_SAMUNDRI_CORRIDORS = [
   {
     destId: 'lahore',
+    guidePath: '/lahore-to-samundri',
     routeEn: 'Samundri ➔ Lahore',
     routeUr: 'سمندری ➔ لاہور',
     highwayEn: 'M-3 Motorway Corridor',
@@ -28,6 +40,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'gujranwala',
+    guidePath: '/full-truckload-services-pakistan',
     routeEn: 'Samundri ➔ Sargodha / Gujranwala',
     routeUr: 'سمندری ➔ سرگودھا / گوجرانوالہ',
     highwayEn: 'Regional Punjab Belts',
@@ -37,6 +50,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'multan',
+    guidePath: '/multan-to-samundri',
     routeEn: 'Samundri ➔ Multan',
     routeUr: 'سمندری ➔ ملتان',
     highwayEn: 'M-4 & M-5 Motorway',
@@ -46,6 +60,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'islamabad',
+    guidePath: '/islamabad-to-samundri',
     routeEn: 'Samundri ➔ Rawalpindi / Islamabad',
     routeUr: 'سمندری ➔ راولپنڈی و اسلام آباد',
     highwayEn: 'M-4 & M-2 Motorway',
@@ -55,6 +70,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'peshawar',
+    guidePath: '/peshawar-to-samundri',
     routeEn: 'Samundri ➔ Peshawar',
     routeUr: 'سمندری ➔ پشاور',
     highwayEn: 'M-2 & M-1 Motorway',
@@ -64,6 +80,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'karachi',
+    guidePath: '/karachi-to-samundri',
     routeEn: 'Samundri ➔ Karachi Port (KPT / QICT)',
     routeUr: 'سمندری ➔ کراچی پورٹ (KPT / QICT)',
     highwayEn: 'M-4, M-5 & N-5 Highway',
@@ -135,17 +152,36 @@ export const ServiceAreasPage: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap gap-2.5">
-                  {cities.map((city) => (
-                    <span
-                      key={city.id}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold transition-colors hover:border-amber-300 hover:bg-amber-50/40 ${
-                        isUrdu ? 'font-urdu' : 'font-sans'
-                      }`}
-                    >
-                      <MapPin className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
-                      <span>{isUrdu ? city.nameUrdu : city.nameEnglish}</span>
-                    </span>
-                  ))}
+                  {cities.map((city) => {
+                    const corridorPath = CITY_CORRIDOR_LINKS[city.id];
+                    if (corridorPath) {
+                      return (
+                        <Link
+                          key={city.id}
+                          to={corridorPath}
+                          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-50/70 border border-amber-300 text-slate-900 text-sm font-bold transition-colors hover:bg-amber-100 hover:border-amber-500 ${
+                            isUrdu ? 'font-urdu' : 'font-sans'
+                          }`}
+                          title={isUrdu ? `${city.nameUrdu} روٹ گائیڈ دیکھیں` : `View ${city.nameEnglish} Route Guide`}
+                        >
+                          <MapPin className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+                          <span>{isUrdu ? city.nameUrdu : city.nameEnglish}</span>
+                          <ArrowRight className={`w-3 h-3 text-amber-700 ${isUrdu ? 'rotate-180' : ''}`} />
+                        </Link>
+                      );
+                    }
+                    return (
+                      <span
+                        key={city.id}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold transition-colors hover:border-amber-300 hover:bg-amber-50/40 ${
+                          isUrdu ? 'font-urdu' : 'font-sans'
+                        }`}
+                      >
+                        <MapPin className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+                        <span>{isUrdu ? city.nameUrdu : city.nameEnglish}</span>
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             );
@@ -189,13 +225,14 @@ export const ServiceAreasPage: React.FC = () => {
                   className="bg-slate-50 border border-slate-200 hover:border-amber-300 rounded-xl p-4 flex items-center justify-between gap-3 transition-colors card-interactive"
                 >
                   <div className="min-w-0">
-                    <h3
-                      className={`text-sm sm:text-base font-bold text-slate-950 truncate ${
+                    <Link
+                      to={corridor.guidePath}
+                      className={`text-sm sm:text-base font-bold text-slate-950 hover:text-amber-700 truncate block transition-colors ${
                         isUrdu ? 'font-urdu' : 'font-sans'
                       }`}
                     >
                       {isUrdu ? corridor.routeUr : corridor.routeEn}
-                    </h3>
+                    </Link>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-slate-600">
                       <span className={isUrdu ? 'font-urdu' : 'font-sans'}>
                         {isUrdu ? corridor.highwayUr : corridor.highwayEn}
@@ -207,16 +244,26 @@ export const ServiceAreasPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <Link
-                    to="/booking"
-                    state={{ originId: 'samundri', destinationId: corridor.destId }}
-                    className={`btn-animated flex-shrink-0 inline-flex items-center gap-1 bg-white hover:bg-amber-500 text-slate-900 border border-slate-300 hover:border-amber-500 font-bold px-3 py-2 rounded-lg text-xs transition-colors ${
-                      isUrdu ? 'font-urdu' : 'font-sans'
-                    }`}
-                  >
-                    <span>{isUrdu ? 'کرایہ' : 'Rate'}</span>
-                    <ArrowRight className={`btn-arrow-icon w-3.5 h-3.5 ${isUrdu ? 'rotate-180' : ''}`} />
-                  </Link>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <Link
+                      to={corridor.guidePath}
+                      className={`hidden sm:inline-flex items-center gap-1 bg-slate-200/80 hover:bg-slate-300 text-slate-800 font-bold px-2.5 py-2 rounded-lg text-xs transition-colors ${
+                        isUrdu ? 'font-urdu' : 'font-sans'
+                      }`}
+                    >
+                      <span>{isUrdu ? 'گائیڈ' : 'Guide'}</span>
+                    </Link>
+                    <Link
+                      to="/booking"
+                      state={{ originId: 'samundri', destinationId: corridor.destId }}
+                      className={`btn-animated inline-flex items-center gap-1 bg-white hover:bg-amber-500 text-slate-900 border border-slate-300 hover:border-amber-500 font-bold px-3 py-2 rounded-lg text-xs transition-colors ${
+                        isUrdu ? 'font-urdu' : 'font-sans'
+                      }`}
+                    >
+                      <span>{isUrdu ? 'کرایہ' : 'Rate'}</span>
+                      <ArrowRight className={`btn-arrow-icon w-3.5 h-3.5 ${isUrdu ? 'rotate-180' : ''}`} />
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
