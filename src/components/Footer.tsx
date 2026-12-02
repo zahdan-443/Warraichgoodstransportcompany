@@ -16,6 +16,7 @@ import {
 import { COMPANY_INFO, GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL, SITE_URL } from '../data/companyData';
 import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
 import { useLanguage } from '../context/LanguageContext';
+import { openCookieSettingsModal } from '../utils/analytics';
 
 export const Footer: React.FC = () => {
   const { language } = useLanguage();
@@ -56,7 +57,7 @@ export const Footer: React.FC = () => {
             <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
               {isUrdu ? 'آفیشل سوشل میڈیا و نیٹ ورک' : 'Official Social Media & Channels'}
             </span>
-            <p className="text-xs text-slate-400 font-urdu mt-0.5">
+            <p className="text-xs text-slate-300 font-urdu mt-0.5">
               {isUrdu 
                 ? 'تازہ ترین فلیٹ ویڈیوز، لوڈنگ اپڈیٹس اور کسٹمر ریویوز کے لیے ہمارے ساتھ جڑیں' 
                 : 'Follow our pages for loading videos, truck updates, and customer reviews'}
@@ -160,7 +161,7 @@ export const Footer: React.FC = () => {
               <span className="font-bold text-white text-xs sm:text-sm font-urdu block">
                 {isUrdu ? 'ہماری سروس اپنے دوستوں اور کاروباری احباب کے ساتھ شیئر کریں:' : 'Share Warraich Goods with your business network:'}
               </span>
-              <p className="text-[11px] text-slate-400 font-urdu mt-0.5">
+              <p className="text-[11px] text-slate-300 font-urdu mt-0.5">
                 {isUrdu 
                   ? 'فیس بک، لنکڈ ان یا ایکس پر شیئر کریں تاکہ دیگر تاجر بھی معیاری FTL ٹرانسپورٹ سے فائدہ اٹھا سکیں' 
                   : 'Spread the word across Facebook, LinkedIn & Twitter'}
@@ -228,7 +229,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* 3. Quick Navigation Links Bar (Distinct Internal Page Links) */}
-        <div data-reveal="" style={{ '--reveal-delay': '130ms' } as React.CSSProperties} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-urdu text-xs sm:text-sm text-slate-400">
+        <div data-reveal="" style={{ '--reveal-delay': '130ms' } as React.CSSProperties} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-urdu text-xs sm:text-sm text-slate-300">
           <Link to="/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'مرکزی صفحہ' : 'Home'}
           </Link>
@@ -277,7 +278,7 @@ export const Footer: React.FC = () => {
           <span className={`text-[11px] font-mono uppercase tracking-wider text-amber-400/90 font-bold block mb-2.5 ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
             {isUrdu ? 'اہم روٹس اور واپسی لوڈ سروسز' : 'Popular Routes & Backhaul Guides'}
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-400 font-urdu">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300 font-urdu">
             {CORRIDOR_SEO_PAGES.map((corridor) => (
               <Link
                 key={corridor.slug}
@@ -290,24 +291,41 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright, Office Hours and Back to Top */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-urdu text-slate-400">
-          <div className="text-center sm:text-start space-y-1">
+        {/* Bottom Bar: Copyright, Legal Links, Office Hours and Back to Top */}
+        <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-urdu text-slate-300">
+          <div className="text-center sm:text-start space-y-1.5">
             <p>
               {isUrdu 
                 ? `© ${new Date().getFullYear()} ${COMPANY_INFO.nameUrdu} — جملہ حقوق بحقِ ادارہ محفوظ ہیں۔` 
                 : `© ${new Date().getFullYear()} ${COMPANY_INFO.nameEnglish}. All rights reserved.`}
             </p>
-            <p className="text-[11px] text-slate-400 tabular-nums">
+            <p className="text-[11px] text-slate-300 tabular-nums">
               {isUrdu
                 ? `${COMPANY_INFO.addressUrdu} · دفتری اوقات: ${COMPANY_INFO.officeHoursUrdu} · فون: ${COMPANY_INFO.phone1}`
                 : `${COMPANY_INFO.addressEnglish} · Office Hours: ${COMPANY_INFO.officeHoursEnglish} · Tel: ${COMPANY_INFO.phone1}`}
             </p>
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 pt-0.5 text-[11px]">
+              <Link to="/privacy-policy" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
+                {isUrdu ? 'پرائیویسی پالیسی' : 'Privacy Policy'}
+              </Link>
+              <span className="text-slate-600" aria-hidden="true">·</span>
+              <Link to="/terms" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
+                {isUrdu ? 'شرائط و ضوابط' : 'Terms & Conditions'}
+              </Link>
+              <span className="text-slate-600" aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={openCookieSettingsModal}
+                className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors cursor-pointer"
+              >
+                {isUrdu ? 'کوکی سیٹنگز' : 'Cookie Preferences'}
+              </button>
+            </div>
           </div>
 
           <button
             onClick={scrollToTop}
-            className="btn-animated inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer min-h-[38px]"
+            className="btn-animated inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white px-3.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer min-h-[38px] whitespace-nowrap shrink-0"
             aria-label="Back to top of page"
           >
             <span>{isUrdu ? 'اوپر جائیں' : 'Back to Top'}</span>

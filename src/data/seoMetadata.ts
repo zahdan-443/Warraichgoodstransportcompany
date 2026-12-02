@@ -20,7 +20,7 @@ const IMAGE_META_BY_PATH: Record<string, { type: string; width: number; height: 
   'images/cargo-textile-industrial-supplies.webp': { type: 'image/webp', width: 720, height: 402 },
   'images/why-dedicated-trucks-only.webp': { type: 'image/webp', width: 640, height: 357 },
   'images/fleet-shahzore-pickup.webp': { type: 'image/webp', width: 560, height: 312 },
-  'images/fleet-mazda-6-wheeler.webp': { type: 'image/webp', width: 560, height: 312 },
+  'images/fleet-mazda-6-wheeler.webp': { type: 'image/webp', width: 840, height: 630 },
   'images/fleet-bedford-heavy.webp': { type: 'image/webp', width: 560, height: 312 },
   'images/cargo-home-shifting-relocation.webp': { type: 'image/webp', width: 720, height: 402 },
   'images/cargo-agricultural-produce-grains.webp': { type: 'image/webp', width: 720, height: 402 },
@@ -56,8 +56,8 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     canonicalUrl: `${BASE_SITE_URL}/fleet/`,
     ogImage: `${BASE_SITE_URL}/images/fleet-mazda-6-wheeler.webp`,
     ogImageType: 'image/webp',
-    ogImageWidth: 560,
-    ogImageHeight: 312,
+    ogImageWidth: 840,
+    ogImageHeight: 630,
     ogImageAlt: 'Mazda 6-Wheeler Commercial Freight Truck - Warraich Goods',
   },
   {
@@ -149,6 +149,36 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     ogImageWidth: 600,
     ogImageHeight: 450,
     ogImageAlt: 'Official Written Bilty & Computer Weighbridge Slip Verification',
+  },
+  {
+    path: '/privacy-policy',
+    titleEn: 'Privacy Policy | Warraich Goods',
+    titleUr: 'پرائیویسی پالیسی | وڑائچ گڈز',
+    descriptionEn:
+      'Read how Warraich Goods Transport Company protects customer contact data, bilty privacy, and cookie preferences. NTN 7779394-1.',
+    descriptionUr:
+      'وڑائچ گڈز ٹرانسپورٹ کمپنی کی پرائیویسی پالیسی: گاہکوں کے رابطہ ڈیٹا، بلٹی رازداری اور کوکیز سیٹنگز کی مکمل تفصیلات۔',
+    canonicalUrl: `${BASE_SITE_URL}/privacy-policy/`,
+    ogImage: `${BASE_SITE_URL}/images/logo.png`,
+    ogImageType: 'image/png',
+    ogImageWidth: 503,
+    ogImageHeight: 496,
+    ogImageAlt: 'Warraich Goods Transport Company Privacy Policy',
+  },
+  {
+    path: '/terms',
+    titleEn: 'Terms & Conditions | Warraich Goods',
+    titleUr: 'شرائط و ضوابط | وڑائچ گڈز',
+    descriptionEn:
+      'Review Warraich Goods Transport Company terms for dedicated FTL truck booking, written bilty receipts, weighbridge slips, and invoices.',
+    descriptionUr:
+      'وڑائچ گڈز ٹرانسپورٹ کمپنی کی تجارتی شرائط و ضوابط: فل ٹرک لوڈ (FTL)، تحریری بلٹی، کانٹا پرچی اور ادائیگی کے قواعد۔',
+    canonicalUrl: `${BASE_SITE_URL}/terms/`,
+    ogImage: `${BASE_SITE_URL}/images/logo.png`,
+    ogImageType: 'image/png',
+    ogImageWidth: 503,
+    ogImageHeight: 496,
+    ogImageAlt: 'Warraich Goods Transport Company Terms & Conditions',
   },
 ];
 

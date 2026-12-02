@@ -304,7 +304,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             
             {/* Top Row: Language Toggle inside Mobile Drawer */}
             <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
-              <span className="text-xs text-slate-500 font-medium">
+              <span className="text-xs text-slate-600 font-medium">
                 {isUrdu ? 'زبان منتخب کریں:' : 'Select Language:'}
               </span>
               <button

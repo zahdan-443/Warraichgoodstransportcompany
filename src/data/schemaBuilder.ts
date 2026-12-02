@@ -71,6 +71,8 @@ export function getDefaultBreadcrumbs(
     '/faq': { en: 'FAQs', ur: 'عام سوالات' },
     '/about': { en: 'About Us', ur: 'کاروباری تعارف' },
     '/verify': { en: 'Bilty Verification', ur: 'بلٹی تصدیق' },
+    '/privacy-policy': { en: 'Privacy Policy', ur: 'پرائیویسی پالیسی' },
+    '/terms': { en: 'Terms & Conditions', ur: 'شرائط و ضوابط' },
   };
 
   const entry = labelMap[normalizedPath];

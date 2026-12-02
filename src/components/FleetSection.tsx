@@ -122,14 +122,14 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                     <h3 className={`text-lg sm:text-xl font-bold text-slate-900 ${fontClass}`}>
                       {truckName}
                     </h3>
-                    <p className={`text-xs text-slate-500 mt-0.5 mb-3 ${fontClass}`}>
+                    <p className={`text-xs text-slate-600 mt-0.5 mb-3 ${fontClass}`}>
                       {truckSubtitle}
                     </p>
 
                     {/* Specs Cards */}
                     <div className="grid grid-cols-2 gap-2 mb-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
                       <div>
-                        <div className={`flex items-center gap-1.5 text-slate-500 text-xs mb-0.5 ${fontClass}`}>
+                        <div className={`flex items-center gap-1.5 text-slate-600 text-xs mb-0.5 ${fontClass}`}>
                           <Weight className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
                           <span>{tFleet.capacityLabel}</span>
                         </div>
@@ -139,7 +139,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                       </div>
 
                       <div className="border-r border-slate-200 pr-2">
-                        <div className={`flex items-center gap-1.5 text-slate-500 text-xs mb-0.5 ${fontClass}`}>
+                        <div className={`flex items-center gap-1.5 text-slate-600 text-xs mb-0.5 ${fontClass}`}>
                           <Ruler className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
                           <span>{tFleet.dimensionsLabel}</span>
                         </div>

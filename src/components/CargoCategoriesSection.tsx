@@ -224,7 +224,7 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
                       {categoryTitle}
                     </h3>
 
-                    <p className="text-xs text-slate-500 font-mono">
+                    <p className="text-xs text-slate-600 font-mono">
                       {categorySubtitle}
                     </p>
 
@@ -286,7 +286,7 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
                       </p>
 
                       <div>
-                        <span className={`text-xs text-slate-500 block ${fontClass}`}>
+                        <span className={`text-xs text-slate-600 block ${fontClass}`}>
                           {language === 'ur' ? 'موزوں ترین گاڑی (Dedicated Truck):' : 'Ideal Vehicle Class:'}
                         </span>
                         <span className={`text-sm font-bold text-slate-900 ${fontClass} mt-0.5 block`}>
@@ -295,7 +295,7 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
                       </div>
 
                       <div>
-                        <span className={`text-xs text-slate-500 block ${fontClass}`}>
+                        <span className={`text-xs text-slate-600 block ${fontClass}`}>
                           {language === 'ur' ? 'اہم تجارتی روٹس (Key FTL Routes):' : 'Key Nationwide Haulage Routes:'}
                         </span>
                         <span className={`text-xs font-medium text-slate-700 ${fontClass} mt-0.5 block leading-relaxed`}>

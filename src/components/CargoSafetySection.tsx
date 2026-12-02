@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
@@ -130,8 +131,8 @@ export const CargoSafetySection: React.FC = () => {
             </div>
 
             <div>
-              <a
-                href="#corporate-credibility"
+              <Link
+                to="/services#corporate-credibility"
                 className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors shadow-sm hover:shadow-md font-urdu whitespace-nowrap cursor-pointer min-h-[44px]"
                 aria-label="View Safety Details and Company Records"
               >
@@ -139,7 +140,7 @@ export const CargoSafetySection: React.FC = () => {
                 <span className="font-urdu font-bold">
                   {language === 'ur' ? 'حفاظتی پروٹوکولز و کارپوریٹ کریڈیبلٹی دیکھیں' : 'View Company & Safety Records'}
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
 

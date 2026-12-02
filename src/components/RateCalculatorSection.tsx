@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Calculator, 
@@ -14,13 +14,36 @@ import {
   Check,
   Clock,
   Building2,
-  ArrowRight
+  ArrowRight,
+  AlertCircle
 } from 'lucide-react';
 import { COMPANY_INFO, FLEET_DATA, MASTER_CITIES, PAKISTAN_CITIES, GOODS_TYPES } from '../data/companyData';
 import { BookingFormData } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 import { AnimatedNumberRoll, RouteTruckTrack } from './MotionPrimitives';
+import { trackEvent } from '../utils/analytics';
+
+interface BookingFormErrors {
+  companyName?: string;
+  route?: string;
+  loadingDate?: string;
+  customerPhone?: string;
+  form?: string;
+}
+
+function getTodayIsoDate(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function isValidPakistanPhone(raw: string): boolean {
+  const normalized = raw.replace(/[\s()-]/g, '');
+  return /^(\+92|0)?(3[0-9]{9}|[1-9][0-9]{8,10})$/.test(normalized);
+}
 
 interface RateCalculatorSectionProps {
   selectedOriginId?: string;
@@ -41,6 +64,11 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
 
   const [isCorporateMode, setIsCorporateMode] = useState<boolean>(false);
   const [copiedSummary, setCopiedSummary] = useState<boolean>(false);
+  const [formErrors, setFormErrors] = useState<BookingFormErrors>({});
+  const [honeypot, setHoneypot] = useState<string>('');
+  const [todayDate, setTodayDate] = useState<string>('');
+  const mountTimeRef = useRef<number>(Date.now());
+  const lastCopyTimeRef = useRef<number>(0);
   const [formData, setFormData] = useState<BookingFormData>({
     originCity: language === 'ur' ? 'لاہور' : 'Lahore',
     destinationCity: language === 'ur' ? 'کراچی' : 'Karachi',
@@ -59,9 +87,11 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
 
   // Set default date on client-side mount without causing hydration mismatch
   useEffect(() => {
+    const today = getTodayIsoDate();
+    setTodayDate(today);
     setFormData(prev => {
       if (!prev.loadingDate) {
-        return { ...prev, loadingDate: new Date().toISOString().split('T')[0] };
+        return { ...prev, loadingDate: today };
       }
       return prev;
     });
@@ -106,6 +136,14 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    setFormErrors(prev => {
+      const next = { ...prev, form: undefined };
+      if (name === 'originCity' || name === 'destinationCity') next.route = undefined;
+      if (name === 'loadingDate') next.loadingDate = undefined;
+      if (name === 'customerPhone') next.customerPhone = undefined;
+      if (name === 'companyName') next.companyName = undefined;
+      return next;
+    });
   };
 
   // Find vehicle details
@@ -187,10 +225,79 @@ Please advise regarding the most competitive freight quotation and earliest vehi
     }
   };
 
+  const validateForm = (): boolean => {
+    const errors: BookingFormErrors = {};
+    const now = Date.now();
+
+    if (honeypot.trim().length > 0 || now - mountTimeRef.current < 800) {
+      errors.form = isUrdu
+        ? 'براہِ کرم فارم مکمل کرنے کے بعد دوبارہ کوشش کریں۔'
+        : 'Please pause briefly and try submitting again.';
+      setFormErrors(errors);
+      return false;
+    }
+
+    if (now - lastCopyTimeRef.current < 2500) {
+      errors.form = isUrdu
+        ? 'خلاصہ ابھی کاپی کیا گیا ہے، براہِ کرم چند سیکنڈ انتظار کریں۔'
+        : 'Summary was just generated. Please wait a moment before copying again.';
+      setFormErrors(errors);
+      return false;
+    }
+
+    if (formData.originCity.trim().toLowerCase() === formData.destinationCity.trim().toLowerCase()) {
+      errors.route = isUrdu
+        ? 'لوڈنگ اور منزل کا شہر مختلف ہونا چاہیے۔'
+        : 'Origin and destination cities must be different.';
+    }
+
+    const activeToday = todayDate || getTodayIsoDate();
+    if (!formData.loadingDate || formData.loadingDate < activeToday) {
+      errors.loadingDate = isUrdu
+        ? 'لوڈنگ کی تاریخ آج یا آئندہ کی منتخب کریں۔'
+        : 'Please select today or an upcoming loading date.';
+    }
+
+    if (isCorporateMode) {
+      if (!formData.companyName || formData.companyName.trim().length < 2) {
+        errors.companyName = isUrdu
+          ? 'کمپنی یا مل کا درست نام درج کریں۔'
+          : 'Please enter your company or mill name.';
+      }
+      if (!formData.customerPhone || !isValidPakistanPhone(formData.customerPhone)) {
+        errors.customerPhone = isUrdu
+          ? 'کارپوریٹ رابطے کے لیے درست پاکستانی نمبر درج کریں (مثال: 0300-1234567)۔'
+          : 'Please enter a valid Pakistani phone number (e.g. 0300-1234567).';
+      }
+    } else if (formData.customerPhone && formData.customerPhone.trim().length > 0) {
+      if (!isValidPakistanPhone(formData.customerPhone)) {
+        errors.customerPhone = isUrdu
+          ? 'فون نمبر درست فارمیٹ میں درج کریں (مثال: 0300-1234567) یا خالی چھوڑ دیں۔'
+          : 'Enter a valid Pakistani phone number (e.g. 0300-1234567) or leave blank.';
+      }
+    }
+
+    setFormErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
   const handleCopySummary = () => {
+    if (!validateForm()) return;
+
     const text = generateWhatsAppMessage();
-    navigator.clipboard.writeText(text);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    } catch {
+      // Ignore sandboxed clipboard exceptions
+    }
+    lastCopyTimeRef.current = Date.now();
     setCopiedSummary(true);
+    trackEvent('booking_summary_copied', {
+      mode: isCorporateMode ? 'corporate' : 'single_ftl',
+      vehicle: formData.vehicleType,
+    });
     setTimeout(() => {
       setCopiedSummary(false);
     }, 2500);
@@ -285,7 +392,10 @@ Please advise regarding the most competitive freight quotation and earliest vehi
             <div className="flex bg-slate-100 p-1.5 rounded-lg mb-5 sm:mb-6 border border-slate-200">
               <button
                 type="button"
-                onClick={() => setIsCorporateMode(false)}
+                onClick={() => {
+                  setIsCorporateMode(false);
+                  setFormErrors({});
+                }}
                 className={`flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer font-urdu ${
                   !isCorporateMode 
                     ? 'bg-amber-500 text-slate-950 shadow-sm' 
@@ -297,7 +407,10 @@ Please advise regarding the most competitive freight quotation and earliest vehi
               
               <button
                 type="button"
-                onClick={() => setIsCorporateMode(true)}
+                onClick={() => {
+                  setIsCorporateMode(true);
+                  setFormErrors({});
+                }}
                 className={`flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer font-urdu flex items-center justify-center gap-1.5 ${
                   isCorporateMode 
                     ? 'bg-blue-600 text-white shadow-sm' 
@@ -325,8 +438,21 @@ Please advise regarding the most competitive freight quotation and earliest vehi
               <Lock className="w-4 h-4 flex-shrink-0 text-amber-600" />
             </div>
 
-            <form onSubmit={handleFormSubmit} className="space-y-4 sm:space-y-5">
-              
+            <form onSubmit={handleFormSubmit} noValidate className="space-y-4 sm:space-y-5">
+              {/* Honeypot anti-spam trap */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="booking-company-website">Leave blank</label>
+                <input
+                  id="booking-company-website"
+                  type="text"
+                  name="companyWebsite"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               {/* Corporate Exclusive Fields (When in Corporate Mode) */}
               {isCorporateMode && (
                 <div className="bg-amber-50/60 border border-amber-200 p-4 rounded-lg space-y-4">
@@ -338,7 +464,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="booking-company-name" className="block text-xs font-semibold text-slate-700 mb-1.5 font-urdu">
-                        {language === 'ur' ? 'کمپنی / ٹیکسٹائل / فلور مل کا نام:' : 'Company / Industrial Mill Name:'}
+                        {language === 'ur' ? 'کمپنی / ٹیکسٹائل / فلور مل کا نام:' : 'Company / Industrial Mill Name:'} <span className="text-red-600">*</span>
                       </label>
                       <input
                         id="booking-company-name"
@@ -347,9 +473,18 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                         placeholder={language === 'ur' ? 'مثال: الفلاح ٹیکسٹائل ملز' : 'e.g., Al-Falah Textile Mills'}
                         value={formData.companyName}
                         onChange={handleChange}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 text-sm focus:border-amber-500 focus:outline-none min-h-[44px]"
+                        aria-invalid={Boolean(formErrors.companyName)}
+                        className={`w-full bg-white border rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-500 text-sm focus:outline-none min-h-[44px] ${
+                          formErrors.companyName ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-amber-500'
+                        }`}
                         required={isCorporateMode}
                       />
+                      {formErrors.companyName && (
+                        <p role="alert" className="mt-1 text-xs text-red-700 font-semibold font-urdu flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{formErrors.companyName}</span>
+                        </p>
+                      )}
                     </div>
 
                     <div>
@@ -375,7 +510,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
               
               {/* Popular Routes Quick-Select Chips (Frictionless UX) */}
               <div>
-                <label className="block text-xs font-semibold text-slate-500 mb-1.5 font-urdu">
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5 font-urdu">
                   {isUrdu ? 'مقبول ترین کوریڈورز (فوری انتخاب):' : 'Popular Corridors (Quick Select):'}
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -383,7 +518,10 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => setFormData(prev => ({ ...prev, originCity: r.origin, destinationCity: r.dest }))}
+                      onClick={() => {
+                        setFormData(prev => ({ ...prev, originCity: r.origin, destinationCity: r.dest }));
+                        setFormErrors(prev => ({ ...prev, route: undefined }));
+                      }}
                       className="text-xs bg-slate-100 hover:bg-amber-100 hover:text-amber-950 text-slate-700 px-2.5 py-1 rounded-md border border-slate-200 hover:border-amber-300 transition-colors font-urdu cursor-pointer active:scale-95"
                     >
                       {isUrdu ? r.labelUr : r.labelEn}
@@ -393,48 +531,62 @@ Please advise regarding the most competitive freight quotation and earliest vehi
               </div>
 
               {/* Row 1: Origin & Destination */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="booking-origin-city" className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5 font-urdu">
-                    <MapPin className="w-4 h-4 text-blue-600 flex-shrink-0" />
-                    <span>{tCalc.originLabel}:</span>
-                  </label>
-                  <select
-                    id="booking-origin-city"
-                    name="originCity"
-                    value={formData.originCity}
-                    onChange={handleChange}
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 text-sm focus:border-blue-500 focus:outline-none min-h-[44px]"
-                    required
-                  >
-                    {PAKISTAN_CITIES.map((city, idx) => (
-                      <option key={idx} value={language === 'ur' ? city.urdu : city.en}>
-                        {language === 'ur' ? city.urdu : `${city.en} (${city.urdu})`}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              <div className="space-y-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="booking-origin-city" className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5 font-urdu">
+                      <MapPin className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                      <span>{tCalc.originLabel}:</span>
+                    </label>
+                    <select
+                      id="booking-origin-city"
+                      name="originCity"
+                      value={formData.originCity}
+                      onChange={handleChange}
+                      aria-invalid={Boolean(formErrors.route)}
+                      className={`w-full bg-white border rounded-lg px-3.5 py-2.5 text-slate-900 text-sm focus:outline-none min-h-[44px] ${
+                        formErrors.route ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-blue-500'
+                      }`}
+                      required
+                    >
+                      {PAKISTAN_CITIES.map((city, idx) => (
+                        <option key={idx} value={language === 'ur' ? city.urdu : city.en}>
+                          {language === 'ur' ? city.urdu : `${city.en} (${city.urdu})`}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-                <div>
-                  <label htmlFor="booking-destination-city" className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5 font-urdu">
-                    <MapPin className="w-4 h-4 text-blue-600 flex-shrink-0" />
-                    <span>{tCalc.destLabel}:</span>
-                  </label>
-                  <select
-                    id="booking-destination-city"
-                    name="destinationCity"
-                    value={formData.destinationCity}
-                    onChange={handleChange}
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 text-sm focus:border-blue-500 focus:outline-none min-h-[44px]"
-                    required
-                  >
-                    {PAKISTAN_CITIES.map((city, idx) => (
-                      <option key={idx} value={language === 'ur' ? city.urdu : city.en}>
-                        {language === 'ur' ? city.urdu : `${city.en} (${city.urdu})`}
-                      </option>
-                    ))}
-                  </select>
+                  <div>
+                    <label htmlFor="booking-destination-city" className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5 font-urdu">
+                      <MapPin className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                      <span>{tCalc.destLabel}:</span>
+                    </label>
+                    <select
+                      id="booking-destination-city"
+                      name="destinationCity"
+                      value={formData.destinationCity}
+                      onChange={handleChange}
+                      aria-invalid={Boolean(formErrors.route)}
+                      className={`w-full bg-white border rounded-lg px-3.5 py-2.5 text-slate-900 text-sm focus:outline-none min-h-[44px] ${
+                        formErrors.route ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-blue-500'
+                      }`}
+                      required
+                    >
+                      {PAKISTAN_CITIES.map((city, idx) => (
+                        <option key={idx} value={language === 'ur' ? city.urdu : city.en}>
+                          {language === 'ur' ? city.urdu : `${city.en} (${city.urdu})`}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
+                {formErrors.route && (
+                  <p role="alert" className="text-xs text-red-700 font-semibold font-urdu flex items-center gap-1.5">
+                    <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>{formErrors.route}</span>
+                  </p>
+                )}
               </div>
 
               {/* Live Route Visual Track & Dynamic Transit Insight */}
@@ -502,11 +654,21 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                   id="booking-loading-date"
                   type="date"
                   name="loadingDate"
+                  min={todayDate || undefined}
                   value={formData.loadingDate}
                   onChange={handleChange}
-                  className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 text-sm focus:border-blue-500 focus:outline-none min-h-[44px]"
+                  aria-invalid={Boolean(formErrors.loadingDate)}
+                  className={`w-full bg-white border rounded-lg px-3.5 py-2.5 text-slate-900 text-sm focus:outline-none min-h-[44px] ${
+                    formErrors.loadingDate ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-blue-500'
+                  }`}
                   required
                 />
+                {formErrors.loadingDate && (
+                  <p role="alert" className="mt-1 text-xs text-red-700 font-semibold font-urdu flex items-center gap-1">
+                    <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>{formErrors.loadingDate}</span>
+                  </p>
+                )}
               </div>
 
               {/* Row 3: Goods Type & Weight */}
@@ -542,7 +704,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                     placeholder={language === 'ur' ? 'مثال: فل ٹرک لوڈ / 8 ٹن' : 'e.g., Full Truckload / 8 Tons'}
                     value={formData.weight}
                     onChange={handleChange}
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 text-sm focus:border-blue-500 focus:outline-none min-h-[44px]"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-500 text-sm focus:border-blue-500 focus:outline-none min-h-[44px]"
                   />
                 </div>
               </div>
@@ -551,7 +713,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="booking-customer-name" className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5 font-urdu">
-                    <User className="w-4 h-4 text-slate-500 flex-shrink-0" />
+                    <User className="w-4 h-4 text-slate-600 flex-shrink-0" />
                     <span>{tCalc.nameLabel}:</span>
                   </label>
                   <input
@@ -561,14 +723,17 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                     placeholder={language === 'ur' ? 'اپنا نام یا ادارے کا نام لکھیں' : 'Enter your name or business'}
                     value={formData.customerName}
                     onChange={handleChange}
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 text-sm focus:border-blue-500 focus:outline-none min-h-[44px]"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-500 text-sm focus:border-blue-500 focus:outline-none min-h-[44px]"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="booking-customer-phone" className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 flex items-center gap-1.5 font-urdu">
-                    <Phone className="w-4 h-4 text-slate-500 flex-shrink-0" />
-                    <span>{tCalc.phoneLabel}:</span>
+                    <Phone className="w-4 h-4 text-slate-600 flex-shrink-0" />
+                    <span>
+                      {tCalc.phoneLabel}
+                      {isCorporateMode && <span className="text-red-600"> *</span>}:
+                    </span>
                   </label>
                   <input
                     id="booking-customer-phone"
@@ -577,8 +742,18 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                     placeholder="0300-XXXXXXX"
                     value={formData.customerPhone}
                     onChange={handleChange}
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 text-sm font-mono focus:border-blue-500 focus:outline-none min-h-[44px]"
+                    aria-invalid={Boolean(formErrors.customerPhone)}
+                    required={isCorporateMode}
+                    className={`w-full bg-white border rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-500 text-sm font-mono focus:outline-none min-h-[44px] ${
+                      formErrors.customerPhone ? 'border-red-500 focus:border-red-600' : 'border-slate-300 focus:border-blue-500'
+                    }`}
                   />
+                  {formErrors.customerPhone && (
+                    <p role="alert" className="mt-1 text-xs text-red-700 font-semibold font-urdu flex items-center gap-1">
+                      <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span>{formErrors.customerPhone}</span>
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -594,9 +769,17 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                   placeholder={language === 'ur' ? 'مثال: ترپال لازمی ہو، لوڈنگ فیکٹری گیٹ نمبر 2 سے کرنی ہے...' : 'e.g., Heavy waterproof tarpaulin required, loading at Gate 2...'}
                   value={formData.specialInstructions}
                   onChange={handleChange}
-                  className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-400 text-sm focus:border-blue-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-slate-900 placeholder:text-slate-500 text-sm focus:border-blue-500 focus:outline-none"
                 ></textarea>
               </div>
+
+              {/* Form-Level Validation / Anti-Spam Notice */}
+              {formErrors.form && (
+                <div role="alert" className="rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-semibold text-red-800 flex items-center gap-2 font-urdu">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-700" />
+                  <span>{formErrors.form}</span>
+                </div>
+              )}
 
               {/* Generate & Copy Quote Summary Action */}
               <div className="pt-2 space-y-2.5">
@@ -628,7 +811,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                   )}
                 </button>
 
-                <p className="text-center text-xs text-slate-500 font-urdu">
+                <p className="text-center text-xs text-slate-600 font-urdu">
                   {isUrdu
                     ? 'خلاصہ کاپی کر کے دائیں نیچے موجود واٹس ایپ بٹن یا ہوم ہیرو کے کال بٹن سے شیئر کریں۔'
                     : 'Copy your formatted route summary and send it via our floating WhatsApp button or Hero Call option.'}
@@ -655,7 +838,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
 
               <div className="space-y-3.5 text-sm">
                 <div>
-                  <span className="text-xs text-slate-500 block font-urdu">{language === 'ur' ? 'روٹ (Route):' : 'Route:'}</span>
+                  <span className="text-xs text-slate-600 block font-urdu">{language === 'ur' ? 'روٹ (Route):' : 'Route:'}</span>
                   <AnimatedNumberRoll
                     value={`${formData.originCity} ➔ ${formData.destinationCity}`}
                     className="font-bold text-sm sm:text-base text-slate-900 block"
@@ -673,11 +856,11 @@ Please advise regarding the most competitive freight quotation and earliest vehi
 
                 <div className="text-xs text-slate-700 space-y-1.5 bg-slate-50 p-3 rounded-lg border border-slate-200">
                   <div className="flex justify-between">
-                    <span className="text-slate-500 font-urdu">{language === 'ur' ? 'تاریخ لوڈنگ:' : 'Date:'}</span>
+                    <span className="text-slate-600 font-urdu">{language === 'ur' ? 'تاریخ لوڈنگ:' : 'Date:'}</span>
                     <span className="font-semibold text-slate-900 font-mono">{formData.loadingDate}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500 font-urdu">{language === 'ur' ? 'سامان کی قسم:' : 'Cargo:'}</span>
+                    <span className="text-slate-600 font-urdu">{language === 'ur' ? 'سامان کی قسم:' : 'Cargo:'}</span>
                     <span className="font-semibold text-slate-900 truncate max-w-[160px] font-urdu">{formData.goodsType}</span>
                   </div>
                 </div>
@@ -685,7 +868,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
 
               {/* Link to Company Contact Info */}
               <div className="mt-5 pt-3 border-t border-slate-200 text-center">
-                <p className="text-xs text-slate-500 mb-2 font-urdu">
+                <p className="text-xs text-slate-600 mb-2 font-urdu">
                   {language === 'ur' ? 'دفتر کا پتہ و رابطہ معلومات:' : 'Office Address & Contact Details:'}
                 </p>
                 <Link

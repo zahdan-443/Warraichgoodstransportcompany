@@ -63,9 +63,23 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const applyHeadMetadata = (targetLang: Language) => {
     if (typeof window === 'undefined') return;
     const normalizedPath = getNormalizedPath();
-    const seo = SEO_METADATA_MAP[normalizedPath] || SEO_METADATA_MAP['/'];
-    const title = targetLang === 'en' ? seo.titleEn : seo.titleUr;
-    const description = targetLang === 'en' ? seo.descriptionEn : seo.descriptionUr;
+    const matchedSeo = SEO_METADATA_MAP[normalizedPath];
+    const isNotFoundRoute = !matchedSeo;
+    const seo = matchedSeo || SEO_METADATA_MAP['/'];
+    const title = isNotFoundRoute
+      ? targetLang === 'en'
+        ? '404 Page Not Found | Warraich Goods'
+        : 'صفحہ موجود نہیں (404) | وڑائچ گڈز'
+      : targetLang === 'en'
+      ? seo.titleEn
+      : seo.titleUr;
+    const description = isNotFoundRoute
+      ? targetLang === 'en'
+        ? 'The requested page could not be found on Warraich Goods Transport Company.'
+        : 'مطلوبہ صفحہ وڑائچ گڈز ٹرانسپورٹ کمپنی کی ویب سائٹ پر موجود نہیں ہے۔'
+      : targetLang === 'en'
+      ? seo.descriptionEn
+      : seo.descriptionUr;
 
     document.documentElement.lang = targetLang;
     document.documentElement.dir = targetLang === 'ur' ? 'rtl' : 'ltr';
@@ -87,7 +101,9 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     setMeta(
       'meta[name="robots"]',
       'content',
-      isCanonicalHost && !hasDuplicateQueryParams
+      isNotFoundRoute
+        ? 'noindex, nofollow'
+        : isCanonicalHost && !hasDuplicateQueryParams
         ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
         : 'noindex, follow'
     );
@@ -115,7 +131,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       document.querySelector('script[type="application/ld+json"]');
     if (schemaScript) {
       const schemaGraph = buildSchemaGraph({
-        path: normalizedPath,
+        path: isNotFoundRoute ? '/' : normalizedPath,
         language: targetLang,
         seo,
       });

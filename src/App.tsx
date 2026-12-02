@@ -1,13 +1,15 @@
 import React, { Suspense, useState, useEffect, useRef } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ScrollToTop } from './components/ScrollToTop';
 import { useScrollReveal, useScrollPause } from './hooks/useMotion';
 import { useLanguage, type Language } from './context/LanguageContext';
 import { MOTION_CONFIG } from './config/motionConfig';
+import { trackPageView } from './utils/analytics';
 
 import { HomePage } from './pages/HomePage';
 import {
@@ -19,6 +21,9 @@ import {
   LazyAboutPage,
   LazyBiltyVerificationPage,
   LazyCorridorSeoPage,
+  LazyPrivacyPolicyPage,
+  LazyTermsPage,
+  LazyNotFoundPage,
 } from './routes';
 import { CORRIDOR_SEO_PAGES } from './data/corridorsData';
 
@@ -30,6 +35,8 @@ export interface SsrPagesMap {
   '/faq': React.ComponentType;
   '/about': React.ComponentType;
   '/verify': React.ComponentType;
+  '/privacy-policy'?: React.ComponentType;
+  '/terms'?: React.ComponentType;
   corridor?: React.ComponentType<{ corridorPath?: string }>;
 }
 
@@ -130,13 +137,17 @@ export default function App({ ssrPages }: AppProps) {
     root.classList.toggle('no-faq-motion', !MOTION_CONFIG.faqAccordion);
   }, []);
 
-  // Apply 220ms route transition only after initial load
+  // Apply 220ms route transition only after initial load & track consented SPA route views
   useEffect(() => {
     if (prevPathRef.current !== location.pathname) {
       prevPathRef.current = location.pathname;
       setAnimateRoute(true);
     }
-  }, [location.pathname]);
+    const timer = window.setTimeout(() => {
+      trackPageView(location.pathname + location.search, document.title);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [location.pathname, location.search]);
 
   const handleToggleMenu = () => {
     setIsMobileMenuOpen((prev) => !prev);
@@ -153,6 +164,9 @@ export default function App({ ssrPages }: AppProps) {
   const FaqComp = ssrPages?.['/faq'] ?? LazyFaqPage.Component;
   const AboutComp = ssrPages?.['/about'] ?? LazyAboutPage.Component;
   const VerifyComp = ssrPages?.['/verify'] ?? LazyBiltyVerificationPage.Component;
+  const PrivacyComp = ssrPages?.['/privacy-policy'] ?? LazyPrivacyPolicyPage.Component;
+  const TermsComp = ssrPages?.['/terms'] ?? LazyTermsPage.Component;
+  const NotFoundComp = LazyNotFoundPage.Component;
   const CorridorComp = ssrPages?.corridor ?? LazyCorridorSeoPage.Component;
 
   return (
@@ -181,6 +195,8 @@ export default function App({ ssrPages }: AppProps) {
                 <Route path="/faq" element={<FaqComp />} />
                 <Route path="/about" element={<AboutComp />} />
                 <Route path="/verify" element={<VerifyComp />} />
+                <Route path="/privacy-policy" element={<PrivacyComp />} />
+                <Route path="/terms" element={<TermsComp />} />
                 {CORRIDOR_SEO_PAGES.map((corridor) => (
                   <React.Fragment key={corridor.path}>
                     <Route
@@ -189,7 +205,7 @@ export default function App({ ssrPages }: AppProps) {
                     />
                   </React.Fragment>
                 ))}
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFoundComp />} />
               </Routes>
             </Suspense>
           </RouteErrorBoundary>
@@ -201,6 +217,9 @@ export default function App({ ssrPages }: AppProps) {
 
       {/* 4. Shared Floating Quick Actions */}
       <FloatingActions />
+
+      {/* 5. Cookie Consent Preferences Banner */}
+      <CookieConsentBanner />
     </div>
   );
 }

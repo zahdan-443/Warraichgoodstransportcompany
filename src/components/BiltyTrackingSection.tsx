@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { 
   Search, 
@@ -23,6 +23,7 @@ import { TRANSLATIONS } from '../data/translations';
 import { verifyBiltyRecord, normalizeBiltyNo, VerificationResult, PublicBiltyRecord } from '../lib/firebase';
 import { getAssetUrl } from '../utils/assetPath';
 import { MOTION_CONFIG } from '../config/motionConfig';
+import { trackEvent } from '../utils/analytics';
 
 interface BiltyTrackingSectionProps {
   condensed?: boolean;
@@ -43,7 +44,10 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
   const [verifiedRecord, setVerifiedRecord] = useState<PublicBiltyRecord | null>(null);
   const [notFound, setNotFound] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState<string>('');
   const [hasSearched, setHasSearched] = useState<boolean>(false);
+  const lastLookupAtRef = useRef<number>(0);
 
   // Parse QR Code URL parameters automatically on load
   // Supports: ?page=verify&bilty=WGT-1234 or ?bilty=WGT-1234
@@ -54,14 +58,39 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
     if (biltyParam || (pageParam === 'verify' && biltyParam)) {
       const targetBilty = biltyParam || '';
       setInputBilty(targetBilty);
-      handlePerformVerification(targetBilty);
+      handlePerformVerification(targetBilty, true);
     }
   }, [searchParams]);
 
-  const handlePerformVerification = async (codeToVerify: string) => {
+  const handlePerformVerification = async (codeToVerify: string, bypassThrottle = false) => {
     const cleaned = normalizeBiltyNo(codeToVerify).slice(0, 64);
-    if (!cleaned) return;
 
+    if (!cleaned || !/^[A-Z0-9_-]{3,64}$/.test(cleaned)) {
+      setValidationError(
+        language === 'ur'
+          ? 'براہِ کرم درست بلٹی نمبر درج کریں (کم از کم 3 حروف یا ہندسے، مثال: WGT-1024)۔'
+          : 'Please enter a valid bilty reference (3-64 letters, digits, hyphens, or underscores, e.g. WGT-1024).'
+      );
+      return;
+    }
+
+    if (!bypassThrottle) {
+      if (honeypot.trim().length > 0) {
+        return;
+      }
+      const now = Date.now();
+      if (now - lastLookupAtRef.current < 2000) {
+        setValidationError(
+          language === 'ur'
+            ? 'براہِ کرم اگلی تصدیق سے پہلے 2 سیکنڈ انتظار کریں۔'
+            : 'Please wait a couple of seconds before checking another bilty.'
+        );
+        return;
+      }
+      lastLookupAtRef.current = now;
+    }
+
+    setValidationError(null);
     setActiveReference(cleaned);
     setLoading(true);
     setHasSearched(true);
@@ -71,6 +100,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
 
     try {
       const result: VerificationResult = await verifyBiltyRecord(cleaned);
+      trackEvent('bilty_verification_lookup', { status: result.status });
 
       if (result.status === 'VERIFIED') {
         setVerifiedRecord(result.record);
@@ -92,9 +122,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (inputBilty.trim()) {
-      handlePerformVerification(inputBilty);
-    }
+    handlePerformVerification(inputBilty, false);
   };
 
   const corridorsList = [
@@ -171,17 +199,39 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
 
         {/* Search Input Box */}
         <div className="max-w-3xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-8">
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col sm:flex-row gap-3">
+            {/* Honeypot anti-spam trap */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="bilty-honeypot">Leave blank</label>
+              <input
+                id="bilty-honeypot"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </div>
+
             <div className="relative flex-1">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                 <Search className="w-5 h-5" />
               </div>
               <input
                 type="text"
                 value={inputBilty}
-                onChange={(e) => setInputBilty(e.target.value)}
+                onChange={(e) => {
+                  setInputBilty(e.target.value);
+                  if (validationError) setValidationError(null);
+                }}
+                aria-label={language === 'ur' ? 'بلٹی نمبر درج کریں' : 'Enter Bilty Number'}
+                aria-invalid={Boolean(validationError)}
                 placeholder={t.inputPlaceholder}
-                className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-900 text-sm sm:text-base font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition-colors uppercase placeholder:normal-case placeholder:font-sans"
+                className={`w-full pl-11 pr-4 py-3.5 bg-slate-50 border rounded-lg text-slate-900 text-sm sm:text-base font-mono focus:bg-white focus:outline-none focus:ring-2 transition-colors uppercase placeholder:normal-case placeholder:font-sans placeholder:text-slate-500 ${
+                  validationError
+                    ? 'border-red-500 focus:ring-red-500 focus:border-red-600'
+                    : 'border-slate-300 focus:ring-blue-600 focus:border-blue-600'
+                }`}
               />
             </div>
 
@@ -203,6 +253,12 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
               )}
             </button>
           </form>
+          {validationError && (
+            <p role="alert" className="mt-2.5 text-xs font-semibold text-red-700 font-urdu flex items-center gap-1.5">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-600" />
+              <span>{validationError}</span>
+            </p>
+          )}
         </div>
 
         {/* RESULTS SECTION */}
@@ -275,7 +331,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <div className="flex items-start gap-2.5">
                         <Calendar className="w-4 h-4 text-slate-500 mt-1 flex-shrink-0" />
                         <div>
-                          <span className="text-xs text-slate-500 block">
+                          <span className="text-xs text-slate-600 block">
                             {language === 'ur' ? 'تاریخِ بکنگ:' : 'Booking Date:'}
                           </span>
                           <span className="font-bold text-slate-900 font-mono">{verifiedRecord.biltyDate}</span>
@@ -287,7 +343,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <div className="flex items-start gap-2.5">
                         <Truck className="w-4 h-4 text-slate-500 mt-1 flex-shrink-0" />
                         <div>
-                          <span className="text-xs text-slate-500 block">
+                          <span className="text-xs text-slate-600 block">
                             {language === 'ur' ? 'گاڑی نمبر:' : 'Vehicle No:'}
                           </span>
                           <span className="font-bold text-slate-900 font-mono">{verifiedRecord.vehicleNo}</span>
@@ -299,7 +355,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <div className="flex items-start gap-2.5">
                         <MapPin className="w-4 h-4 text-emerald-600 mt-1 flex-shrink-0" />
                         <div>
-                          <span className="text-xs text-slate-500 block">
+                          <span className="text-xs text-slate-600 block">
                             {language === 'ur' ? 'روانگی (Origin):' : 'Origin:'}
                           </span>
                           <span className="font-bold text-slate-900">{verifiedRecord.origin}</span>
@@ -311,7 +367,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <div className="flex items-start gap-2.5">
                         <Navigation className="w-4 h-4 text-blue-600 mt-1 flex-shrink-0" />
                         <div>
-                          <span className="text-xs text-slate-500 block">
+                          <span className="text-xs text-slate-600 block">
                             {language === 'ur' ? 'منزل (Destination):' : 'Destination:'}
                           </span>
                           <span className="font-bold text-slate-900">{verifiedRecord.destination}</span>
@@ -323,7 +379,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <div className="flex items-start gap-2.5 sm:col-span-2 pt-2 border-t border-slate-200/80">
                         <Package className="w-4 h-4 text-amber-600 mt-1 flex-shrink-0" />
                         <div>
-                          <span className="text-xs text-slate-500 block">
+                          <span className="text-xs text-slate-600 block">
                             {language === 'ur' ? 'سامان کی تفصیل:' : 'Goods Description:'}
                           </span>
                           <span className="font-bold text-slate-900">{verifiedRecord.goodsDescription}</span>
@@ -335,7 +391,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <div className="flex items-start gap-2.5 sm:col-span-2">
                         <Scale className="w-4 h-4 text-slate-600 mt-1 flex-shrink-0" />
                         <div>
-                          <span className="text-xs text-slate-500 block">
+                          <span className="text-xs text-slate-600 block">
                             {language === 'ur' ? 'وزن / تعداد:' : 'Weight / Quantity:'}
                           </span>
                           <span className="font-bold text-slate-900">{verifiedRecord.weightOrQty}</span>
@@ -347,7 +403,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <div className="flex items-start gap-2.5 sm:col-span-2 pt-2 border-t border-slate-200/80">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-1 flex-shrink-0" />
                         <div>
-                          <span className="text-xs text-slate-500 block">
+                          <span className="text-xs text-slate-600 block">
                             {language === 'ur' ? 'موجودہ اسٹیٹس:' : 'Current Status:'}
                           </span>
                           <span className="font-bold text-emerald-800">{verifiedRecord.status}</span>
@@ -637,7 +693,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded border font-urdu ${item.tagColor}`}>
                         {language === 'ur' ? item.tagUr : item.tagEn}
                       </span>
-                      <span className="text-xs font-mono font-bold text-slate-500 flex items-center gap-1">
+                      <span className="text-xs font-mono font-bold text-slate-600 flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-blue-600" />
                         <span>{language === 'ur' ? item.transitUr : item.transitEn}</span>
                       </span>

@@ -19,6 +19,8 @@ import { FaqPage } from '../src/pages/FaqPage';
 import { AboutPage } from '../src/pages/AboutPage';
 import { BiltyVerificationPage } from '../src/pages/BiltyVerificationPage';
 import { CorridorSeoPage } from '../src/pages/CorridorSeoPage';
+import { PrivacyPolicyPage } from '../src/pages/PrivacyPolicyPage';
+import { TermsPage } from '../src/pages/TermsPage';
 
 const SSR_PAGES: SsrPagesMap = {
   '/fleet': FleetPage,
@@ -28,6 +30,8 @@ const SSR_PAGES: SsrPagesMap = {
   '/faq': FaqPage,
   '/about': AboutPage,
   '/verify': BiltyVerificationPage,
+  '/privacy-policy': PrivacyPolicyPage,
+  '/terms': TermsPage,
   corridor: CorridorSeoPage,
 };
 
@@ -62,7 +66,7 @@ const IMAGE_METADATA_MAP: Record<string, { type: string; width: number; height: 
   'images/cargo-textile-industrial-supplies.webp': { type: 'image/webp', width: 720, height: 402 },
   'images/why-dedicated-trucks-only.webp': { type: 'image/webp', width: 640, height: 357 },
   'images/fleet-shahzore-pickup.webp': { type: 'image/webp', width: 560, height: 312 },
-  'images/fleet-mazda-6-wheeler.webp': { type: 'image/webp', width: 560, height: 312 },
+  'images/fleet-mazda-6-wheeler.webp': { type: 'image/webp', width: 840, height: 630 },
   'images/fleet-bedford-heavy.webp': { type: 'image/webp', width: 560, height: 312 },
   'images/cargo-home-shifting-relocation.webp': { type: 'image/webp', width: 720, height: 402 },
   'images/cargo-agricultural-produce-grains.webp': { type: 'image/webp', width: 720, height: 402 },
@@ -116,8 +120,8 @@ const CORE_ROUTES: RouteConfig[] = [
       'Shahzore pickups, Mazda trucks, Sample and Bedford heavy haulers for home shifting and commercial transport across Pakistan. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/fleet-mazda-6-wheeler.webp`,
     ogImageType: 'image/webp',
-    ogImageWidth: 560,
-    ogImageHeight: 312,
+    ogImageWidth: 840,
+    ogImageHeight: 630,
     ogImageAlt: 'Mazda 6-Wheeler Commercial Freight Truck - Warraich Goods',
     breadcrumbList: [
       { name: 'Home', item: `${BASE_SITE_URL}/` },
@@ -251,6 +255,48 @@ const CORE_ROUTES: RouteConfig[] = [
       { name: 'Bilty Verification', item: `${BASE_SITE_URL}/verify/` },
     ],
     expectedText: 'Verify Official Bilty Record',
+  },
+  {
+    path: '/privacy-policy',
+    outputFile: 'privacy-policy/index.html',
+    title: 'Privacy Policy | Warraich Goods',
+    description:
+      'Read how Warraich Goods Transport Company protects customer contact data, bilty privacy, and cookie preferences. NTN 7779394-1.',
+    canonicalUrl: `${BASE_SITE_URL}/privacy-policy/`,
+    ogTitle: 'Privacy Policy | Warraich Goods',
+    ogDescription:
+      'Read how Warraich Goods Transport Company protects customer contact data, bilty privacy, and cookie preferences. NTN 7779394-1.',
+    ogImage: `${BASE_SITE_URL}/images/logo.png`,
+    ogImageType: 'image/png',
+    ogImageWidth: 503,
+    ogImageHeight: 496,
+    ogImageAlt: 'Warraich Goods Transport Company Privacy Policy',
+    breadcrumbList: [
+      { name: 'Home', item: `${BASE_SITE_URL}/` },
+      { name: 'Privacy Policy', item: `${BASE_SITE_URL}/privacy-policy/` },
+    ],
+    expectedText: 'Privacy & Data Protection Policy',
+  },
+  {
+    path: '/terms',
+    outputFile: 'terms/index.html',
+    title: 'Terms & Conditions | Warraich Goods',
+    description:
+      'Review Warraich Goods Transport Company terms for dedicated FTL truck booking, written bilty receipts, weighbridge slips, and invoices.',
+    canonicalUrl: `${BASE_SITE_URL}/terms/`,
+    ogTitle: 'Terms & Conditions | Warraich Goods',
+    ogDescription:
+      'Review Warraich Goods Transport Company terms for dedicated FTL truck booking, written bilty receipts, weighbridge slips, and invoices.',
+    ogImage: `${BASE_SITE_URL}/images/logo.png`,
+    ogImageType: 'image/png',
+    ogImageWidth: 503,
+    ogImageHeight: 496,
+    ogImageAlt: 'Warraich Goods Transport Company Terms & Conditions',
+    breadcrumbList: [
+      { name: 'Home', item: `${BASE_SITE_URL}/` },
+      { name: 'Terms & Conditions', item: `${BASE_SITE_URL}/terms/` },
+    ],
+    expectedText: 'Commercial Freight Terms & Conditions',
   },
 ];
 
