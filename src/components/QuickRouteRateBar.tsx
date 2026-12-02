@@ -61,7 +61,7 @@ export const QuickRouteRateBar: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    navigate('/booking', {
+    navigate('/booking/', {
       state: {
         originId,
         destinationId,
@@ -216,7 +216,7 @@ export const QuickRouteRateBar: React.FC = () => {
                   </span>
                 </div>
                 <Link
-                  to={matchedCorridor.path}
+                  to={`/${matchedCorridor.slug}/`}
                   className={`inline-flex items-center gap-1 font-bold text-blue-700 hover:text-amber-700 transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                 >
                   <span>{isUrdu ? 'روٹ گائیڈ دیکھیں' : 'View Route Guide'}</span>

@@ -872,7 +872,7 @@ Please advise regarding the most competitive freight quotation and earliest vehi
                   {language === 'ur' ? 'دفتر کا پتہ و رابطہ معلومات:' : 'Office Address & Contact Details:'}
                 </p>
                 <Link
-                  to="/about"
+                  to="/about/"
                   className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg w-full text-sm transition-colors shadow-sm min-h-[44px]"
                 >
                   <span className="font-urdu font-bold">{language === 'ur' ? 'کمپنی و دفتر کوائف دیکھیں' : 'View Company Information'}</span>

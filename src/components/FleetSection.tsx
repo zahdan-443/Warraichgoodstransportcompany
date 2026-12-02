@@ -34,7 +34,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
     if (onSelectVehicleForBooking) {
       onSelectVehicleForBooking(vehicleId);
     }
-    navigate('/booking', { state: { vehicleId } });
+    navigate('/booking/', { state: { vehicleId } });
   };
 
   const fontClass = language === 'ur' ? 'font-urdu' : 'font-sans';
@@ -189,7 +189,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
         {preview ? (
           <div data-reveal="" className="mt-8 text-center">
             <Link
-              to="/fleet"
+              to="/fleet/"
               className={`btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-3.5 rounded-lg text-sm transition-colors shadow-sm ${fontClass}`}
             >
               <span>{language === 'ur' ? 'تمام گاڑیوں کی تفصیلات اور کارگو کیٹیگریز دیکھیں' : 'View Full Fleet Specifications & Cargo Types'}</span>
@@ -208,7 +208,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
               </p>
             </div>
             <Link
-              to="/about"
+              to="/about/"
               className={`btn-animated flex-shrink-0 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-lg text-xs sm:text-sm transition-colors min-h-[44px] shadow-sm cursor-pointer ${fontClass}`}
               aria-label="View Corporate Business Profile"
             >

@@ -99,7 +99,7 @@ export const HomeSeoAuthoritySection: React.FC = () => {
             </div>
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
-                to="/about"
+                to="/about/"
                 className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-700 hover:text-amber-600 whitespace-nowrap shrink-0 ${
                   isUrdu ? 'font-urdu' : 'font-sans'
                 }`}
@@ -107,7 +107,7 @@ export const HomeSeoAuthoritySection: React.FC = () => {
                 <span>{isUrdu ? 'سمندری دفتر و میپ لوکیشن' : 'Samundri office & map'}</span>
               </Link>
               <Link
-                to="/service-areas"
+                to="/service-areas/"
                 className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-600 whitespace-nowrap shrink-0 ${
                   isUrdu ? 'font-urdu' : 'font-sans'
                 }`}
@@ -122,7 +122,7 @@ export const HomeSeoAuthoritySection: React.FC = () => {
             {CORRIDOR_SEO_PAGES.map((corridor) => (
               <Link
                 key={corridor.slug}
-                to={corridor.path}
+                to={`/${corridor.slug}/`}
                 className="group border border-slate-200 hover:border-amber-500 rounded-lg p-3.5 transition-colors flex flex-col justify-between gap-2 bg-slate-50/70 hover:bg-amber-50/50"
               >
                 <div className={isUrdu ? 'font-urdu' : 'font-sans'}>

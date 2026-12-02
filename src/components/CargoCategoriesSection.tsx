@@ -244,7 +244,7 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
 
                     <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                       <Link
-                        to="/booking"
+                        to="/booking/"
                         state={{ goodsType: categoryTitle }}
                         onClick={() => onSelectCategory && onSelectCategory(categoryTitle)}
                         className={`btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-lg text-sm transition-colors shadow-sm hover:shadow-md ${fontClass} cursor-pointer min-h-[44px]`}

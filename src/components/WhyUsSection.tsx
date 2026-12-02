@@ -15,7 +15,7 @@ export const WhyUsSection: React.FC = () => {
       titleUr: 'صرف مخصوص فل لوڈ گاڑی',
       descEn: 'We book full trucks only, so your goods are never mixed with anyone else’s.',
       descUr: 'زیرو پارسل مکسنگ، صرف اور صرف سنگل پارٹی مال برداری بغیر کسی رکاوٹ کے۔',
-      to: '/services',
+      to: '/services/',
       image: './images/why-dedicated-trucks-only.webp',
     },
     {
@@ -24,7 +24,7 @@ export const WhyUsSection: React.FC = () => {
       titleUr: 'کمپیوٹرائزڈ کانٹا پرچی',
       descEn: 'Official weight slips from computer scales given right after loading.',
       descUr: 'لوڈنگ کے فوری بعد سرکاری کانٹا پرچی اور قانونی ایکسل لوڈ کی 100% پابندی۔',
-      to: '/services',
+      to: '/services/',
       image: './images/why-computer-scale-slips.webp',
     },
     {
@@ -33,7 +33,7 @@ export const WhyUsSection: React.FC = () => {
       titleUr: 'ڈبل واٹر پروف ترپال تحفظ',
       descEn: 'Thick waterproof tarpaulins protect your load from rain, sun, and road dust.',
       descUr: 'بارش اور نمی سے مکمل حفاظت کے لیے ڈبل واٹر پروف ہیوی ترپال کی لازمی ضمانت۔',
-      to: '/services',
+      to: '/services/',
       image: './images/why-waterproof-tarpaulins.webp',
     },
     {
@@ -42,7 +42,7 @@ export const WhyUsSection: React.FC = () => {
       titleUr: 'تیز رفتار ٹرک بکنگ',
       descEn: 'Quick truck booking for local and inter-city routes with direct driver phone contact.',
       descUr: 'ڈرائیور کا ذاتی رابطہ اور موٹروے پر نان اسٹاپ سفر، بروقت اور محفوظ ترسیل۔',
-      to: '/booking',
+      to: '/booking/',
       image: './images/why-24-7-truck-booking.webp',
     },
   ];

@@ -106,7 +106,7 @@ export const FleetCardsSection: React.FC = () => {
 
                   <div className="pt-3 border-t border-white/20">
                     <Link
-                      to="/fleet"
+                      to="/fleet/"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 font-urdu group-hover:translate-x-1 transition-transform"
                     >
                       <span>{isUrdu ? 'مزید معلومات اور تفصیلات ←' : 'Learn more →'}</span>
@@ -122,7 +122,7 @@ export const FleetCardsSection: React.FC = () => {
         {/* View All Link */}
         <div data-reveal="" className="mt-8 text-center">
           <Link
-            to="/fleet"
+            to="/fleet/"
             className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm transition-colors shadow-xs font-urdu"
           >
             <span>{isUrdu ? 'تمام گاڑیاں اور تفصیلات دیکھیں' : 'View all trucks & specs'}</span>

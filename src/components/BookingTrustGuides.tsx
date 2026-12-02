@@ -139,7 +139,7 @@ export const BookingTrustGuides: React.FC<BookingTrustGuidesProps> = ({
                     </button>
                   ) : (
                     <Link
-                      to="/booking"
+                      to="/booking/"
                       state={{ vehicleId: tier.id }}
                       className={`btn-animated inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-amber-600 transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                     >
@@ -168,7 +168,7 @@ export const BookingTrustGuides: React.FC<BookingTrustGuidesProps> = ({
               </h3>
             </div>
             <Link
-              to="/faq"
+              to="/faq/"
               className={`text-xs font-bold text-blue-700 hover:text-blue-900 whitespace-nowrap ${isUrdu ? 'font-urdu' : 'font-sans'}`}
             >
               {isUrdu ? 'مزید سوالات (FAQ) دیکھیں ←' : 'Read full FAQs →'}

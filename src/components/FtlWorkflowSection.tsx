@@ -221,7 +221,7 @@ export const FtlWorkflowSection: React.FC = () => {
             </span>
 
             <Link
-              to="/booking"
+              to="/booking/"
               className="btn-animated w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-5 py-3 rounded-lg transition-colors cursor-pointer text-xs sm:text-sm font-urdu shadow-sm hover:shadow-md min-h-[44px]"
               aria-label="Calculate dedicated truckload freight rates"
             >

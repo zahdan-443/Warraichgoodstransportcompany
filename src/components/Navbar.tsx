@@ -93,39 +93,43 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = isUrdu ? [
     { label: 'مرکزی صفحہ', to: '/' },
-    { label: 'ہماری گاڑیاں', to: '/fleet' },
-    { label: 'سروسز و ساکھ', to: '/services' },
-    { label: 'کرایہ و بکنگ', to: '/booking' },
-    { label: 'عام سوالات', to: '/faq' },
-    { label: 'کاروباری تعارف', to: '/about' },
+    { label: 'ہماری گاڑیاں', to: '/fleet/' },
+    { label: 'سروسز و ساکھ', to: '/services/' },
+    { label: 'کرایہ و بکنگ', to: '/booking/' },
+    { label: 'عام سوالات', to: '/faq/' },
+    { label: 'کاروباری تعارف', to: '/about/' },
   ] : [
     { label: 'Home', to: '/' },
-    { label: 'Fleet', to: '/fleet' },
-    { label: 'Services', to: '/services' },
-    { label: 'Rates & Booking', to: '/booking' },
-    { label: 'FAQs', to: '/faq' },
-    { label: 'About Us', to: '/about' },
+    { label: 'Fleet', to: '/fleet/' },
+    { label: 'Services', to: '/services/' },
+    { label: 'Rates & Booking', to: '/booking/' },
+    { label: 'FAQs', to: '/faq/' },
+    { label: 'About Us', to: '/about/' },
   ];
 
   const allNavLinks = isUrdu ? [
     { label: 'مرکزی صفحہ', to: '/' },
-    { label: 'ہماری گاڑیاں (فلیٹ)', to: '/fleet' },
-    { label: 'سروسز و حفاظتی ضمانتیں', to: '/services' },
-    { label: 'آن لائن کرایہ و بکنگ', to: '/booking' },
-    { label: 'عام سوالات و جائزے', to: '/faq' },
-    { label: 'کاروباری تعارف و کوائف', to: '/about' },
+    { label: 'ہماری گاڑیاں (فلیٹ)', to: '/fleet/' },
+    { label: 'سروسز و حفاظتی ضمانتیں', to: '/services/' },
+    { label: 'آن لائن کرایہ و بکنگ', to: '/booking/' },
+    { label: 'عام سوالات و جائزے', to: '/faq/' },
+    { label: 'کاروباری تعارف و کوائف', to: '/about/' },
   ] : [
     { label: 'Home', to: '/' },
-    { label: 'Commercial Fleet', to: '/fleet' },
-    { label: 'Services & Guarantees', to: '/services' },
-    { label: 'Rate Calculator & Booking', to: '/booking' },
-    { label: 'FAQs & Reviews', to: '/faq' },
-    { label: 'Business Profile & Credentials', to: '/about' },
+    { label: 'Commercial Fleet', to: '/fleet/' },
+    { label: 'Services & Guarantees', to: '/services/' },
+    { label: 'Rate Calculator & Booking', to: '/booking/' },
+    { label: 'FAQs & Reviews', to: '/faq/' },
+    { label: 'Business Profile & Credentials', to: '/about/' },
   ];
 
+  const normalizeRoute = (p: string) => p.replace(/\/+$/, '') || '/';
+
   const isActive = (to: string) => {
-    if (to === '/') return location.pathname === '/' || location.pathname === '';
-    return location.pathname.startsWith(to);
+    const current = normalizeRoute(location.pathname);
+    const target = normalizeRoute(to);
+    if (target === '/') return current === '/';
+    return current === target || current.startsWith(`${target}/`);
   };
 
   return (

@@ -16,7 +16,7 @@ export const CargoCategoriesPreview: React.FC = () => {
       titleUr: 'زرعی اجناس، گندم و غلہ',
       descEn: 'Bulk loads of wheat, corn, cotton bales, seeds, and fertilizer kept dry in transit.',
       descUr: 'گندم، مکئی، کپاس اور کھاد کی بلک ترسیل پنجاب اور ملک بھر کی تمام غلہ منڈیوں سے۔',
-      to: '/fleet#cargo',
+      to: '/fleet/#cargo',
       image: './images/cargo-agricultural-produce-grains.webp',
     },
     {
@@ -25,7 +25,7 @@ export const CargoCategoriesPreview: React.FC = () => {
       titleUr: 'ٹیکسٹائل، دھاگہ و فیکٹری میٹریل',
       descEn: 'Yarn cones, cloth, chemicals, and mill goods delivered across Faisalabad, Lahore, and Karachi Port.',
       descUr: 'دھاگہ، کپڑا، گرے کلوتھ اور صنعتی کیمیکلز کی براہِ راست ملز اور پورٹ پر ترسیل۔',
-      to: '/fleet#cargo',
+      to: '/fleet/#cargo',
       image: './images/cargo-textile-industrial-supplies.webp',
     },
     {
@@ -34,7 +34,7 @@ export const CargoCategoriesPreview: React.FC = () => {
       titleUr: 'ہیوی مشینری و اسٹیل گارڈرز',
       descEn: 'Factory machinery, steel bars, pipes, and marble slabs hauled safely on heavy Bedford trucks.',
       descUr: 'صنعتی پلانٹ مشینری، لوہا، سریا اور ماربل سلیبز کی ہیوی ڈیوٹی ٹرکوں پر لوڈنگ۔',
-      to: '/fleet#cargo',
+      to: '/fleet/#cargo',
       image: './images/cargo-heavy-machinery-steel.webp',
     },
     {
@@ -43,7 +43,7 @@ export const CargoCategoriesPreview: React.FC = () => {
       titleUr: 'شوگر، فلور ملز و فوڈ پیکجنگ',
       descEn: 'Sugar sacks, flour bags, cartons, and poultry feed tied securely and covered for the road.',
       descUr: 'چینی کی بوریاں، آٹا، کارٹن اور پولٹری فیڈ کی صاف ستھری اور محفوظ واٹر پروف ترسیل۔',
-      to: '/fleet#cargo',
+      to: '/fleet/#cargo',
       image: './images/cargo-food-processing-packaging.webp',
     },
   ];
@@ -126,7 +126,7 @@ export const CargoCategoriesPreview: React.FC = () => {
         {/* View All Link */}
         <div data-reveal="" className="mt-8 text-center">
           <Link
-            to="/fleet#cargo"
+            to="/fleet/#cargo"
             className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm transition-colors shadow-xs font-urdu"
           >
             <span>{isUrdu ? 'تمام کارگو کی اقسام اور تفصیلات دیکھیں' : 'View all cargo categories'}</span>

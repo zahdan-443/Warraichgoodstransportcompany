@@ -87,7 +87,7 @@ export const TermsPage: React.FC = () => {
 
           <div className="mt-5 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-3">
             <Link
-              to="/booking"
+              to="/booking/"
               className={`inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 ${fontClass}`}
             >
               <Truck className="w-4 h-4 flex-shrink-0" />
@@ -95,7 +95,7 @@ export const TermsPage: React.FC = () => {
             </Link>
 
             <Link
-              to="/privacy-policy"
+              to="/privacy-policy/"
               className={`inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 ${fontClass}`}
             >
               <Lock className="w-4 h-4 text-slate-700 flex-shrink-0" />
@@ -136,7 +136,7 @@ export const TermsPage: React.FC = () => {
           </div>
 
           <Link
-            to="/verify"
+            to="/verify/"
             className={`inline-flex items-center gap-2 bg-white hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 ${fontClass}`}
           >
             <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />

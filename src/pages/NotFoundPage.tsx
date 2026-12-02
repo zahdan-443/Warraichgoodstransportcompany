@@ -43,7 +43,7 @@ export const NotFoundPage: React.FC = () => {
             </Link>
 
             <Link
-              to="/fleet"
+              to="/fleet/"
               className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
             >
               <Truck className="w-4 h-4 text-slate-700 flex-shrink-0" />
@@ -51,7 +51,7 @@ export const NotFoundPage: React.FC = () => {
             </Link>
 
             <Link
-              to="/booking"
+              to="/booking/"
               className={`inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
             >
               <Calculator className="w-4 h-4 flex-shrink-0" />
@@ -59,7 +59,7 @@ export const NotFoundPage: React.FC = () => {
             </Link>
 
             <Link
-              to="/service-areas"
+              to="/service-areas/"
               className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
             >
               <MapPin className="w-4 h-4 text-slate-700 flex-shrink-0" />
@@ -67,7 +67,7 @@ export const NotFoundPage: React.FC = () => {
             </Link>
 
             <Link
-              to="/verify"
+              to="/verify/"
               className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
             >
               <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />

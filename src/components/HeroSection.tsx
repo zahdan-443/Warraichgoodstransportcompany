@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from 'react';
 import { PhoneCall, MessageCircle, Truck } from 'lucide-react';
-import { COMPANY_INFO } from '../data/companyData';
+import { COMPANY_INFO, FOUNDED_YEAR, YEARS_IN_SERVICE } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { useInView, useParallax } from '../hooks/useMotion';
@@ -85,7 +85,7 @@ export const HeroSection: React.FC = () => {
           {/* Tagline Subtitle */}
           <div className="hero-stagger-2">
             <p className={`text-base sm:text-xl font-bold text-slate-200 leading-relaxed max-w-3xl mx-auto ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-              {isUrdu ? COMPANY_INFO.taglineUrdu : 'Full truckload shifting & commercial cargo from Okara Bypass, Near 466 Chowk, Samundri. Serving since 2008.'}
+              {isUrdu ? COMPANY_INFO.taglineUrdu : `Full truckload shifting & commercial cargo from Okara Bypass, Near 466 Chowk, Samundri. Serving since ${FOUNDED_YEAR}.`}
             </p>
           </div>
 
@@ -127,7 +127,7 @@ export const HeroSection: React.FC = () => {
             </a>
           </div>
 
-          {/* Real Facts Stats Row with CountUp (18+ Years, 4 Fleet Truck Types, 42+ Cities Nationwide) */}
+          {/* Real Facts Stats Row (18+ Years, 4 Fleet Truck Types, 42+ Cities Nationwide) */}
           <div className="pt-8 sm:pt-10 max-w-3xl mx-auto border-t border-slate-800/80">
             <div className="grid grid-cols-3 gap-2 sm:gap-6 text-center items-center">
               
@@ -136,16 +136,22 @@ export const HeroSection: React.FC = () => {
                 <span className={`text-2xl sm:text-3xl lg:text-4xl font-black text-amber-400 block tracking-tight ${isUrdu ? 'font-urdu' : 'font-mono tabular-nums'}`}>
                   {isUrdu ? (
                     <>
-                      <CountUp end={18} start={1} suffix="+" duration={650} /> سال
+                      <span dir="ltr" className="font-sans tabular-nums">{YEARS_IN_SERVICE}+</span> سال
                     </>
                   ) : (
                     <>
-                      <CountUp end={18} start={1} suffix="+" duration={650} /> Years
+                      <span dir="ltr" className="tabular-nums">{YEARS_IN_SERVICE}+</span> Years
                     </>
                   )}
                 </span>
                 <span className={`text-xs sm:text-sm font-bold text-white block ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                  {isUrdu ? '2008 سے خدمت میں' : 'Serving Since 2008'}
+                  {isUrdu ? (
+                    <>
+                      <span dir="ltr" className="font-sans tabular-nums">{FOUNDED_YEAR}</span> سے خدمت میں
+                    </>
+                  ) : (
+                    `Serving Since ${FOUNDED_YEAR}`
+                  )}
                 </span>
               </div>
 

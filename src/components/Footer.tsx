@@ -234,31 +234,31 @@ export const Footer: React.FC = () => {
             {isUrdu ? 'مرکزی صفحہ' : 'Home'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/fleet" className="hover:text-amber-400 transition-colors py-1">
+          <Link to="/fleet/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'ہماری گاڑیاں' : 'Our Trucks'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/services" className="hover:text-amber-400 transition-colors py-1">
+          <Link to="/services/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'سروسز و حفاظت' : 'Services'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/booking" className="hover:text-amber-400 transition-colors py-1">
+          <Link to="/booking/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'کرایہ و بکنگ' : 'Rates & Booking'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/service-areas" className="hover:text-amber-400 transition-colors py-1">
+          <Link to="/service-areas/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'سروس کے علاقے' : 'Service Areas'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/faq" className="hover:text-amber-400 transition-colors py-1">
+          <Link to="/faq/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'عام سوالات' : 'FAQs'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/about" className="hover:text-amber-400 transition-colors py-1">
+          <Link to="/about/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'کاروباری تعارف' : 'About Us'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/verify" className="hover:text-amber-400 transition-colors py-1">
+          <Link to="/verify/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'بلٹی تصدیق' : 'Verify Bilty'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
@@ -282,7 +282,7 @@ export const Footer: React.FC = () => {
             {CORRIDOR_SEO_PAGES.map((corridor) => (
               <Link
                 key={corridor.slug}
-                to={corridor.path}
+                to={`/${corridor.slug}/`}
                 className="hover:text-amber-300 transition-colors py-0.5 px-1.5 rounded bg-slate-900/70 border border-slate-800/90 hover:border-amber-400/40"
               >
                 {isUrdu ? corridor.shortLinkLabelUr : corridor.shortLinkLabelEn}
@@ -305,11 +305,11 @@ export const Footer: React.FC = () => {
                 : `${COMPANY_INFO.addressEnglish} · Office Hours: ${COMPANY_INFO.officeHoursEnglish} · Tel: ${COMPANY_INFO.phone1}`}
             </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 pt-0.5 text-[11px]">
-              <Link to="/privacy-policy" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
+              <Link to="/privacy-policy/" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
                 {isUrdu ? 'پرائیویسی پالیسی' : 'Privacy Policy'}
               </Link>
               <span className="text-slate-600" aria-hidden="true">·</span>
-              <Link to="/terms" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
+              <Link to="/terms/" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
                 {isUrdu ? 'شرائط و ضوابط' : 'Terms & Conditions'}
               </Link>
               <span className="text-slate-600" aria-hidden="true">·</span>

@@ -89,7 +89,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             </button>
 
             <Link
-              to="/terms"
+              to="/terms/"
               className={`inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 ${fontClass}`}
             >
               <FileText className="w-4 h-4 text-slate-700 flex-shrink-0" />
@@ -139,7 +139,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
           <div className="pt-2">
             <Link
-              to="/booking"
+              to="/booking/"
               className={`inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 ${fontClass}`}
             >
               <span>{isUrdu ? 'ٹرک بکنگ صفحہ پر جائیں' : 'Go to Truck Booking'}</span>

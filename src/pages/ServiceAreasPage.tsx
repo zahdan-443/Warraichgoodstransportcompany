@@ -17,28 +17,28 @@ const REGION_GROUPS: {
 ];
 
 const CITY_CORRIDOR_LINKS: Record<string, string> = {
-  samundri: '/goods-transport-faisalabad-samundri',
-  faisalabad: '/goods-transport-faisalabad-samundri',
-  gojra: '/goods-transport-gojra',
-  'toba-tek-singh': '/goods-transport-toba-tek-singh',
-  tandlianwala: '/goods-transport-tandlianwala',
-  kamalia: '/goods-transport-kamalia',
-  jaranwala: '/goods-transport-jaranwala',
-  okara: '/goods-transport-okara',
-  sahiwal: '/goods-transport-sahiwal',
-  jhang: '/goods-transport-jhang',
-  lahore: '/lahore-to-samundri',
-  karachi: '/karachi-to-samundri',
-  islamabad: '/islamabad-to-samundri',
-  rawalpindi: '/rawalpindi-to-samundri',
-  multan: '/multan-to-samundri',
-  peshawar: '/peshawar-to-samundri',
+  samundri: '/goods-transport-faisalabad-samundri/',
+  faisalabad: '/goods-transport-faisalabad-samundri/',
+  gojra: '/goods-transport-gojra/',
+  'toba-tek-singh': '/goods-transport-toba-tek-singh/',
+  tandlianwala: '/goods-transport-tandlianwala/',
+  kamalia: '/goods-transport-kamalia/',
+  jaranwala: '/goods-transport-jaranwala/',
+  okara: '/goods-transport-okara/',
+  sahiwal: '/goods-transport-sahiwal/',
+  jhang: '/goods-transport-jhang/',
+  lahore: '/lahore-to-samundri/',
+  karachi: '/karachi-to-samundri/',
+  islamabad: '/islamabad-to-samundri/',
+  rawalpindi: '/rawalpindi-to-samundri/',
+  multan: '/multan-to-samundri/',
+  peshawar: '/peshawar-to-samundri/',
 };
 
 const TOP_SAMUNDRI_CORRIDORS = [
   {
     destId: 'lahore',
-    guidePath: '/lahore-to-samundri',
+    guidePath: '/lahore-to-samundri/',
     routeEn: 'Samundri ➔ Lahore',
     routeUr: 'سمندری ➔ لاہور',
     highwayEn: 'M-3 Motorway Corridor',
@@ -48,7 +48,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'gujranwala',
-    guidePath: '/full-truckload-services-pakistan',
+    guidePath: '/full-truckload-services-pakistan/',
     routeEn: 'Samundri ➔ Sargodha / Gujranwala',
     routeUr: 'سمندری ➔ سرگودھا / گوجرانوالہ',
     highwayEn: 'Regional Punjab Belts',
@@ -58,7 +58,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'multan',
-    guidePath: '/multan-to-samundri',
+    guidePath: '/multan-to-samundri/',
     routeEn: 'Samundri ➔ Multan',
     routeUr: 'سمندری ➔ ملتان',
     highwayEn: 'M-4 & M-5 Motorway',
@@ -68,7 +68,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'islamabad',
-    guidePath: '/islamabad-to-samundri',
+    guidePath: '/islamabad-to-samundri/',
     routeEn: 'Samundri ➔ Rawalpindi / Islamabad',
     routeUr: 'سمندری ➔ راولپنڈی و اسلام آباد',
     highwayEn: 'M-4 & M-2 Motorway',
@@ -78,7 +78,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'peshawar',
-    guidePath: '/peshawar-to-samundri',
+    guidePath: '/peshawar-to-samundri/',
     routeEn: 'Samundri ➔ Peshawar',
     routeUr: 'سمندری ➔ پشاور',
     highwayEn: 'M-2 & M-1 Motorway',
@@ -88,7 +88,7 @@ const TOP_SAMUNDRI_CORRIDORS = [
   },
   {
     destId: 'karachi',
-    guidePath: '/karachi-to-samundri',
+    guidePath: '/karachi-to-samundri/',
     routeEn: 'Samundri ➔ Karachi Port (KPT / QICT)',
     routeUr: 'سمندری ➔ کراچی پورٹ (KPT / QICT)',
     highwayEn: 'M-4, M-5 & N-5 Highway',
@@ -262,7 +262,7 @@ export const ServiceAreasPage: React.FC = () => {
                       <span>{isUrdu ? 'گائیڈ' : 'Guide'}</span>
                     </Link>
                     <Link
-                      to="/booking"
+                      to="/booking/"
                       state={{ originId: 'samundri', destinationId: corridor.destId }}
                       className={`btn-animated inline-flex items-center gap-1 bg-white hover:bg-amber-500 text-slate-900 border border-slate-300 hover:border-amber-500 font-bold px-3 py-2 rounded-lg text-xs transition-colors ${
                         isUrdu ? 'font-urdu' : 'font-sans'
@@ -305,7 +305,7 @@ export const ServiceAreasPage: React.FC = () => {
               {CORRIDOR_SEO_PAGES.map((page) => (
                 <Link
                   key={page.slug}
-                  to={page.path}
+                  to={`/${page.slug}/`}
                   className="bg-slate-50 hover:bg-amber-50/50 border border-slate-200 hover:border-amber-400 rounded-xl p-4 flex flex-col justify-between gap-2 transition-colors card-interactive group"
                 >
                   <div>
@@ -351,7 +351,7 @@ export const ServiceAreasPage: React.FC = () => {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
               <Link
-                to="/booking"
+                to="/booking/"
                 className={`btn-animated inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-colors shadow-sm ${
                   isUrdu ? 'font-urdu' : 'font-sans'
                 }`}
@@ -360,7 +360,7 @@ export const ServiceAreasPage: React.FC = () => {
                 <ArrowRight className={`btn-arrow-icon w-4 h-4 ${isUrdu ? 'rotate-180' : ''}`} />
               </Link>
               <Link
-                to="/about"
+                to="/about/"
                 className={`btn-animated inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-colors ${
                   isUrdu ? 'font-urdu' : 'font-sans'
                 }`}

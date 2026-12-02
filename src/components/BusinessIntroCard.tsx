@@ -14,11 +14,10 @@ import {
   ExternalLink,
   MessageCircle
 } from 'lucide-react';
-import { COMPANY_INFO, GOOGLE_MAPS_URL, MASTER_CITIES } from '../data/companyData';
+import { COMPANY_INFO, FOUNDED_YEAR, GOOGLE_MAPS_URL, MASTER_CITIES } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { useInView } from '../hooks/useMotion';
-import { CountUp } from './MotionPrimitives';
 import { SamundriLocationPanel } from './SamundriLocationPanel';
 
 const HOME_PREVIEW_CITY_IDS = [
@@ -173,9 +172,13 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                 </div>
                 <div className={`mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-600 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                   {isUrdu ? (
-                    <span><CountUp end={2008} start={1998} duration={700} /> سے خدمت میں • احتیاط سے ہینڈلنگ اور واضح بلٹی ریکارڈ</span>
+                    <span>
+                      <span dir="ltr" className="font-sans font-bold tabular-nums">{FOUNDED_YEAR}</span> سے خدمت میں • احتیاط سے ہینڈلنگ اور واضح بلٹی ریکارڈ
+                    </span>
                   ) : (
-                    <span>Serving since <CountUp end={2008} start={1998} duration={700} /> • Careful handling and clear bilty records</span>
+                    <span>
+                      Serving since <span className="font-semibold tabular-nums">{FOUNDED_YEAR}</span> • Careful handling and clear bilty records
+                    </span>
                   )}
                 </div>
               </div>
@@ -319,7 +322,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
 
                 <div className="mt-4 pt-3 border-t border-slate-200">
                   <Link
-                    to="/service-areas"
+                    to="/service-areas/"
                     className={`inline-flex items-center gap-1 text-sm font-bold text-blue-700 hover:text-blue-600 hover:underline transition ${
                       isUrdu ? 'font-urdu' : 'font-sans'
                     }`}

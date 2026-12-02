@@ -126,7 +126,7 @@ export const CorporateCredibilitySection: React.FC = () => {
             </button>
 
             <Link
-              to="/booking"
+              to="/booking/"
               className="btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-3 rounded-lg text-xs sm:text-sm transition-colors shadow-sm hover:shadow-md cursor-pointer min-h-[44px]"
             >
               <Briefcase className="w-4 h-4 text-white flex-shrink-0" />
@@ -217,7 +217,7 @@ export const CorporateCredibilitySection: React.FC = () => {
               </p>
             </div>
             <Link
-              to="/about"
+              to="/about/"
               className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-blue-700 font-bold font-urdu hover:text-blue-800 transition-colors"
             >
               <UserCheck className="w-3.5 h-3.5 flex-shrink-0 text-blue-600" />

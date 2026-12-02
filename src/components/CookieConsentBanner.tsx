@@ -58,11 +58,11 @@ export const CookieConsentBanner: React.FC = () => {
                 {isUrdu ? (
                   <>
                     ہم زبان کی ترجیح محفوظ رکھنے کے لیے ضروری کوکیز اور سروس کی بہتری کے لیے Google Analytics استعمال کرتے ہیں۔ تفصیل کے لیے{' '}
-                    <Link to="/privacy-policy" className="text-amber-300 underline hover:text-amber-200 font-semibold">
+                    <Link to="/privacy-policy/" className="text-amber-300 underline hover:text-amber-200 font-semibold">
                       پرائیویسی پالیسی
                     </Link>{' '}
                     اور{' '}
-                    <Link to="/terms" className="text-amber-300 underline hover:text-amber-200 font-semibold">
+                    <Link to="/terms/" className="text-amber-300 underline hover:text-amber-200 font-semibold">
                       شرائط و ضوابط
                     </Link>{' '}
                     دیکھیں۔
@@ -70,11 +70,11 @@ export const CookieConsentBanner: React.FC = () => {
                 ) : (
                   <>
                     We use essential storage for language settings and optional Google Analytics to improve route guidance. Read our{' '}
-                    <Link to="/privacy-policy" className="text-amber-300 underline hover:text-amber-200 font-semibold">
+                    <Link to="/privacy-policy/" className="text-amber-300 underline hover:text-amber-200 font-semibold">
                       Privacy Policy
                     </Link>{' '}
                     and{' '}
-                    <Link to="/terms" className="text-amber-300 underline hover:text-amber-200 font-semibold">
+                    <Link to="/terms/" className="text-amber-300 underline hover:text-amber-200 font-semibold">
                       Terms
                     </Link>
                     .

@@ -85,7 +85,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
               {isUrdu ? 'مرکزی صفحہ' : 'Home'}
             </Link>
             <span aria-hidden="true">/</span>
-            <Link to="/service-areas" className="hover:text-amber-400 transition-colors">
+            <Link to="/service-areas/" className="hover:text-amber-400 transition-colors">
               {isUrdu ? 'سروس کے علاقے' : 'Service Areas'}
             </Link>
             <span aria-hidden="true">/</span>
@@ -181,7 +181,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
-                    to="/booking"
+                    to="/booking/"
                     state={{
                       originId: corridor.originId,
                       destinationId: corridor.destinationId,
@@ -779,7 +779,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
               </div>
               <div>
                 <Link
-                  to="/booking"
+                  to="/booking/"
                   state={{
                     originId: corridor.originId,
                     destinationId: corridor.destinationId,
@@ -850,7 +850,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
 
                 <div className="px-5 pb-5">
                   <Link
-                    to="/booking"
+                    to="/booking/"
                     state={{
                       originId: corridor.originId,
                       destinationId: corridor.destinationId,
@@ -967,7 +967,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
               </p>
             </div>
             <Link
-              to="/service-areas"
+              to="/service-areas/"
               className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-600 whitespace-nowrap shrink-0 ${
                 isUrdu ? 'font-urdu' : 'font-sans'
               }`}
@@ -981,7 +981,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
             {relatedCorridors.map((rel) => (
               <Link
                 key={rel.slug}
-                to={rel.path}
+                to={`/${rel.slug}/`}
                 className="group bg-slate-50 hover:bg-amber-50/60 border border-slate-200 hover:border-amber-400 rounded-xl p-4 transition-colors flex flex-col justify-between gap-2 card-interactive"
               >
                 <div>

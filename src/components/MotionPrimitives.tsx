@@ -12,6 +12,7 @@ import {
 import { MOTION_CONFIG } from '../config/motionConfig';
 import { prefersReducedMotion, useInView } from '../hooks/useMotion';
 import { useLanguage } from '../context/LanguageContext';
+import { FOUNDED_YEAR, YEARS_IN_SERVICE } from '../data/companyData';
 
 /* ============================================================================
    1. <Reveal> — Scroll-reveal wrapper supporting 5 GPU/RTL-aware variants
@@ -90,11 +91,12 @@ export const CountUp: React.FC<CountUpProps> = ({
       const range = end - start;
 
       const step = (now: number) => {
-        const elapsed = now - startTime;
-        const t = Math.min(1, elapsed / duration);
+        const elapsed = Math.max(0, now - startTime);
+        const t = duration > 0 ? Math.min(1, Math.max(0, elapsed / duration)) : 1;
         // Ease out cubic
         const eased = 1 - Math.pow(1 - t, 3);
-        setDisplayValue(Math.round(start + range * eased));
+        const nextVal = Math.round(start + range * eased);
+        setDisplayValue(Number.isFinite(nextVal) ? nextVal : end);
         if (t < 1) {
           rafId = window.requestAnimationFrame(step);
         } else {
@@ -335,8 +337,8 @@ const TRUST_SLIDES = [
   {
     id: 'heritage',
     icon: Clock,
-    titleEn: 'Serving Across Pakistan Since 2008 (18+ Years)',
-    titleUr: '2008 سے ملک بھر میں بااعتماد سروس (18+ سال)',
+    titleEn: `Serving Across Pakistan Since ${FOUNDED_YEAR} (${YEARS_IN_SERVICE}+ Years)`,
+    titleUr: `${FOUNDED_YEAR} سے ملک بھر میں بااعتماد سروس (${YEARS_IN_SERVICE}+ سال)`,
     descEn: 'Years of practical Samundri and nationwide highway dispatch expertise with direct owner accountability.',
     descUr: 'سمندری اور پاکستان بھر کی شاہراہوں پر برسوں کا عملی تجربہ اور پروپرائٹر کی براہِ راست نگرانی۔',
     tagEn: 'Established Heritage',

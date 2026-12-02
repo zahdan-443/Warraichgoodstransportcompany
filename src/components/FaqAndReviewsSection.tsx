@@ -192,7 +192,7 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
                 </a>
 
                 <Link
-                  to="/service-areas"
+                  to="/service-areas/"
                   className={`btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition-colors cursor-pointer ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                 >
                   <span>{isUrdu ? 'شہروں کی فہرست' : 'Service Areas'}</span>

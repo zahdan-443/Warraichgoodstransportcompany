@@ -8,6 +8,10 @@ export const GOOGLE_REVIEW_URL = 'https://g.page/r/CY6xd_P6BqIYEAI/review';
 export const GOOGLE_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Warraich+Goods+Transport+Company+Okara+Bypass+Near+466+Chowk+Samundri';
 
+// Canonical founding year & service tenure (single source of truth)
+export const FOUNDED_YEAR = 2008;
+export const YEARS_IN_SERVICE = 18;
+
 export const COMPANY_INFO = {
   nameUrdu: 'وڑائچ گڈز ٹرانسپورٹ کمپنی',
   nameEnglish: 'Warraich Goods Transport Company',
@@ -26,8 +30,8 @@ export const COMPANY_INFO = {
   cityUrdu: 'سمندری',
   cityEnglish: 'Samundri',
   ntn: '7779394-1',
-  sinceLabel: 'Serving since 2008',
-  sinceLabelUrdu: '2008 سے خدمت میں',
+  sinceLabel: `Serving since ${FOUNDED_YEAR}`,
+  sinceLabelUrdu: `${FOUNDED_YEAR} سے خدمت میں`,
   officeHoursEnglish: 'Mon – Sun: 9:00 AM – 6:00 PM',
   officeHoursUrdu: 'پیر تا اتوار: صبح 9:00 تا شام 6:00 بجے',
   youtubeHandle: '@Warraichgoodstransportcompany',
@@ -44,7 +48,7 @@ export const COMPANY_INFO = {
   taglineUrdu: 'ہم پورے پاکستان کے لیے محفوظ اور بروقت مال برداری اور شفٹنگ کی خدمات فراہم کرتے ہیں۔ مناسب ریٹ اور بہترین سروس ہماری پہچان ہے۔',
   taglineEnglish: 'Trusted home shifting, office moves, and goods transport across Pakistan.',
   profileDescriptionUrdu: 'ہم پورے پاکستان کے لیے محفوظ اور بروقت مال برداری اور شفٹنگ کی خدمات فراہم کرتے ہیں۔ مناسب ریٹ اور بہترین سروس ہماری پہچان ہے۔ مزدا ٹرک، شہزور پک اپ اور ہیوی ٹرکس کے ساتھ فوری اور بااعتماد بکنگ۔',
-  profileDescriptionEnglish: 'Warraich Goods Transport Company handles home shifting, office moves, and local or inter-city freight across Pakistan. With Shahzore pickups, Mazda 6-wheelers, Sample trucks, and Bedford haulers, we take everything from house furniture to factory cargo and farm crops. Every trip comes with careful loading, a written bilty, and clear upfront rates—serving routes nationwide since 2008.',
+  profileDescriptionEnglish: `Warraich Goods Transport Company handles home shifting, office moves, and local or inter-city freight across Pakistan. With Shahzore pickups, Mazda 6-wheelers, Sample trucks, and Bedford haulers, we take everything from house furniture to factory cargo and farm crops. Every trip comes with careful loading, a written bilty, and clear upfront rates—serving routes nationwide since ${FOUNDED_YEAR}.`,
   subTaglineUrdu: 'گھریلو سامان شفٹنگ، دفتری منتقلی اور کمرشل مال برداری کی ملک گیر سروس۔',
   serviceScopeUrdu: 'محفوظ اور بروقت مال برداری، گھریلو و دفتری شفٹنگ (ملک گیر سروس)',
   webAppUrl: 'https://zahdan-443.github.io/warraichgoods43/',
@@ -308,7 +312,7 @@ export const CORPORATE_CREDENTIALS = {
   officialPhones: ['0300-5370443'],
   serviceCoverage: 'Home shifting, office moves, and commercial freight across Pakistan. Office: Okara Bypass, Near 466 Chowk, Samundri, District Faisalabad.',
   serviceCoverageUrdu: 'پورے پاکستان کے لیے محفوظ اور بروقت مال برداری اور شفٹنگ۔ دفتر: اوکاڑہ بائی پاس، نزد 466 چوک، سمندری، ضلع فیصل آباد۔',
-  servicePhilosophy: 'Careful handling, clear bilty records, fair rates, and reliable dispatch (Serving since 2008)',
+  servicePhilosophy: `Careful handling, clear bilty records, fair rates, and reliable dispatch (Serving since ${FOUNDED_YEAR})`,
   servicePhilosophyUrdu: 'محفوظ ہینڈلنگ، شفاف بلٹی ریکارڈ، مناسب ریٹ اور بروقت سروس',
   invoicingFeatures: [
     { titleEn: 'Official Tax Invoicing', titleUr: 'باقاعدہ ٹیکس انوائسنگ', descEn: 'Formal invoices with NTN: 7779394-1 for registered companies and withholding tax records.', descUr: 'کارپوریٹ ٹیکس قوانین کے مطابق رجسٹرڈ NTN کے ساتھ شفاف انوائس۔' },

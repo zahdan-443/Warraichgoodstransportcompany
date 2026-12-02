@@ -132,7 +132,7 @@ export const CargoSafetySection: React.FC = () => {
 
             <div>
               <Link
-                to="/services#corporate-credibility"
+                to="/services/#corporate-credibility"
                 className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors shadow-sm hover:shadow-md font-urdu whitespace-nowrap cursor-pointer min-h-[44px]"
                 aria-label="View Safety Details and Company Records"
               >
