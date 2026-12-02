@@ -291,8 +291,9 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     parentOrganization: { '@id': orgId },
     founder: { '@id': personId },
     employee: { '@id': personId },
-    description:
-      'Warraich Goods Transport Company provides commercial goods transport in Samundri & District Faisalabad, home shifting, office relocation, and inter-city FTL freight across Pakistan since 2008. Head office at Okara Bypass, Near 466 Chowk, Samundri.',
+    description: isUr
+      ? COMPANY_INFO.profileDescriptionUrdu
+      : COMPANY_INFO.profileDescriptionEnglish,
     address: postalAddress,
     location: {
       '@type': 'Place',
@@ -362,90 +363,186 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Goods Transport, Trucking & Shifting Services',
+      name: isUr
+        ? 'وڑائچ گڈز ٹرانسپورٹ سروسز اور کمرشل ٹرک فلیٹ'
+        : 'Goods Transport, Commercial Truck Fleet & Shifting Services',
       itemListElement: [
         {
           '@type': 'Offer',
+          url: `${BASE_SITE_URL}/goods-transport-faisalabad-samundri/`,
+          availability: 'https://schema.org/InStock',
+          eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+          seller: { '@id': businessId },
           itemOffered: {
             '@type': 'Service',
-            name: 'Goods Transport in Samundri & District Faisalabad',
+            '@id': `${BASE_SITE_URL}/goods-transport-faisalabad-samundri/#service`,
+            name: isUr
+              ? 'سمندری اور ضلع فیصل آباد میں گڈز ٹرانسپورٹ'
+              : 'Goods Transport in Samundri & District Faisalabad',
             serviceType: 'Commercial Goods Transport & Trucking Service',
-            description:
-              'Direct full truckload goods transport dispatched from Okara Bypass, Near 466 Chowk, Samundri across Faisalabad and all cities in Pakistan.',
+            category: 'Full Truckload (FTL) Dispatch',
+            description: isUr
+              ? 'اوکاڑہ بائی پاس، نزد 466 چوک، سمندری سے ضلع فیصل آباد، گوجرہ، تاندلیانوالہ، ٹوبہ ٹیک سنگھ اور ملک بھر کے لیے براہِ راست مکمل گاڑی کی ترسیل۔'
+              : 'Direct full truckload goods transport dispatched from Okara Bypass, Near 466 Chowk, Samundri across Faisalabad, Gojra, Tandlianwala, Toba Tek Singh, and all cities in Pakistan.',
+            url: `${BASE_SITE_URL}/goods-transport-faisalabad-samundri/`,
+            image: `${BASE_SITE_URL}/images/corporate-factory-dispatch.webp`,
             provider: { '@id': businessId },
-            areaServed: ['Samundri', 'Faisalabad', 'Pakistan'],
+            areaServed: ['Samundri', 'Faisalabad', 'Gojra', 'Tandlianwala', 'Toba Tek Singh', 'Pakistan'],
+            availableChannel: {
+              '@type': 'ServiceChannel',
+              serviceUrl: `${BASE_SITE_URL}/booking/`,
+              servicePhone: '+92-300-5370443',
+            },
           },
         },
-        {
+        ...FLEET_DATA.map((truck) => ({
           '@type': 'Offer',
+          url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
+          availability: 'https://schema.org/InStock',
+          eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+          seller: { '@id': businessId },
           itemOffered: {
             '@type': 'Service',
-            name: 'Shahzore Pickup Transport',
-            serviceType: 'Commercial Goods Transport & Light Freight',
-            description:
-              'Dedicated 1 to 3.5 ton Shahzore pickups for local and inter-city goods transport.',
-            provider: { '@id': businessId },
-            areaServed: 'Pakistan',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Mazda 6-Wheeler Truck Transport',
-            serviceType: 'Full Truckload (FTL) Freight Transport',
-            description:
-              '4 to 10 ton Mazda 6-wheeler trucks for factory materials, grains, and commercial cargo.',
-            provider: { '@id': businessId },
-            areaServed: 'Pakistan',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Sample Extended Truck Transport',
-            serviceType: 'High-Volume Commercial Goods Transport',
-            description:
-              '8 to 16 ton Sample extended trucks for high-volume freight across Pakistan.',
+            '@id': `${BASE_SITE_URL}/fleet/#service-${truck.id}`,
+            name: isUr
+              ? `${truck.nameUrdu} (${truck.capacityUrdu})`
+              : `${truck.nameEnglish} (${truck.capacity})`,
+            serviceType: 'Full Truckload (FTL) Commercial Vehicle Hire',
+            category: 'Commercial Freight Truck',
+            description: `${isUr ? truck.subtitleUrdu : truck.subtitleEnglish}. ${
+              isUr ? 'موزوں کارگو: ' : 'Ideal for: '
+            }${(isUr ? truck.idealForUrdu : truck.idealForEnglish).join(', ')}.`,
+            url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
+            image: `${BASE_SITE_URL}/${truck.image.replace(/^\.\//, '')}`,
             provider: { '@id': businessId },
             areaServed: 'Pakistan',
+            availableChannel: {
+              '@type': 'ServiceChannel',
+              serviceUrl: `${BASE_SITE_URL}/booking/`,
+              servicePhone: '+92-300-5370443',
+            },
+            additionalProperty: [
+              {
+                '@type': 'PropertyValue',
+                name: 'Load Capacity',
+                value: isUr ? truck.capacityUrdu : truck.capacity,
+              },
+              {
+                '@type': 'PropertyValue',
+                name: 'Body Dimensions',
+                value: truck.dimensions,
+              },
+            ],
           },
-        },
+        })),
         {
           '@type': 'Offer',
+          url: `${BASE_SITE_URL}/services/`,
+          availability: 'https://schema.org/InStock',
+          eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+          seller: { '@id': businessId },
           itemOffered: {
             '@type': 'Service',
-            name: 'Bedford Heavy Truck Transport',
-            serviceType: 'Heavy Haulage & Long-Distance Freight Transport',
-            description:
-              '15 to 28+ ton Bedford heavy haulers for industrial machinery, steel, and long-distance cargo.',
-            provider: { '@id': businessId },
-            areaServed: 'Pakistan',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Home Shifting',
+            '@id': `${BASE_SITE_URL}/services/#home-shifting`,
+            name: isUr
+              ? 'گھریلو سامان اور فرنیچر شفٹنگ'
+              : 'Home Shifting & Household Furniture Relocation',
             serviceType: 'Household Moving & Shifting',
-            description:
-              'Dedicated trucks for local and inter-city household furniture and goods shifting across Pakistan.',
+            category: 'Residential Relocation',
+            description: isUr
+              ? 'سمندری، فیصل آباد اور پورے پاکستان میں گھریلو فرنیچر اور سامان کی واٹر پروف ترپال اور مخصوص گاڑی کے ساتھ محفوظ منتقلی۔'
+              : 'Safe dedicated-truck household shifting from Samundri and Faisalabad to Lahore, Islamabad, Karachi, and all cities in Pakistan with waterproof tarpaulin cover.',
+            url: `${BASE_SITE_URL}/services/`,
+            image: `${BASE_SITE_URL}/images/cargo-home-shifting-relocation.webp`,
             provider: { '@id': businessId },
             areaServed: 'Pakistan',
+            availableChannel: {
+              '@type': 'ServiceChannel',
+              serviceUrl: `${BASE_SITE_URL}/booking/`,
+              servicePhone: '+92-300-5370443',
+            },
           },
         },
         {
           '@type': 'Offer',
+          url: `${BASE_SITE_URL}/services/`,
+          availability: 'https://schema.org/InStock',
+          eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+          seller: { '@id': businessId },
           itemOffered: {
             '@type': 'Service',
-            name: 'Office Relocation',
+            '@id': `${BASE_SITE_URL}/services/#office-relocation`,
+            name: isUr ? 'کمرشل آفس ری لوکیشن' : 'Commercial Office Relocation',
             serviceType: 'Commercial Office Moving',
-            description:
-              'Dedicated vehicles for office equipment, furniture, and file relocation anywhere in Pakistan.',
+            category: 'Office Relocation',
+            description: isUr
+              ? 'دفتری فرنیچر، آئی ٹی آلات اور ریکارڈ کی پورے پاکستان میں بروقت اور مخصوص گاڑی کے ذریعے منتقلی۔'
+              : 'Dedicated cargo trucks for moving office furniture, IT equipment, and commercial files locally or between cities on scheduled dates.',
+            url: `${BASE_SITE_URL}/services/`,
+            image: `${BASE_SITE_URL}/images/why-dedicated-trucks-only.webp`,
             provider: { '@id': businessId },
             areaServed: 'Pakistan',
+            availableChannel: {
+              '@type': 'ServiceChannel',
+              serviceUrl: `${BASE_SITE_URL}/booking/`,
+              servicePhone: '+92-300-5370443',
+            },
+          },
+        },
+        {
+          '@type': 'Offer',
+          url: `${BASE_SITE_URL}/services/`,
+          availability: 'https://schema.org/InStock',
+          eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+          seller: { '@id': businessId },
+          itemOffered: {
+            '@type': 'Service',
+            '@id': `${BASE_SITE_URL}/services/#agri-mandi`,
+            name: isUr
+              ? 'زرعی منڈی و غلہ ٹرانسپورٹ'
+              : 'Agricultural Mandi & Grain Transport',
+            serviceType: 'Agricultural & Bulk Crop Freight',
+            category: 'Agricultural Logistics',
+            description: isUr
+              ? 'گندم، مکئی، چاول، بیج اور کھاد کے تھیلوں کی کمپیوٹرائزڈ کانٹا پرچی اور ڈبل واٹر پروف ترپال کے ساتھ فل ٹرک ترسیل۔'
+              : 'Full-truckload transport for wheat, maize, rice, seed, and fertilizer bags with computerized weighbridge slips and double waterproof tarpaulin protection.',
+            url: `${BASE_SITE_URL}/services/`,
+            image: `${BASE_SITE_URL}/images/cargo-agricultural-produce-grains.webp`,
+            provider: { '@id': businessId },
+            areaServed: 'Pakistan',
+            availableChannel: {
+              '@type': 'ServiceChannel',
+              serviceUrl: `${BASE_SITE_URL}/booking/`,
+              servicePhone: '+92-300-5370443',
+            },
+          },
+        },
+        {
+          '@type': 'Offer',
+          url: `${BASE_SITE_URL}/services/`,
+          availability: 'https://schema.org/InStock',
+          eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+          seller: { '@id': businessId },
+          itemOffered: {
+            '@type': 'Service',
+            '@id': `${BASE_SITE_URL}/services/#corporate-ntn`,
+            name: isUr
+              ? 'کارپوریٹ فریٹ و NTN ٹیکس انوائسنگ (7779394-1)'
+              : 'Corporate Freight & NTN Tax Invoicing (NTN: 7779394-1)',
+            serviceType: 'Corporate Contract Freight & Industrial Haulage',
+            category: 'Enterprise Freight Logistics',
+            description: isUr
+              ? 'ٹیکسٹائل ملز اور فیکٹریوں کے لیے ماہانہ کنٹریکٹ، FBR رجسٹرڈ NTN انوائسنگ، تحریری بلٹی اور دستخط شدہ POD سروس۔'
+              : 'Monthly and annual rate contracts for mills and factories with FBR-registered NTN billing, written bilty receipts, and signed Proof of Delivery (POD).',
+            url: `${BASE_SITE_URL}/services/`,
+            image: `${BASE_SITE_URL}/images/cargo-textile-industrial-supplies.webp`,
+            provider: { '@id': businessId },
+            areaServed: 'Pakistan',
+            availableChannel: {
+              '@type': 'ServiceChannel',
+              serviceUrl: `${BASE_SITE_URL}/booking/`,
+              servicePhone: '+92-300-5370443',
+            },
           },
         },
       ],
@@ -556,13 +653,34 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
         position: idx + 1,
         item: {
           '@type': 'Service',
+          '@id': `${BASE_SITE_URL}/fleet/#service-${truck.id}`,
           name: isUr ? truck.nameUrdu : truck.nameEnglish,
+          serviceType: 'Full Truckload (FTL) Commercial Vehicle Hire',
           description: `${isUr ? truck.subtitleUrdu : truck.subtitleEnglish} (${
             isUr ? truck.capacityUrdu : truck.capacity
           }, ${truck.dimensions})`,
+          url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
           image: `${BASE_SITE_URL}/${truck.image.replace(/^\.\//, '')}`,
           provider: { '@id': businessId },
           areaServed: 'Pakistan',
+          offers: {
+            '@type': 'Offer',
+            url: `${BASE_SITE_URL}/booking/`,
+            availability: 'https://schema.org/InStock',
+            eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+          },
+          additionalProperty: [
+            {
+              '@type': 'PropertyValue',
+              name: 'Load Capacity',
+              value: isUr ? truck.capacityUrdu : truck.capacity,
+            },
+            {
+              '@type': 'PropertyValue',
+              name: 'Body Dimensions',
+              value: truck.dimensions,
+            },
+          ],
         },
       })),
     });

@@ -301,8 +301,8 @@ export const Footer: React.FC = () => {
             </p>
             <p className="text-[11px] text-slate-300 tabular-nums">
               {isUrdu
-                ? `${COMPANY_INFO.addressUrdu} · دفتری اوقات: ${COMPANY_INFO.officeHoursUrdu} · فون: ${COMPANY_INFO.phone1}`
-                : `${COMPANY_INFO.addressEnglish} · Office Hours: ${COMPANY_INFO.officeHoursEnglish} · Tel: ${COMPANY_INFO.phone1}`}
+                ? `${COMPANY_INFO.addressUrdu} · دفتری اوقات: ${COMPANY_INFO.officeHoursUrdu} (واٹس ایپ 24/7) · فون: ${COMPANY_INFO.phone1}`
+                : `${COMPANY_INFO.addressEnglish} · Office Hours: ${COMPANY_INFO.officeHoursEnglish} (WhatsApp 24/7) · Tel: ${COMPANY_INFO.phone1}`}
             </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 pt-0.5 text-[11px]">
               <Link to="/privacy-policy/" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">

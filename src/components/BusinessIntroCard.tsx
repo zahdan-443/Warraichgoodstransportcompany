@@ -165,9 +165,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                     <span>{isUrdu ? 'کاروباری تعارف و تاریخ' : 'Business Introduction'}</span>
                   </div>
                   <p className={`text-xs sm:text-[13px] text-slate-700 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                    {isUrdu 
-                      ? 'ہم پورے پاکستان کے لیے محفوظ اور بروقت مال برداری اور شفٹنگ کی خدمات فراہم کرتے ہیں۔ مناسب ریٹ اور بہترین سروس ہماری پہچان ہے۔ وڑائچ گڈز ٹرانسپورٹ کمپنی گھر کی شفٹنگ، دفتری منتقلی، کمرشل مال برداری اور تیز رفتار گاڑی بکنگ کی قابل اعتماد سہولت فراہم کرتی ہے۔'
-                      : 'Warraich Goods Transport Company handles home shifting, office relocation, and local or inter-city freight across Pakistan. Whether you are moving household furniture or sending commercial stock to another city, we arrange the right truck quickly with careful handling, clear bilty records, and fair rates.'}
+                    {isUrdu ? COMPANY_INFO.profileDescriptionUrdu : COMPANY_INFO.profileDescriptionEnglish}
                   </p>
                 </div>
                 <div className={`mt-4 pt-3 border-t border-slate-200 text-[11px] text-slate-600 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
@@ -247,7 +245,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0" />
-                      <span>{isUrdu ? 'شہزور، مزدا، 22 تا 40 فٹ ٹرالر و بیڈفورڈ' : 'Shahzore, Mazda, Flatbeds & Bedford'}</span>
+                      <span>{isUrdu ? 'شہزور، مزدا 6 وہیلر، سیمپل اور بیڈفورڈ ٹرک' : 'Shahzore, Mazda, Sample & Bedford trucks'}</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0" />
@@ -420,6 +418,9 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                     </span>
                     <p className={`text-xs sm:text-sm font-bold text-slate-100 mt-0.5 tabular-nums ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {isUrdu ? COMPANY_INFO.officeHoursUrdu : COMPANY_INFO.officeHoursEnglish}
+                    </p>
+                    <p className={`text-[11px] text-emerald-300 mt-1 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                      {isUrdu ? COMPANY_INFO.whatsappHoursUrdu : COMPANY_INFO.whatsappHoursEnglish}
                     </p>
                   </div>
                 </div>

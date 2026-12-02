@@ -65,11 +65,16 @@ export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
                   {isUrdu ? COMPANY_INFO.addressUrdu : COMPANY_INFO.addressEnglish}
                 </p>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-slate-500 flex-shrink-0" />
-                <p className="tabular-nums">
-                  {isUrdu ? COMPANY_INFO.officeHoursUrdu : COMPANY_INFO.officeHoursEnglish}
-                </p>
+              <div className="flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="tabular-nums">
+                    {isUrdu ? COMPANY_INFO.officeHoursUrdu : COMPANY_INFO.officeHoursEnglish}
+                  </p>
+                  <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+                    {isUrdu ? COMPANY_INFO.whatsappHoursUrdu : COMPANY_INFO.whatsappHoursEnglish}
+                  </p>
+                </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <PhoneCall className="w-4 h-4 text-slate-500 flex-shrink-0" />
