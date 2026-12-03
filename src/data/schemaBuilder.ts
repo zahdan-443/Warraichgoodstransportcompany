@@ -131,9 +131,10 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
 
   const postalAddress = {
     '@type': 'PostalAddress',
-    streetAddress: COMPANY_INFO.addressEnglish,
+    streetAddress: COMPANY_INFO.streetAddressEnglish,
     addressLocality: COMPANY_INFO.cityEnglish,
     addressRegion: 'Punjab',
+    postalCode: COMPANY_INFO.postalCode,
     addressCountry: 'PK',
   };
 
@@ -214,7 +215,7 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     nationality: { '@type': 'Country', name: 'Pakistan' },
     workLocation: {
       '@type': 'Place',
-      name: 'Okara Bypass, Near 466 Chowk, Samundri, District Faisalabad, Punjab, Pakistan',
+      name: 'Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, District Faisalabad, Punjab, Pakistan',
     },
     knowsLanguage: ['Urdu', 'Punjabi', 'English'],
     sameAs: [COMPANY_INFO.youtubeUrl, COMPANY_INFO.facebookUrl],
@@ -297,7 +298,7 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     address: postalAddress,
     location: {
       '@type': 'Place',
-      name: 'Warraich Goods Transport Company — Okara Bypass, Near 466 Chowk, Samundri',
+      name: 'Warraich Goods Transport Company — Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300',
       address: postalAddress,
       geo: {
         '@type': 'GeoCoordinates',
@@ -382,12 +383,24 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
             serviceType: 'Commercial Goods Transport & Trucking Service',
             category: 'Full Truckload (FTL) Dispatch',
             description: isUr
-              ? 'اوکاڑہ بائی پاس، نزد 466 چوک، سمندری سے ضلع فیصل آباد، گوجرہ، تاندلیانوالہ، ٹوبہ ٹیک سنگھ اور ملک بھر کے لیے براہِ راست مکمل گاڑی کی ترسیل۔'
-              : 'Direct full truckload goods transport dispatched from Okara Bypass, Near 466 Chowk, Samundri across Faisalabad, Gojra, Tandlianwala, Toba Tek Singh, and all cities in Pakistan.',
+              ? 'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 سے ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ، تاندلیانوالہ، فیصل آباد اور ملک بھر کے لیے براہِ راست مکمل گاڑی کی ترسیل۔'
+              : 'Direct full truckload goods transport dispatched from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 across Dijkot, Mureed Wala (Mureedwala), Khiderwala, Rajana (Rajhana), Mamun Kanjan (Mamunkanjan / Manukanjam), Kanjwani, Gojra, Tandlianwala, Faisalabad, and all cities in Pakistan.',
             url: `${BASE_SITE_URL}/goods-transport-faisalabad-samundri/`,
             image: `${BASE_SITE_URL}/images/corporate-factory-dispatch.webp`,
             provider: { '@id': businessId },
-            areaServed: ['Samundri', 'Faisalabad', 'Gojra', 'Tandlianwala', 'Toba Tek Singh', 'Pakistan'],
+            areaServed: [
+              'Samundri',
+              'Dijkot',
+              'Mureed Wala',
+              'Khiderwala',
+              'Rajana',
+              'Mamun Kanjan',
+              'Kanjwani',
+              'Gojra',
+              'Tandlianwala',
+              'Faisalabad',
+              'Pakistan',
+            ],
             availableChannel: {
               '@type': 'ServiceChannel',
               serviceUrl: `${BASE_SITE_URL}/booking/`,

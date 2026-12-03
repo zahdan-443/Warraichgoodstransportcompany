@@ -52,7 +52,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         },
         {
           title: '5. Your Privacy Rights & Contact',
-          body: 'For any inquiry, correction, or removal request regarding dispatch records or website analytics, contact Proprietor Zahdan Nasar Warraich at Okara Bypass, Near 466 Chowk, Samundri, call 0300-5370443, or email warraichgoods43@gmail.com.',
+          body: 'For any inquiry, correction, or removal request regarding dispatch records or website analytics, contact Proprietor Zahdan Nasar Warraich at Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, call 0300-5370443, or email warraichgoods43@gmail.com.',
         },
       ];
 

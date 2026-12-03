@@ -219,11 +219,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'about/index.html',
     title: 'About Us & Contact Details | Warraich Goods',
     description:
-      'Warraich Goods Transport Company, based at Okara Bypass, Near 466 Chowk, Samundri, Faisalabad, serving routes across Pakistan since 2008.',
+      'Warraich Goods Transport Company, based at Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Faisalabad, serving Pakistan since 2008.',
     canonicalUrl: `${BASE_SITE_URL}/about/`,
     ogTitle: 'About Us & Contact Details | Warraich Goods',
     ogDescription:
-      'Warraich Goods Transport Company, based at Okara Bypass, Near 466 Chowk, Samundri, Faisalabad, serving routes across Pakistan since 2008.',
+      'Warraich Goods Transport Company, based at Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Faisalabad, serving Pakistan since 2008.',
     ogImage: `${BASE_SITE_URL}/images/proprietor-zahdan-nasar-warraich.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 320,
@@ -560,7 +560,7 @@ async function prerender() {
         <a class="btn secondary" href="${BASE_SITE_URL}/faq/">FAQs</a>
       </nav>
       <div class="contact">
-        Warraich Goods Transport Company · Okara Bypass, Near 466 Chowk, Samundri · Office: Mon–Sun 9:00 AM – 6:00 PM · 0300-5370443
+        Warraich Goods Transport Company · Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 · Office: Mon–Sun 9:00 AM – 6:00 PM · 0300-5370443
       </div>
     </main>
   </body>

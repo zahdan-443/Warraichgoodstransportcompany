@@ -125,9 +125,9 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'About Us & Contact Details | Warraich Goods',
     titleUr: 'تعارف اور سمندری دفتر کا پتہ | وڑائچ گڈز',
     descriptionEn:
-      'Warraich Goods Transport Company, based at Okara Bypass, Near 466 Chowk, Samundri, Faisalabad, serving routes across Pakistan since 2008.',
+      'Warraich Goods Transport Company, based at Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Faisalabad, serving Pakistan since 2008.',
     descriptionUr:
-      'وڑائچ گڈز ٹرانسپورٹ کمپنی، دفتر اوکاڑہ بائی پاس نزد 466 چوک سمندری، ضلع فیصل آباد۔ 2008 سے ملک بھر میں بااعتماد مال برداری کی خدمات۔',
+      'وڑائچ گڈز ٹرانسپورٹ کمپنی، دفتر اوکاڑہ - فیصل آباد روڈ نزد 466 چوک اشرف آباد، سمندری 37300۔ 2008 سے ملک بھر میں بااعتماد مال برداری کی خدمات۔',
     canonicalUrl: `${BASE_SITE_URL}/about/`,
     ogImage: `${BASE_SITE_URL}/images/proprietor-zahdan-nasar-warraich.webp`,
     ogImageType: 'image/webp',

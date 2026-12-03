@@ -18,6 +18,12 @@ const REGION_GROUPS: {
 
 const CITY_CORRIDOR_LINKS: Record<string, string> = {
   samundri: '/goods-transport-faisalabad-samundri/',
+  dijkot: '/goods-transport-faisalabad-samundri/',
+  'mureed-wala': '/goods-transport-faisalabad-samundri/',
+  khiderwala: '/goods-transport-faisalabad-samundri/',
+  rajana: '/goods-transport-faisalabad-samundri/',
+  'mamun-kanjan': '/goods-transport-faisalabad-samundri/',
+  kanjwani: '/goods-transport-tandlianwala/',
   faisalabad: '/goods-transport-faisalabad-samundri/',
   gojra: '/goods-transport-gojra/',
   'toba-tek-singh': '/goods-transport-toba-tek-singh/',

@@ -85,7 +85,7 @@ export const HeroSection: React.FC = () => {
           {/* Tagline Subtitle */}
           <div className="hero-stagger-2">
             <p className={`text-base sm:text-xl font-bold text-slate-200 leading-relaxed max-w-3xl mx-auto ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-              {isUrdu ? COMPANY_INFO.taglineUrdu : `Full truckload shifting & commercial cargo from Okara Bypass, Near 466 Chowk, Samundri. Serving since ${FOUNDED_YEAR}.`}
+              {isUrdu ? COMPANY_INFO.taglineUrdu : `Full truckload shifting & commercial cargo from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300. Serving since ${FOUNDED_YEAR}.`}
             </p>
           </div>
 

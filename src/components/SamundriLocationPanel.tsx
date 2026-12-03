@@ -18,14 +18,14 @@ export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
 
   const landmarks = isUrdu
     ? [
-        'اوکاڑہ بائی پاس، نزد 466 چوک، سمندری',
-        'سمندری غلہ منڈی و تاندلیانوالہ روڈ سے براہِ راست رسائی',
+        'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300',
+        '50 کلومیٹر سرکل: ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ و تاندلیانوالہ',
         'M-3 سمندری انٹرچینج اور M-4 گوجرہ انٹرچینج لنک',
         'کمپیوٹرائزڈ کانٹا، پارکنگ یارڈ اور فزیکل بلٹی کاؤنٹر',
       ]
     : [
-        'Okara Bypass, Near 466 Chowk, Samundri, District Faisalabad',
-        'Direct highway access to Samundri Ghalla Mandi & Faisalabad Road',
+        'Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300',
+        '50 km belt: Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra & Tandlianwala',
         'Minutes from M-3 Samundri Interchange & M-4 Gojra Motorway link',
         'Physical dispatch yard, computerized weighbridge & walk-in bilty desk',
       ];
@@ -53,7 +53,7 @@ export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
               </p>
               <h3 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-1 text-balance">
                 {isUrdu
-                  ? '466 چوک، اوکاڑہ بائی پاس سمندری دفتر'
+                  ? '466 چوک، اوکاڑہ - فیصل آباد روڈ سمندری دفتر'
                   : 'Visit Our 466 Chowk Dispatch Office'}
               </h3>
             </div>
@@ -131,7 +131,7 @@ export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
         {/* Right: Embedded Google Maps Location Frame */}
         <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[340px] bg-slate-100">
           <iframe
-            title="Warraich Goods Transport Company Location Map — Okara Bypass, Near 466 Chowk, Samundri"
+            title="Warraich Goods Transport Company Location Map — Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300"
             src={GOOGLE_MAPS_EMBED_URL}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

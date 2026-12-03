@@ -30,8 +30,8 @@ export const HomeSeoAuthoritySection: React.FC = () => {
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             {isUrdu
-              ? 'اوکاڑہ بائی پاس، نزد 466 چوک، سمندری میں واقع ہمارے مرکزی دفتر سے ضلع فیصل آباد اور پاکستان کے 42 سے زائد شہروں کے لیے براہِ راست کمرشل گاڑیاں اور گھریلو شفٹنگ کی سہولت فراہم کی جاتی ہے۔'
-              : 'Operating directly from Okara Bypass, Near 466 Chowk, Samundri, Warraich Goods Transport Company dispatches dedicated single-party trucks across District Faisalabad and 42+ cities nationwide.'}
+              ? 'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے ضلع فیصل آباد اور پاکستان کے 42 سے زائد شہروں کے لیے براہِ راست کمرشل گاڑیاں اور گھریلو شفٹنگ کی سہولت فراہم کی جاتی ہے۔'
+              : 'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated single-party trucks across District Faisalabad and 42+ cities nationwide.'}
           </p>
         </div>
 
@@ -93,8 +93,8 @@ export const HomeSeoAuthoritySection: React.FC = () => {
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                 {isUrdu
-                  ? 'سمندری 466 چوک دفتر سے روانگی اور واپسی لوڈ کے تمام روٹس کی تفصیلات دیکھیں'
-                  : 'Explore outbound & return highway routes dispatched from Okara Bypass, Near 466 Chowk, Samundri.'}
+                  ? 'سمندری 466 چوک دفتر (اوکاڑہ - فیصل آباد روڈ) سے روانگی اور واپسی لوڈ کے تمام روٹس کی تفصیلات دیکھیں'
+                  : 'Explore outbound & return highway routes dispatched from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 shrink-0">

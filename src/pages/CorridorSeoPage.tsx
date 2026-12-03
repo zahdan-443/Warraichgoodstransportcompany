@@ -963,7 +963,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
               >
                 {isUrdu
                   ? 'سمندری، فیصل آباد اور ملک بھر کے اہم تجارتی شہروں کے لیے براہِ راست ٹرک بکنگ۔'
-                  : 'Direct city pages served from our Okara Bypass, Near 466 Chowk, Samundri office.'}
+                  : 'Direct city pages served from our Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 office.'}
               </p>
             </div>
             <Link
