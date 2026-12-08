@@ -153,13 +153,13 @@ const CORE_ROUTES: RouteConfig[] = [
   {
     path: '/booking',
     outputFile: 'booking/index.html',
-    title: 'Truck Booking & Rate Inquiry | Warraich Goods',
+    title: 'Goods Transport Rate & Booking | Warraich Goods',
     description:
-      'Get freight rates and book a truck for home shifting or goods delivery across Pakistan via WhatsApp or phone at 0300-5370443.',
+      'Check goods transport rate factors in Pakistan & book Shahzore, Mazda, Sample or Bedford trucks from Samundri & Faisalabad. Call 0300-5370443.',
     canonicalUrl: `${BASE_SITE_URL}/booking/`,
-    ogTitle: 'Truck Booking & Rate Inquiry | Warraich Goods',
+    ogTitle: 'Goods Transport Rate & Booking | Warraich Goods',
     ogDescription:
-      'Get freight rates and book a truck for home shifting or goods delivery across Pakistan via WhatsApp or phone at 0300-5370443.',
+      'Check goods transport rate factors in Pakistan & book Shahzore, Mazda, Sample or Bedford trucks from Samundri & Faisalabad. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/workflow-motorway-corridor.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 720,
@@ -195,13 +195,13 @@ const CORE_ROUTES: RouteConfig[] = [
   {
     path: '/faq',
     outputFile: 'faq/index.html',
-    title: 'Frequently Asked Questions | Warraich Goods',
+    title: 'Truck Transport Cost & FAQs | Warraich Goods',
     description:
-      'Answers to common questions about truck booking, freight charges, bilty receipts, and goods transport across Pakistan.',
+      'Answers to what is the cost of transporting goods by truck in Pakistan, Faisalabad & Gojra dispatch, bilty receipts, and FTL rules.',
     canonicalUrl: `${BASE_SITE_URL}/faq/`,
-    ogTitle: 'Frequently Asked Questions | Warraich Goods',
+    ogTitle: 'Truck Transport Cost & FAQs | Warraich Goods',
     ogDescription:
-      'Answers to common questions about truck booking, freight charges, bilty receipts, and goods transport across Pakistan.',
+      'Answers to what is the cost of transporting goods by truck in Pakistan, Faisalabad & Gojra dispatch, bilty receipts, and FTL rules.',
     ogImage: `${BASE_SITE_URL}/images/safety-waterproof-tarpaulin.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 720,

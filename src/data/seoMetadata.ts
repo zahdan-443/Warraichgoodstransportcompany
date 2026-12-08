@@ -77,12 +77,12 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
   },
   {
     path: '/booking',
-    titleEn: 'Truck Booking & Rate Inquiry | Warraich Goods',
-    titleUr: 'آن لائن ٹرک بکنگ اور کرایہ کیلکولیٹر | وڑائچ گڈز',
+    titleEn: 'Goods Transport Rate & Booking | Warraich Goods',
+    titleUr: 'گڈز ٹرانسپورٹ کرایہ و بکنگ | وڑائچ گڈز',
     descriptionEn:
-      'Get freight rates and book a truck for home shifting or goods delivery across Pakistan via WhatsApp or phone at 0300-5370443.',
+      'Check goods transport rate factors in Pakistan & book Shahzore, Mazda, Sample or Bedford trucks from Samundri & Faisalabad. Call 0300-5370443.',
     descriptionUr:
-      'پاکستان کے کسی بھی شہر کے لیے کرایہ معلوم کریں اور واٹس ایپ یا فون 0300-5370443 کے ذریعے فوری گاڑی بک کروائیں۔',
+      'پاکستان میں گڈز ٹرانسپورٹ کا کرایہ معلوم کرنے کے اصول سمجھیں اور سمندری و فیصل آباد سے مکمل گاڑی بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/booking/`,
     ogImage: `${BASE_SITE_URL}/images/workflow-motorway-corridor.webp`,
     ogImageType: 'image/webp',
@@ -107,12 +107,12 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
   },
   {
     path: '/faq',
-    titleEn: 'Frequently Asked Questions | Warraich Goods',
-    titleUr: 'عام سوالات اور بلٹی رہنمائی | وڑائچ گڈز',
+    titleEn: 'Truck Transport Cost & FAQs | Warraich Goods',
+    titleUr: 'ٹرک کرایہ اور بلٹی سوالات | وڑائچ گڈز',
     descriptionEn:
-      'Answers to common questions about truck booking, freight charges, bilty receipts, and goods transport across Pakistan.',
+      'Answers to what is the cost of transporting goods by truck in Pakistan, Faisalabad & Gojra dispatch, bilty receipts, and FTL rules.',
     descriptionUr:
-      'ٹرک بکنگ، کرائے کے تعین، واٹر پروف ترپال، کمپیوٹرائزڈ کانٹا پرچی اور بلٹی رسید سے متعلق عام سوالات کے جوابات۔',
+      'پاکستان میں ٹرک مال برداری کا کرایہ، فیصل آباد و گوجرہ ڈسپیچ، واپسی لوڈ (بیک ہال)، ترپال اور بلٹی رسید سے متعلق عام سوالات کے جوابات۔',
     canonicalUrl: `${BASE_SITE_URL}/faq/`,
     ogImage: `${BASE_SITE_URL}/images/safety-waterproof-tarpaulin.webp`,
     ogImageType: 'image/webp',

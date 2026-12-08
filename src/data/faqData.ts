@@ -18,12 +18,12 @@ export const MAIN_FAQS: BilingualFaqItem[] = [
   },
   {
     id: 'freight-rate-calculation',
-    questionEn: 'How are freight rates calculated?',
+    questionEn: 'What is the cost of transporting goods by truck, and how are freight rates calculated?',
     answerEn:
-      'Rates depend on the travel distance between cities, the truck size you need, and your cargo type. We provide clear rates with no hidden costs.',
-    questionUr: 'کرایہ کا تعین کیسے ہوتا ہے؟',
+      'Because fuel prices and cargo needs change, there is no single fixed tariff—your dedicated truck quote depends on city-to-city distance, selected truck capacity (Shahzore, Mazda, Sample, or Bedford), motorway tolls, cargo weight, loading/unloading requirements, and return backhaul availability. We confirm an exact all-agreed rate upfront with no hidden charges.',
+    questionUr: 'ٹرک کے ذریعے سامان کی ترسیل کا کرایہ کتنا ہوتا ہے اور کیسے طے ہوتا ہے؟',
     answerUr:
-      'کرایہ کا تعین شہروں کے درمیانی فاصلے، مطلوبہ گاڑی کے سائز اور سامان کی قسم کے مطابق ہوتا ہے۔ کوئی پوشیدہ چارجز نہیں ہوتے۔',
+      'ایندھن کی قیمتوں اور سامان کی نوعیت کے باعث کوئی ایک فکس ریٹ نہیں ہوتا بلکہ مکمل گاڑی کا کرایہ شہروں کے فاصلے، گاڑی کی قسم (شہزور، مزدا، سیمپل یا بیڈفورڈ)، موٹروے ٹول ٹیکس، وزن، لوڈنگ لیبر اور واپسی لوڈ (بیک ہال) کی دستیابی کے مطابق طے کیا جاتا ہے۔ ہم روانگی سے پہلے مکمل اور شفاف کرایہ طے کرتے ہیں۔',
   },
   {
     id: 'weather-protection',
@@ -69,5 +69,32 @@ export const MAIN_FAQS: BilingualFaqItem[] = [
     questionUr: 'آپ کے دفتر کے اوقاتِ کار کیا ہیں اور کیا واٹس ایپ پر 24/7 بکنگ انکوائری کی جا سکتی ہے؟',
     answerUr:
       'ہمارا سمندری ہیڈ آفس اور فون ڈسپیچ پیر تا اتوار صبح 9:00 بجے سے شام 6:00 بجے تک کھلا رہتا ہے۔ تاہم 0300-5370443 پر واٹس ایپ کے ذریعے بکنگ انکوائری 24/7 بھیجی جا سکتی ہے جس کا جواب بروقت دیا جاتا ہے۔',
+  },
+  {
+    id: 'pakistan-freight-rate-factors',
+    questionEn: 'How do goods transport rates in Pakistan compare across Shahzore, Mazda, Sample & Bedford trucks?',
+    answerEn:
+      'Choosing the right vehicle size keeps your goods transport rate in Pakistan economical. Shahzore pickups (1–3.5 tons) suit 1–2 room house shifting or shop stock; Mazda 6-wheelers (4–10 tons) handle standard commercial loads and 3–4 bed moves; Sample trucks (8–16 tons) fit bulky cartons and grain sacks; and Bedford haulers (15–28+ tons) carry heavy machinery, steel, and Karachi Port cargo—so you only pay for the capacity you actually need.',
+    questionUr: 'پاکستان میں شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک کے کرائے میں کیا فرق ہوتا ہے؟',
+    answerUr:
+      'پاکستان میں گڈز ٹرانسپورٹ کا کرایہ گاڑی کی گنجائش کے حساب سے مناسب رہتا ہے۔ شہزور پک اپ (1 تا 3.5 ٹن) چھوٹی شفٹنگ یا دکان اسٹاک، مزدا 6 وہیلر (4 تا 10 ٹن) کمرشل مال و مکمل گھر، سیمپل ٹرک (8 تا 16 ٹن) فیکٹری کارٹن و غلہ بوریوں، اور بیڈفورڈ (15 تا 28+ ٹن) ہیوی مشینری و کراچی پورٹ لوڈ کے لیے موزوں ہے تاکہ آپ صرف ضرورت کے مطابق کرایہ ادا کریں۔',
+  },
+  {
+    id: 'faisalabad-and-west-corridor-dispatch',
+    questionEn: 'Do you cover Goods Transport in Faisalabad, Gojra, Mureed Wala, and Rajana from Samundri?',
+    answerEn:
+      'Yes. Dispatched directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, we serve textile mills and commercial hubs across Faisalabad as well as western and neighboring towns including Gojra, Mureed Wala, Rajana, Dijkot, Khiderwala, Mamun Kanjan, Kanjwani, and Tandlianwala via M-3 and M-4 motorway links.',
+    questionUr: 'کیا سمندری سے فیصل آباد، گوجرہ، مریدوالا اور رجانہ کے لیے گڈز ٹرانسپورٹ دستیاب ہے؟',
+    answerUr:
+      'جی ہاں۔ اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے فیصل آباد کی ملز و انڈسٹریل زون سمیت مغربی و قریبی علاقوں گوجرہ، مریدوالا، رجانہ، ڈجکوٹ، خدر والا، ماموں کانجن، کنجوانی اور تاندلیانوالہ کے لیے روزانہ مکمل گاڑیاں (FTL) روانہ ہوتی ہیں، جو M-3 اور M-4 موٹروے لنک کے ذریعے ملک بھر سے جڑی ہیں۔',
+  },
+  {
+    id: 'return-backhaul-cost-savings',
+    questionEn: 'Can return backhaul trucks lower my transport cost back to Samundri or Faisalabad?',
+    answerEn:
+      'Yes. Booking return backhaul capacity from Karachi Port, Lahore, Islamabad, Rawalpindi, Multan, or Peshawar back toward Samundri, Gojra, Rajana, or Faisalabad often gives more competitive freight quotes when returning fleet trucks match your loading date.',
+    questionUr: 'کیا واپسی لوڈ (بیک ہال) کے ذریعے سمندری یا فیصل آباد کا کرایہ کم ہو سکتا ہے؟',
+    answerUr:
+      'جی ہاں۔ اگر آپ کراچی پورٹ، لاہور، اسلام آباد، راولپنڈی، ملتان یا پشاور سے واپسی پر سمندری، گوجرہ، رجانہ یا فیصل آباد کے لیے مال بک کروائیں تو واپسی گاڑی کی دستیابی کے مطابق کرایہ مزید مناسب ہو سکتا ہے۔',
   },
 ];

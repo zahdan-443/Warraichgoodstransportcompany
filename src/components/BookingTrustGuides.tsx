@@ -86,8 +86,68 @@ export const BookingTrustGuides: React.FC<BookingTrustGuidesProps> = ({
     },
   ];
 
+  const costDrivers = [
+    {
+      num: '01.',
+      titleEn: 'Route Distance & Motorway Access',
+      titleUr: 'روٹ کا فاصلہ اور موٹروے لنک',
+      descEn:
+        'Total highway kilometers and direct access via M-3 (Samundri/Rajana), M-4 (Gojra/Faisalabad), and M-5 (Multan–Sukkur) corridors form the base of your dedicated truck quote.',
+      descUr:
+        'شہروں کے درمیانی کلومیٹر اور M-3 (سمندری/رجانہ)، M-4 (گوجرہ/فیصل آباد) اور M-5 (ملتان تا سکھر) موٹروے روٹ کرائے کی بنیادی بنیاد طے کرتے ہیں۔',
+    },
+    {
+      num: '02.',
+      titleEn: 'Dedicated Truck Tier & Tonnage',
+      titleUr: 'مطلوبہ گاڑی کی کلاس اور گنجائش',
+      descEn:
+        'Goods transport rates in Pakistan scale by vehicle size—from 1–3.5 ton Shahzore pickups to 4–10 ton Mazda, 8–16 ton Sample, and 15–28+ ton Bedford trucks—so you never pay for unused capacity.',
+      descUr:
+        'پاکستان میں گڈز ٹرانسپورٹ کا کرایہ گاڑی کے سائز کے مطابق ہوتا ہے—1 تا 3.5 ٹن شہزور سے لے کر مزدا، سیمپل اور 28 ٹن بیڈفورڈ تک، تاکہ آپ صرف اپنی ضرورت کا کرایہ ادا کریں۔',
+    },
+    {
+      num: '03.',
+      titleEn: 'Live Diesel & Highway Tolls',
+      titleUr: 'ڈیزل ریٹ اور موٹروے ٹول ٹیکس',
+      descEn:
+        'Because diesel rates fluctuate nationwide, we quote live fuel-aligned pricing rather than outdated fixed tariffs, with motorway and highway tolls agreed upfront.',
+      descUr:
+        'ملکی ڈیزل قیمتوں میں تبدیلی کی وجہ سے فکس پرانی فہرست کے بجائے موجودہ ایندھن اور روٹ ٹول ٹیکس کے مطابق تازہ و مناسب کرایہ طے کیا جاتا ہے۔',
+    },
+    {
+      num: '04.',
+      titleEn: 'Cargo Handling, Labor & Tarpaulin',
+      titleUr: 'لوڈنگ لیبر، پیکنگ اور ترپال تحفظ',
+      descEn:
+        'Every full truckload includes waterproof tarpaulins, ropes, and official bilty. Optional factory or household loading labor and fragile-item wrapping are quoted separately only if requested.',
+      descUr:
+        'ہر فل ٹرک میں ڈبل واٹر پروف ترپال اور آفیشل بلٹی شامل ہوتی ہے؛ اگر اضافی لوڈنگ لیبر یا گھریلو پیکنگ درکار ہو تو اس کا ذکر پہلے کر دیا جاتا ہے۔',
+    },
+    {
+      num: '05.',
+      titleEn: 'Pickup Gate Wait & Multi-Drop Timing',
+      titleUr: 'لوڈنگ و ان لوڈنگ کا وقت',
+      descEn:
+        'Direct point-to-point factory, mandi, or home loading keeps rates lowest. Extended warehouse detention or multiple unloading stops are factored transparently before dispatch.',
+      descUr:
+        'منڈی، فیکٹری یا گھر سے ایک ہی پوائنٹ پر بروقت لوڈنگ سے کرایہ کم رہتا ہے؛ زائد انتظار یا دو مقامات پر ان لوڈنگ کی تفصیل روانگی سے پہلے طے ہوتی ہے۔',
+    },
+    {
+      num: '06.',
+      titleEn: 'Faisalabad, West Corridor & Backhaul Availability',
+      titleUr: 'فیصل آباد، مغربی روٹ اور واپسی لوڈ (بیک ہال)',
+      descEn:
+        'Daily trucks along Samundri 466 Chowk, Faisalabad textile mills, Gojra, Mureed Wala, and Rajana—plus return backhauls from Karachi, Lahore & Islamabad—often unlock more economical rates.',
+      descUr:
+        'سمندری 466 چوک، فیصل آباد ملز، گوجرہ، مریدوالا اور رجانہ کی روزانہ گاڑیوں اور کراچی/لاہور/اسلام آباد سے واپسی لوڈ پر کرایہ مزید مناسب مل سکتا ہے۔',
+    },
+  ];
+
   return (
-    <section className={`py-10 sm:py-14 ${bgClass} border-b border-slate-200`}>
+    <section
+      dir={isUrdu ? 'rtl' : 'ltr'}
+      className={`py-10 sm:py-14 ${bgClass} border-b border-slate-200`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         {/* 1. Which Truck Fits Your Load? */}
         <div>
@@ -116,7 +176,7 @@ export const BookingTrustGuides: React.FC<BookingTrustGuidesProps> = ({
               >
                 <div>
                   <div className="mb-3">
-                    <span className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border font-mono ${tier.badgeClass}`}>
+                    <span className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-md border font-mono tabular-nums ${tier.badgeClass}`}>
                       {isUrdu ? tier.specUr : tier.specEn}
                     </span>
                   </div>
@@ -153,7 +213,69 @@ export const BookingTrustGuides: React.FC<BookingTrustGuidesProps> = ({
           </div>
         </div>
 
-        {/* 2. Rate, Toll & Labor Transparency */}
+        {/* 2. Truck Transport Cost Guide in Pakistan (No Fixed Prices) */}
+        <div
+          id="truck-cost-guide"
+          data-reveal=""
+          className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7"
+        >
+          <div className={`flex flex-col lg:flex-row lg:items-end justify-between gap-3 pb-5 mb-6 border-b border-slate-200 ${isUrdu ? 'text-right' : 'text-left'}`}>
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-bold font-mono uppercase tracking-wider text-amber-700">
+                {isUrdu ? 'پاکستان ٹرک فریٹ گائیڈ · شفاف پالیسی' : 'Pakistan Freight Rate Guide · Live Market Quotes'}
+              </p>
+              <h2 className={`text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-1 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                {isUrdu
+                  ? 'ٹرک کے ذریعے سامان کی ترسیل کا کرایہ کتنا ہوتا ہے؟'
+                  : 'What Is the Cost of Transporting Goods by Truck in Pakistan?'}
+              </h2>
+              <p className={`mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                {isUrdu
+                  ? 'ہم فرضی فکس ریٹ لسٹ کے بجائے موجودہ ڈیزل قیمت، گاڑی کے سائز اور روٹ کے مطابق اصل اور مناسب کرایہ بتاتے ہیں۔ پاکستان میں گڈز ٹرانسپورٹ کا کرایہ ان 6 عوامل پر منحصر ہوتا ہے:'
+                  : 'Rather than publishing outdated flat price tables, every full truckload quote reflects live market factors so you pay a fair rate with zero hidden fees. Six variables determine your goods transport rate in Pakistan:'}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <Link
+                to="/goods-transport-faisalabad-samundri/"
+                className={`text-xs font-bold text-amber-700 hover:text-amber-600 whitespace-nowrap ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+              >
+                {isUrdu ? 'فیصل آباد و سمندری کوریڈور ←' : 'Faisalabad & Samundri Dispatch →'}
+              </Link>
+              <Link
+                to="/faq/"
+                className={`text-xs font-bold text-blue-700 hover:text-blue-900 whitespace-nowrap ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+              >
+                {isUrdu ? 'کرایہ و بلٹی سوالات ←' : 'Cost & Bilty FAQs →'}
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {costDrivers.map((item, idx) => (
+              <article
+                key={item.num}
+                data-reveal=""
+                style={{ '--reveal-delay': `${idx * 55}ms` } as React.CSSProperties}
+                className="bg-slate-50/80 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col gap-2"
+              >
+                <div className="flex items-baseline gap-2">
+                  <span className="text-xs font-bold font-mono text-amber-700 tabular-nums shrink-0">
+                    {item.num}
+                  </span>
+                  <h3 className={`text-sm font-bold text-slate-950 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    {isUrdu ? item.titleUr : item.titleEn}
+                  </h3>
+                </div>
+                <p className={`text-xs text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                  {isUrdu ? item.descUr : item.descEn}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Rate, Toll & Labor Transparency */}
         <div
           data-reveal=""
           className="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-2xs"
