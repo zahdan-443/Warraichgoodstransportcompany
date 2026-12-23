@@ -13,12 +13,13 @@ export const HomeSeoAuthoritySection: React.FC = () => {
     <section
       id="nationwide-freight-guide"
       dir={isUrdu ? 'rtl' : 'ltr'}
-      className="py-12 sm:py-16 md:py-20 bg-slate-50 border-t border-b border-slate-200"
+      className="py-14 sm:py-18 md:py-20 bg-white border-t border-b border-slate-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Section Heading */}
-        <div className={`max-w-3xl space-y-2.5 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-          <p className="text-xs font-semibold tracking-wide text-amber-700">
+        <div data-reveal="" className={`max-w-3xl space-y-3 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+          <p className="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.14em] uppercase text-[#a16207]">
+            <span className="h-px w-8 bg-[#d9a441]"></span>
             {isUrdu
               ? 'سمندری و فیصل آباد ڈسپیچ · NTN 7779394-1 · 2008 سے خدمت میں'
               : 'Samundri & Faisalabad Dispatch · NTN 7779394-1 · Serving Since 2008'}
@@ -37,8 +38,8 @@ export const HomeSeoAuthoritySection: React.FC = () => {
 
         {/* Two-Column Editorial Logistics Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          <article
-            className={`bg-white border border-slate-200 rounded-xl p-6 sm:p-7 space-y-3 ${
+          <article data-reveal="" data-reveal-variant="slide-left"
+            className={`bg-slate-50/70 border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-3 card-interactive hover:bg-white ${
               isUrdu ? 'font-urdu' : 'font-sans'
             }`}
           >
@@ -59,8 +60,8 @@ export const HomeSeoAuthoritySection: React.FC = () => {
             </p>
           </article>
 
-          <article
-            className={`bg-white border border-slate-200 rounded-xl p-6 sm:p-7 space-y-3 ${
+          <article data-reveal="" data-reveal-variant="slide-left"
+            className={`bg-slate-50/70 border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-3 card-interactive hover:bg-white ${
               isUrdu ? 'font-urdu' : 'font-sans'
             }`}
           >
@@ -83,7 +84,7 @@ export const HomeSeoAuthoritySection: React.FC = () => {
         </div>
 
         {/* Regional Corridor Directory Links */}
-        <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7">
+        <div data-reveal="" className="bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
             <div className={isUrdu ? 'font-urdu' : 'font-sans'}>
               <h3 className="text-lg font-bold text-slate-950">
@@ -123,7 +124,7 @@ export const HomeSeoAuthoritySection: React.FC = () => {
               <Link
                 key={corridor.slug}
                 to={`/${corridor.slug}/`}
-                className="group border border-slate-200 hover:border-amber-500 rounded-lg p-3.5 transition-colors flex flex-col justify-between gap-2 bg-slate-50/70 hover:bg-amber-50/50"
+                className="group border border-slate-200 hover:border-amber-300 rounded-xl p-3.5 transition-all duration-200 flex flex-col justify-between gap-2 bg-white hover:bg-amber-50/40 hover:-translate-y-0.5 hover:shadow-sm"
               >
                 <div className={isUrdu ? 'font-urdu' : 'font-sans'}>
                   <span className="text-[11px] font-mono text-slate-500 block">

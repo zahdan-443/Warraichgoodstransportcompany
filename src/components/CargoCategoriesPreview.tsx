@@ -49,21 +49,19 @@ export const CargoCategoriesPreview: React.FC = () => {
   ];
 
   return (
-    <section id="cargo-categories" className="py-12 sm:py-16 md:py-20 bg-white border-b border-slate-200">
+    <section id="cargo-categories" className="py-14 sm:py-18 md:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
         <div data-reveal="" className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <span className="text-xs font-bold font-mono uppercase tracking-wider text-amber-700 block mb-1">
+          <span className={`inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase text-[#a16207] mb-3 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#d9a441]" />
             {isUrdu ? 'کارگو کی اقسام' : 'Cargo Specializations'}
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#d9a441]" />
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 font-urdu tracking-tight">
             {isUrdu ? 'ہر شعبے کے مال کی محفوظ لوڈنگ' : 'Industrial & Agricultural Cargo We Haul Daily'}
           </h2>
-          <p className="mt-2 text-xs sm:text-sm md:text-base text-slate-600 font-urdu max-w-2xl mx-auto">
-            {isUrdu
-              ? 'پنجاب، سندھ، خیبر پختونخوا اور بلوچستان کے تمام صنعتی کوریڈورز کے لیے مخصوص فل ٹرک لوڈ کارگو۔'
-              : 'Dedicated full-truck transport for farms, textile mills, factories, and building suppliers.'}
+          <p className={`mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+            {isUrdu ? 'پنجاب، سندھ، خیبر پختونخوا اور بلوچستان کے تمام صنعتی کوریڈورز کے لیے مخصوص فل ٹرک لوڈ کارگو۔' : 'Dedicated full-truck transport for farms, textile mills, factories, and building suppliers.'}
           </p>
         </div>
 
@@ -79,42 +77,22 @@ export const CargoCategoriesPreview: React.FC = () => {
                 data-reveal=""
                 data-reveal-variant="zoom-in"
                 style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
-                className="relative overflow-hidden bg-slate-900 border border-slate-800 hover:border-emerald-400 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-xl flex flex-col justify-end min-h-[280px] group card-interactive"
+                className="group relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900 min-h-[300px] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.65)] hover:shadow-[0_20px_45px_-18px_rgba(15,23,42,0.75)] transition-all duration-300"
               >
-                {/* Category Background Image */}
-                <img
-                  src={getAssetUrl(cat.image)}
-                  alt={title}
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom"
-                />
-                {/* Balanced Contrast Gradient Scrim (keeps upper cargo photo bright) */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/5 group-hover:via-slate-950/45 transition-colors"
-                />
-
-                {/* Bottom Title, Description & Link */}
-                <div className="relative z-10 pt-24 space-y-2.5">
-                  <h3 className="text-base sm:text-lg font-black text-white group-hover:text-emerald-300 transition-colors font-urdu drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
-                    {title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-slate-100 font-urdu leading-normal line-clamp-2 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
-                    {desc}
-                  </p>
-
-                  <div className="pt-3 border-t border-white/20">
-                    <Link
-                      to={cat.to}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200 font-urdu group-hover:translate-x-1 transition-transform"
-                    >
-                      <span>{isUrdu ? 'گاڑیاں اور کیپیسٹی دیکھیں ←' : 'Learn more →'}</span>
-                    </Link>
+                <img src={getAssetUrl(cat.image)} alt={title} width={800} height={600} loading="lazy" decoding="async" referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-900/10 group-hover:via-slate-950/45 transition-colors duration-300" />
+                <div className="relative z-10 flex h-full min-h-[300px] flex-col justify-end p-5 sm:p-6">
+                  <div className="pt-24 space-y-2.5">
+                    <span className="inline-flex rounded-full border border-emerald-300/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-200 backdrop-blur-sm">{isUrdu ? 'محفوظ ٹرانسپورٹ' : 'Handled with care'}</span>
+                    <h3 className={`text-base sm:text-lg font-black text-white group-hover:text-emerald-200 transition-colors drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{title}</h3>
+                    <p className={`text-xs sm:text-sm text-slate-100/95 leading-relaxed line-clamp-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{desc}</p>
+                    <div className="pt-3 border-t border-white/15">
+                      <Link to={cat.to} className={`inline-flex items-center gap-1.5 text-xs font-bold text-[#f3d38a] hover:text-amber-200 transition-all ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                        <span>{isUrdu ? 'مزید دیکھیں' : 'Learn more'}</span>
+                        <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 ${isUrdu ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
+                      </Link>
+                    </div>
                   </div>
                 </div>
 

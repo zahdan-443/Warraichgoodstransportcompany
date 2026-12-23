@@ -35,28 +35,22 @@ export const DriverAppSection: React.FC = () => {
   ];
 
   return (
-    <section id="app-download" className="py-12 sm:py-16 md:py-20 bg-slate-50 border-b border-slate-200 overflow-hidden">
+    <section id="app-download" className="py-14 sm:py-18 md:py-20 bg-white border-b border-slate-200 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          {/* Left Column: Download Info & 3 Feature Lines */}
           <div data-reveal="" data-reveal-variant="slide-left" className="lg:col-span-7 space-y-5">
-            
-            <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 px-3.5 py-1.5 rounded-full text-xs font-bold font-mono">
-              <Smartphone className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span className={isUrdu ? 'font-urdu' : 'font-sans'}>
-                {isUrdu ? 'ڈرائیور دوست — آفیشل موبائل ایپ' : 'Driver Dost — Official Android App'}
-              </span>
+            <div className={`inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-1.5 rounded-full text-xs font-bold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+              <Smartphone className="w-4 h-4 text-amber-700 flex-shrink-0" />
+              <span>{isUrdu ? 'ڈرائیور دوست — آفیشل موبائل ایپ' : 'Driver Dost — Official Android App'}</span>
             </div>
 
             {isUrdu ? (
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight leading-tight font-urdu">
-                ہماری اینڈرائیڈ ایپ <span className="text-amber-700">ڈرائیور دوست (Driver Dost)</span> ڈاؤن لوڈ کریں
+                ہماری اینڈرائیڈ ایپ <span className="text-[#a16207]">ڈرائیور دوست (Driver Dost)</span> ڈاؤن لوڈ کریں
               </h2>
             ) : (
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight leading-tight font-sans">
-                Download <span className="text-amber-700">Driver Dost</span> Android App
+                Download <span className="text-[#a16207]">Driver Dost</span> Android App
               </h2>
             )}
 
@@ -79,9 +73,9 @@ export const DriverAppSection: React.FC = () => {
                   key={idx}
                   data-reveal=""
                   style={{ '--reveal-delay': `${idx * 70}ms` } as React.CSSProperties}
-                  className="flex items-start gap-3 bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-2xs card-interactive group"
+                  className="flex items-start gap-3 bg-slate-50/80 border border-slate-200 rounded-2xl p-3.5 shadow-xs card-interactive group hover:bg-white"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5 font-mono text-xs font-bold card-icon-nudge">
+                  <div className="w-8 h-8 rounded-xl bg-slate-950 text-[#f3d38a] flex items-center justify-center flex-shrink-0 mt-0.5 font-mono text-xs font-bold card-icon-nudge">
                     0{idx + 1}
                   </div>
                   <div>
@@ -103,7 +97,7 @@ export const DriverAppSection: React.FC = () => {
                 href={APP_DOWNLOAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn-animated inline-flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base transition-all shadow-md cursor-pointer min-h-[48px] ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+                className={`btn-animated inline-flex items-center justify-center gap-2.5 bg-slate-950 hover:bg-slate-800 active:bg-slate-950 text-white font-bold px-7 py-3.5 rounded-2xl text-sm sm:text-base transition-all shadow-[0_14px_30px_-16px_rgba(15,23,42,0.8)] cursor-pointer min-h-[50px] ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                 aria-label="Download Driver Dost Android App"
               >
                 <Download className="w-4 h-4 text-amber-400 flex-shrink-0" />
@@ -118,7 +112,7 @@ export const DriverAppSection: React.FC = () => {
           <div data-reveal="" data-reveal-variant="slide-right" style={{ '--reveal-delay': '120ms' } as React.CSSProperties} className="lg:col-span-5 flex justify-center">
             
             {/* Phone Outer Chassis Frame */}
-            <div className="relative w-64 sm:w-72 rounded-[40px] bg-slate-950 p-3 shadow-2xl border-4 border-slate-800 card-interactive">
+            <div className="relative w-64 sm:w-72 rounded-[40px] bg-slate-950 p-3 shadow-[0_25px_60px_-25px_rgba(15,23,42,0.85)] border-4 border-slate-800 card-interactive ring-1 ring-amber-300/10">
               
               {/* Speaker / Camera Notch */}
               <div className="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-4 bg-slate-950 rounded-full z-20 flex items-center justify-center gap-1.5 border border-slate-800/80">

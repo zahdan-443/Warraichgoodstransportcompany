@@ -32,21 +32,18 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
   }));
 
   return (
-    <section id="faq-reviews" className="py-12 sm:py-16 md:py-20 bg-white text-slate-900 border-b border-slate-200">
+    <section id="faq-reviews" className="py-14 sm:py-18 md:py-20 bg-slate-50 text-slate-900 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section: FAQs */}
         <div className="max-w-4xl mx-auto">
-          <div data-reveal="" className="text-center mb-8 sm:mb-10">
-            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3 font-urdu shadow-sm">
-              <HelpCircle className="w-4 h-4 text-blue-700 flex-shrink-0" />
+          <div data-reveal="" className="text-center mb-10 sm:mb-12">
+            <div className={`inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-amber-900 mb-4 shadow-sm ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+              <HelpCircle className="w-4 h-4 text-amber-700 flex-shrink-0" />
               <span>{tFaq.badge}</span>
             </div>
-
-            <HeadingTag className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-urdu">
+            <HeadingTag className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 font-urdu tracking-tight">
               {tFaq.title}
             </HeadingTag>
-            <p className="text-slate-600 mt-2 text-sm sm:text-base font-urdu">
+            <p className={`text-slate-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               {tFaq.subtitle}
             </p>
           </div>
@@ -59,23 +56,24 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
                   key={index}
                   data-reveal=""
                   style={{ '--reveal-delay': `${index * 60}ms` } as React.CSSProperties}
-                  className="card-interactive border border-slate-200 rounded-lg overflow-hidden bg-white shadow-sm hover:border-slate-300"
+                  className={`card-interactive rounded-2xl overflow-hidden border bg-white shadow-sm transition-all duration-300 ${isOpen ? 'border-amber-200 shadow-[0_10px_30px_-20px_rgba(217,164,65,0.6)]' : 'border-slate-200 hover:border-slate-300'}`}
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full py-3.5 sm:py-4 px-4 sm:px-5 flex items-center justify-between gap-4 text-start hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="w-full py-4 sm:py-4.5 px-4 sm:px-5 flex items-center justify-between gap-4 text-start hover:bg-slate-50/80 transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-sm sm:text-base text-slate-900 leading-relaxed text-start font-urdu">
+                    <span className={`font-bold text-sm sm:text-base text-slate-900 leading-relaxed text-start ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {faq.q}
                     </span>
-                    <ChevronDown className={`faq-chevron w-5 h-5 text-blue-600 flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                    <span className={`flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300 flex-shrink-0 ${isOpen ? 'bg-amber-50 border-amber-200 text-amber-700 rotate-180' : 'bg-white border-slate-200 text-slate-500'}`}>
+                      <ChevronDown className="faq-chevron w-4 h-4" />
+                    </span>
                   </button>
-
                   <div className={`faq-accordion ${isOpen ? 'faq-accordion-open' : ''}`} aria-hidden={!isOpen}>
                     <div className="faq-accordion-inner">
-                      <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 text-slate-700 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50 font-urdu">
+                      <div className={`px-4 sm:px-5 pb-5 pt-1 text-slate-700 text-sm leading-relaxed border-t border-slate-100 bg-gradient-to-b from-amber-50/30 to-white ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                         {faq.a}
                       </div>
                     </div>
@@ -128,7 +126,7 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
           )}
 
           {/* Google Business Profile Reviews & Direct Verification Box */}
-          <div data-reveal="" data-reveal-variant="zoom-in" className="mt-8 bg-slate-900 text-white rounded-xl p-6 sm:p-8 shadow-sm border border-slate-800">
+          <div data-reveal="" data-reveal-variant="zoom-in" className="mt-8 bg-gradient-to-br from-slate-950 via-slate-900 to-[#111a2e] text-white rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_-25px_rgba(15,23,42,0.9)] border border-slate-800">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className={`space-y-2 text-center lg:text-start ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">

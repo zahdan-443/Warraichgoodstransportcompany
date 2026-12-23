@@ -52,7 +52,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
   const cardImageUrl = getAssetUrl('images/business-card.png');
 
   return (
-    <section id="business-intro" className="py-12 sm:py-16 bg-slate-100 border-t border-slate-200 scroll-mt-20">
+    <section id="business-intro" className="py-14 sm:py-18 bg-gradient-to-b from-slate-100 to-slate-50 border-t border-slate-200 scroll-mt-20">
       <div id="about" className="sr-only" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -74,10 +74,8 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
         </div>
 
         {/* Master Introduction Card Container */}
-        <div className="relative bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden print:shadow-none print:border-slate-400">
-          
-          {/* Top Decorative Header Strip */}
-          <div className="h-2 bg-amber-500" />
+        <div className="relative bg-white rounded-2xl shadow-[0_18px_50px_-30px_rgba(15,23,42,0.45)] border border-slate-200/90 overflow-hidden print:shadow-none print:border-slate-400">
+          <div className="h-1.5 bg-gradient-to-r from-[#d9a441] via-amber-400 to-sky-500" />
 
           <div className="p-6 sm:p-8 lg:p-10">
             
@@ -86,8 +84,8 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
               
               <div className="flex items-center gap-4 sm:gap-5">
                 {/* Logo Box */}
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-amber-500 p-0.5 shadow-sm flex-shrink-0 flex items-center justify-center overflow-hidden">
-                  <div className="w-full h-full bg-white rounded-md p-1.5 flex items-center justify-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#d9a441] to-amber-500 p-0.5 shadow-sm flex-shrink-0 flex items-center justify-center overflow-hidden ring-1 ring-amber-200/60">
+                  <div className="w-full h-full bg-white rounded-[14px] p-1.5 flex items-center justify-center">
                     <img 
                       src={getAssetUrl('images/logo-nav.webp')} 
                       alt="Warraich Goods Logo" 
@@ -130,12 +128,12 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
 
               {/* Badges & Print Profile Action */}
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <div className="inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 font-black px-3.5 py-1.5 rounded-lg text-xs font-mono shadow-xs border border-amber-400">
+                <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#d9a441] to-amber-400 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs font-mono shadow-sm border border-amber-300/70">
                   <FileCheck className="w-4 h-4 text-slate-950" />
                   <span>NTN: {COMPANY_INFO.ntn}</span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-lg text-xs font-bold font-urdu">
+                <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-xl text-xs font-bold font-urdu">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <span>{isUrdu ? 'ایف بی آر ایکٹو ٹیکس پیئر' : 'Active Taxpayer (FBR)'}</span>
                 </div>
@@ -143,7 +141,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                 <a
                   href={cardImageUrl}
                   download="Warraich-Goods-Visiting-Card.png"
-                  className={`btn-animated inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm cursor-pointer print:hidden ${isUrdu ? 'font-urdu' : ''}`}
+                  className={`btn-animated inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm cursor-pointer print:hidden ${isUrdu ? 'font-urdu' : ''}`}
                   title={isUrdu ? 'وزٹنگ کارڈ ڈاؤن لوڈ کریں' : 'Download Visiting Card'}
                   aria-label={isUrdu ? 'وڑائچ گڈز ٹرانسپورٹ کمپنی کا وزٹنگ کارڈ ڈاؤن لوڈ کریں' : 'Download Warraich Goods Business Card'}
                 >
@@ -158,7 +156,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-b border-slate-200">
               
               {/* Pillar 1: Business Overview */}
-              <div data-reveal="" data-reveal-variant="slide-left" className="bg-slate-50 rounded-lg p-5 border border-slate-200 flex flex-col justify-between card-interactive">
+              <div data-reveal="" data-reveal-variant="slide-left" className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between card-interactive hover:bg-white">
                 <div>
                   <div className={`flex items-center gap-2 text-amber-800 font-bold text-sm mb-2 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     <Building2 className="w-4 h-4 text-amber-600" />
@@ -182,7 +180,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
               </div>
 
               {/* Pillar 2: Proprietor Leadership */}
-              <div data-reveal="" style={{ '--reveal-delay': '80ms' } as React.CSSProperties} className="bg-slate-50 rounded-lg p-5 border border-slate-200 flex flex-col justify-between card-interactive">
+              <div data-reveal="" style={{ '--reveal-delay': '80ms' } as React.CSSProperties} className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between card-interactive hover:bg-white">
                 <div>
                   <div className={`flex items-center gap-2 text-blue-900 font-bold text-sm mb-3 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     <UserCheck className="w-4 h-4 text-blue-600" />
@@ -227,7 +225,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
               </div>
 
               {/* Pillar 3: Core Freight Capabilities */}
-              <div data-reveal="" data-reveal-variant="slide-right" style={{ '--reveal-delay': '160ms' } as React.CSSProperties} className="bg-slate-50 rounded-lg p-5 border border-slate-200 flex flex-col justify-between card-interactive">
+              <div data-reveal="" data-reveal-variant="slide-right" style={{ '--reveal-delay': '160ms' } as React.CSSProperties} className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between card-interactive hover:bg-white">
                 <div>
                   <div className={`flex items-center gap-2 text-blue-900 font-bold text-sm mb-2 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     <Truck className="w-4 h-4 text-blue-600" />
@@ -333,7 +331,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
             </div>
 
             {/* 4. Office Address & Single Written Contact Details */}
-            <div className={`mt-6 bg-slate-900 text-white rounded-lg p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 ${headingAs === 'h1' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-5`}>
+            <div className={`mt-6 bg-gradient-to-br from-slate-950 via-slate-900 to-[#111a2e] text-white rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 ${headingAs === 'h1' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-5 border border-slate-800 shadow-[0_18px_45px_-28px_rgba(15,23,42,0.9)]`}>
               {/* Office Address */}
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center flex-shrink-0">

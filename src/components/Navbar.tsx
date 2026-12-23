@@ -5,13 +5,18 @@ import {
   ExternalLink,
   Globe,
   Menu,
-  X
+  X,
+  Bell,
+  Calendar,
+  Settings,
+  Sunrise,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { MOTION_CONFIG } from '../config/motionConfig';
 import { preloadRouteForLocation } from '../routes';
+import { requestNotificationPermission } from '../lib/notificationService';
 
 interface NavbarProps {
   onOpenBookingModal?: () => void;
@@ -38,9 +43,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   const location = useLocation();
   const isUrdu = language === 'ur';
 
+  const dismissKeyboard = () => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && typeof active.blur === 'function') {
+      active.blur();
+    }
+  };
+
   // Support both controlled from App and internal fallback
   const isMenuVisible = externalIsOpen !== undefined ? externalIsOpen : internalIsOpen;
   const handleToggle = () => {
+    // Opening or closing the navigation drawer should never leave a text field focused,
+    // otherwise the mobile keyboard stays open over the menu.
+    dismissKeyboard();
     if (onToggleMenu) {
       onToggleMenu();
     } else {
@@ -48,6 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   };
   const handleClose = () => {
+    dismissKeyboard();
     if (onCloseMenu) onCloseMenu();
     setInternalIsOpen(false);
   };
@@ -91,6 +107,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener('resize', updateUnderline);
   }, [location.pathname, language]);
 
+
+
   const navLinks = isUrdu ? [
     { label: 'مرکزی صفحہ', to: '/' },
     { label: 'ہماری گاڑیاں', to: '/fleet/' },
@@ -98,6 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'کرایہ و بکنگ', to: '/booking/' },
     { label: 'عام سوالات', to: '/faq/' },
     { label: 'کاروباری تعارف', to: '/about/' },
+    { label: 'تنبہ دہی', to: '/', action: 'manage-reminders' },
   ] : [
     { label: 'Home', to: '/' },
     { label: 'Fleet', to: '/fleet/' },
@@ -105,6 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Rates & Booking', to: '/booking/' },
     { label: 'FAQs', to: '/faq/' },
     { label: 'About Us', to: '/about/' },
+    { label: 'Reminders', to: '/', action: 'manage-reminders' },
   ];
 
   const allNavLinks = isUrdu ? [
@@ -114,6 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'آن لائن کرایہ و بکنگ', to: '/booking/' },
     { label: 'عام سوالات و جائزے', to: '/faq/' },
     { label: 'کاروباری تعارف و کوائف', to: '/about/' },
+    { label: 'تنبہ دہی', to: '/', action: 'manage-reminders' },
   ] : [
     { label: 'Home', to: '/' },
     { label: 'Commercial Fleet', to: '/fleet/' },
@@ -121,6 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Rate Calculator & Booking', to: '/booking/' },
     { label: 'FAQs & Reviews', to: '/faq/' },
     { label: 'Business Profile & Credentials', to: '/about/' },
+    { label: 'Reminders', to: '/', action: 'manage-reminders' },
   ];
 
   const normalizeRoute = (p: string) => p.replace(/\/+$/, '') || '/';
@@ -132,13 +154,25 @@ export const Navbar: React.FC<NavbarProps> = ({
     return current === target || current.startsWith(`${target}/`);
   };
 
+  const handleNavAction = (action: string) => {
+    if (action === 'manage-reminders') {
+      void requestNotificationPermission().then((perm) => {
+        if (perm === 'granted') {
+          window.alert(isUrdu ? 'نوٹیفکیشن اجازت فعال ہے۔' : 'Notification permission is enabled.');
+        } else {
+          window.alert(isUrdu ? 'نوٹیفکیشن اجازت فعال نہیں ہے۔' : 'Notification permission is not enabled.');
+        }
+      });
+    }
+  };
+
   return (
     <header 
       id="main-navigation"
-      className={`fixed top-0 left-0 right-0 z-50 w-full transition-colors duration-200 select-none border-b ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 select-none border-b ${
         scrolled && MOTION_CONFIG.navbarScrollAndUnderline
-          ? 'bg-white/95 backdrop-blur-xl border-slate-200 shadow-md'
-          : 'bg-white/90 backdrop-blur-md border-slate-200/80 shadow-xs'
+          ? 'bg-white/96 backdrop-blur-xl border-slate-200/90 shadow-[0_10px_30px_-20px_rgba(15,23,42,0.45)]'
+          : 'bg-white/88 backdrop-blur-md border-slate-200/70 shadow-[0_4px_20px_-18px_rgba(15,23,42,0.35)]'
       }`}
     >
       {/* Sleek Amber Scroll-Progress Bar at Top of Page (GPU scaleX, RTL-mirrored) */}
@@ -146,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-transparent pointer-events-none overflow-hidden z-50" aria-hidden="true">
           <div
             ref={progressBarRef}
-            className="h-full w-full bg-gradient-to-r from-amber-400 via-amber-500 to-blue-600"
+            className="h-full w-full bg-gradient-to-r from-[#d9a441] via-amber-400 to-sky-500"
             style={{
               transform: 'scaleX(0)',
               transformOrigin: isUrdu ? 'right center' : 'left center',
@@ -167,8 +201,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={handleClose}
           >
             {/* Logo Emblem (compact 36px on mobile, 42px on desktop) */}
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-amber-500 p-0.5 shadow-xs flex-shrink-0 flex items-center justify-center overflow-hidden">
-              <div className="w-full h-full bg-white rounded-md p-0.5 flex items-center justify-center overflow-hidden">
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#d9a441] to-amber-500 p-0.5 shadow-sm flex-shrink-0 flex items-center justify-center overflow-hidden">
+              <div className="w-full h-full bg-white rounded-[10px] p-0.5 flex items-center justify-center overflow-hidden">
                 <img
                   src={getAssetUrl('images/logo-nav.webp')}
                   alt="Warraich Goods Transport Company Official Logo"
@@ -201,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="text-sm sm:text-base lg:text-lg font-black font-sans uppercase tracking-tight text-slate-950 leading-tight">
                     Warraich Goods
                   </span>
-                  <span className="text-[10px] sm:text-xs font-bold font-sans uppercase tracking-wider text-amber-700 leading-none mt-0.5">
+                  <span className="text-[10px] sm:text-xs font-bold font-sans uppercase tracking-[0.14em] text-[#a16207] leading-none mt-0.5">
                     Transport Company
                   </span>
                 </>
@@ -216,6 +250,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             <nav ref={navRef} className="hidden xl:flex items-center gap-1 relative py-1" aria-label="Main navigation menu">
               {navLinks.map((link) => {
                 const active = isActive(link.to);
+                // Handle navigation actions (like reminders)
+                if (link.action === 'manage-reminders') {
+                  return (
+                    <a
+                      key={link.to}
+                      href="#"
+                      onClick={() => handleNavAction(link.action)}
+                      data-nav-active={active ? 'true' : undefined}
+                      className={`px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
+                        active 
+                          ? 'text-slate-950 bg-amber-50 font-bold shadow-[inset_0_0_0_1px_rgba(217,164,65,0.25)]' 
+                          : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                }
                 return (
                   <Link
                     key={link.to}
@@ -223,10 +275,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     data-nav-active={active ? 'true' : undefined}
                     onMouseEnter={() => void preloadRouteForLocation(link.to)}
                     onFocus={() => void preloadRouteForLocation(link.to)}
-                    className={`px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
+                    className={`px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
                       active 
-                        ? 'text-blue-700 bg-blue-50/80 font-bold' 
-                        : 'text-slate-700 hover:text-slate-950 hover:bg-slate-50'
+                        ? 'text-slate-950 bg-amber-50 font-bold shadow-[inset_0_0_0_1px_rgba(217,164,65,0.25)]' 
+                        : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
                     }`}
                   >
                     {link.label}
@@ -236,7 +288,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {MOTION_CONFIG.navbarScrollAndUnderline && (
                 <span
                   aria-hidden="true"
-                  className="nav-active-underline pointer-events-none absolute bottom-0 left-0 h-0.5 w-[100px] rounded-full bg-amber-500"
+                  className="nav-active-underline pointer-events-none absolute bottom-0 left-0 h-[2px] w-[100px] rounded-full bg-gradient-to-r from-[#d9a441] to-amber-400"
                   style={{
                     transform: `translate3d(${underline.left}px, 0, 0) scaleX(${(underline.width / 100).toFixed(4)})`,
                     opacity: underline.visible ? 1 : 0,
@@ -251,7 +303,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={COMPANY_INFO.webAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 bg-slate-900 hover:bg-blue-600 text-white font-medium px-3 py-1.5 rounded-lg text-xs transition-colors shadow-xs cursor-pointer whitespace-nowrap btn-animated"
+              className="hidden md:inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm cursor-pointer whitespace-nowrap btn-animated border border-slate-800"
               title={isUrdu ? 'ڈرائیور پورٹل کھولیں' : 'Open Transport Driver Portal'}
               aria-label="Open Transport Portal"
             >
@@ -263,7 +315,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="lang-toggle-btn-desktop"
               onClick={toggleLanguage}
-              className="hidden sm:inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition-colors border border-slate-200 text-xs font-bold cursor-pointer shadow-xs active:scale-95 whitespace-nowrap min-h-[34px] group btn-animated"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-white hover:bg-amber-50 text-slate-800 px-3.5 py-2 rounded-xl transition-all border border-slate-200 hover:border-amber-200 text-xs font-bold cursor-pointer shadow-xs active:scale-95 whitespace-nowrap min-h-[38px] group btn-animated"
               aria-label={`Switch language to ${isUrdu ? 'English' : 'Urdu'}`}
               title={isUrdu ? 'Switch to English' : 'اردو میں دیکھیں'}
             >
@@ -277,7 +329,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="mobile-menu-toggle-btn"
               onClick={handleToggle}
-              className="inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-xs transition-colors active:scale-95 cursor-pointer"
+              className="inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#d9a441] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
               aria-label="Toggle Navigation Menu"
               aria-expanded={isMenuVisible}
               title={isMenuVisible ? "Close Menu" : "Open Menu"}
@@ -327,6 +379,25 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="space-y-1 mb-4">
               {allNavLinks.map((link, idx) => {
                 const active = isActive(link.to);
+                // Handle navigation actions (like reminders)
+                if (link.action === 'manage-reminders') {
+                  return (
+                    <a
+                      key={link.to}
+                      href="#"
+                      onClick={(e) => { e.preventDefault(); handleNavAction(link.action || ''); handleClose(); }}
+                      onTouchStart={() => void preloadRouteForLocation(link.to)}
+                      style={MOTION_CONFIG.navbarScrollAndUnderline ? { animationDelay: `${idx * 35}ms` } : undefined}
+                      className={`${MOTION_CONFIG.navbarScrollAndUnderline ? 'mobile-item-stagger ' : ''}flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} font-semibold transition-colors ${
+                        active
+                          ? 'text-blue-700 bg-blue-50 font-bold border border-blue-200'
+                          : 'text-slate-800 hover:text-blue-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                }
                 return (
                   <Link
                     key={link.to}
@@ -358,6 +429,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{isUrdu ? 'ڈرائیور ویب پورٹل' : 'Driver Web Portal'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
+              {/* Reminders management from mobile drawer */}
+              <a
+                href="#"
+                onClick={(e) => { e.preventDefault(); handleNavAction('manage-reminders'); handleClose(); }}
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-semibold py-2.5 rounded-lg text-center text-xs transition"
+                aria-label="Manage Reminders"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>{isUrdu ? 'تنبہ دہی' : 'Reminders'}</span>
+              </a>
             </div>
           </div>
         </>
@@ -365,4 +446,3 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
-
