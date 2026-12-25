@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Rotate3D, MoveHorizontal, X, ZoomIn } from 'lucide-react';
 import { prefersReducedMotion } from '../hooks/useMotion';
 
@@ -12,6 +13,7 @@ interface Vehicle360ViewerProps {
   contain?: boolean;
   badge?: string;
   hint?: string;
+  enlargeLabel?: string;
   showBadge?: boolean;
   showHint?: boolean;
   onError?: () => void;
@@ -27,6 +29,7 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
   contain = false,
   badge,
   hint = 'Hover to preview • Drag to rotate',
+  enlargeLabel = 'Click to enlarge',
   showBadge = true,
   showHint = true,
   onError,
@@ -40,7 +43,11 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
   const [interacted, setInteracted] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [lightbox, setLightbox] = useState(false);
+  const [popup, setPopup] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
   const frameRef = useRef<number | null>(null);
+  const downPointRef = useRef<{ x: number; y: number } | null>(null);
+  const dragDistanceRef = useRef<number>(0);
+  const suppressClickRef = useRef<boolean>(false);
 
   useEffect(() => { setReduced(prefersReducedMotion()); }, []);
   useEffect(() => {
@@ -50,7 +57,35 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [lightbox]);
 
+  useEffect(() => {
+    if (!popup) return;
+    const hide = () => setPopup(null);
+    window.addEventListener('scroll', hide, { passive: true });
+    window.addEventListener('resize', hide, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', hide);
+      window.removeEventListener('resize', hide);
+    };
+  }, [popup]);
+
   const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+
+  const showHoverPopup = () => {
+    const el = wrapRef.current;
+    if (!el || typeof document === 'undefined') return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (vw < 768) return; // pop-up preview is desktop/tablet only; mobile taps enlarge instead
+    const width = Math.round(clamp(rect.width * 1.45, 360, Math.min(560, vw - 24)));
+    const height = Math.round(clamp(width * 0.68, 240, Math.min(420, vh * 0.52)));
+    const left = Math.round(clamp(rect.left + rect.width / 2 - width / 2, 12, Math.max(12, vw - width - 12)));
+    const preferredTop = rect.top - height - 14;
+    const fallbackTop = rect.bottom + 14;
+    const top = Math.round(clamp(preferredTop >= 72 ? preferredTop : fallbackTop, 72, Math.max(72, vh - height - 12)));
+    setPopup({ left, top, width, height });
+  };
 
   const updateFromPoint = (clientX: number, clientY: number) => {
     const el = wrapRef.current;
@@ -74,6 +109,7 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
     setDragging(false);
     setActive(false);
     setInteracted(false);
+    setPopup(null);
     setRot({ x: 0, y: 0 });
     setGlare({ x: 50, y: 35, o: 0 });
     setZoom(1);
@@ -83,14 +119,23 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
     if (e.pointerType === 'touch') return;
     setActive(true);
     updateFromPoint(e.clientX, e.clientY);
+    showHoverPopup();
   };
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'touch' && !dragging) return;
     if (!active && e.pointerType !== 'touch') return;
+    if (dragging && downPointRef.current) {
+      const dx = e.clientX - downPointRef.current.x;
+      const dy = e.clientY - downPointRef.current.y;
+      dragDistanceRef.current = Math.max(dragDistanceRef.current, Math.hypot(dx, dy));
+    }
     updateFromPoint(e.clientX, e.clientY);
     if (dragging) setInteracted(true);
   };
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    downPointRef.current = { x: e.clientX, y: e.clientY };
+    dragDistanceRef.current = 0;
+    suppressClickRef.current = false;
     setActive(true);
     setDragging(true);
     setInteracted(true);
@@ -98,6 +143,8 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
     updateFromPoint(e.clientX, e.clientY);
   };
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    suppressClickRef.current = dragDistanceRef.current > 6;
+    downPointRef.current = null;
     setDragging(false);
     (e.currentTarget as HTMLDivElement).releasePointerCapture?.(e.pointerId);
     if (e.pointerType === 'touch') setGlare(g => ({ ...g, o: 0.2 }));
@@ -133,7 +180,14 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
         onPointerCancel={reset}
         onPointerLeave={onPointerLeave}
         onWheel={onWheel}
-        onClick={() => { if (!dragging) setLightbox(true); }}
+        onClick={() => {
+          if (suppressClickRef.current) {
+            suppressClickRef.current = false;
+            return;
+          }
+          setPopup(null);
+          setLightbox(true);
+        }}
         style={{ touchAction: 'pan-y' }}
         role="button"
         tabIndex={0}
@@ -205,6 +259,24 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
           </div>
         )}
       </div>
+
+      {popup && typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            aria-hidden="true"
+            className="vehicle-hover-popup"
+            style={{ left: popup.left, top: popup.top, width: popup.width, height: popup.height }}
+          >
+            <div className="vehicle-hover-popup-media">
+              <img src={src} alt="" className="vehicle-hover-popup-img" draggable={false} />
+            </div>
+            <div className="vehicle-hover-popup-bar">
+              <span className="vehicle-hover-popup-title">{alt}</span>
+              <span className="vehicle-hover-popup-cta">{enlargeLabel}</span>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {lightbox && (
         <div className="vehicle-lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={() => setLightbox(false)}>

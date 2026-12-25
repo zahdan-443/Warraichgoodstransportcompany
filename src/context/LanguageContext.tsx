@@ -111,6 +111,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     setMeta('link[rel="canonical"]', 'href', seo.canonicalUrl);
     setMeta('link[rel="alternate"][hreflang="en"]', 'href', seo.canonicalUrl);
     setMeta('link[rel="alternate"][hreflang="x-default"]', 'href', seo.canonicalUrl);
+    setMeta('meta[property="og:locale"]', 'content', targetLang === 'ur' ? 'ur_PK' : 'en_US');
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[property="og:url"]', 'content', seo.canonicalUrl);

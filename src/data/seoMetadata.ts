@@ -39,11 +39,11 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     descriptionUr:
       'سمندری اور فیصل آباد سے پورے پاکستان کے لیے محفوظ مال برداری اور گھریلو شفٹنگ۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/`,
-    ogImage: `${BASE_SITE_URL}/images/logo.png`,
-    ogImageType: 'image/png',
-    ogImageWidth: 503,
-    ogImageHeight: 496,
-    ogImageAlt: 'Warraich Goods Transport Company Official Logo',
+    ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
+    ogImageType: 'image/webp',
+    ogImageWidth: 1120,
+    ogImageHeight: 625,
+    ogImageAlt: 'Warraich Goods Transport commercial trucks on Pakistan highways',
   },
   {
     path: '/fleet',

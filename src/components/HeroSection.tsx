@@ -38,7 +38,7 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section ref={heroRef} id="hero" className={`relative overflow-hidden bg-[#070b14] text-white ${isHeroInView ? '' : 'anim-paused'}`}>
-      <div className="relative min-h-[88svh] sm:min-h-[92vh] flex items-end">
+      <div className="relative min-h-[88svh] sm:min-h-[92vh] lg:min-h-[94vh] flex items-end">
         {/* Cinematic video background */}
         <div ref={bgLayerRef} className="absolute inset-0 z-0 overflow-hidden">
           <img
@@ -80,7 +80,7 @@ export const HeroSection: React.FC = () => {
           <div className="absolute top-0 left-[12%] h-24 w-px bg-gradient-to-b from-[#d9a441]/70 to-transparent hidden lg:block" />
         </div>
 
-        <div ref={contentLayerRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-8 sm:pb-10">
+        <div ref={contentLayerRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
             {/* Left: cinematic copy */}
             <div className="lg:col-span-7 xl:col-span-7">
@@ -124,7 +124,7 @@ export const HeroSection: React.FC = () => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`cta-subtle-pulse btn-animated group inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#d9a441] to-amber-400 px-7 py-3.5 text-sm sm:text-base font-black text-slate-950 shadow-[0_18px_45px_-16px_rgba(217,164,65,0.95)] transition-all hover:from-[#e7be5a] hover:to-amber-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+                  className={`cta-subtle-pulse btn-animated group inline-flex w-full sm:w-auto min-h-[54px] items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#d9a441] to-amber-400 px-7 py-3.5 text-sm sm:text-base font-black text-slate-950 shadow-[0_18px_45px_-16px_rgba(217,164,65,0.95)] transition-all hover:from-[#e7be5a] hover:to-amber-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                 >
                   <MessageCircle className="h-4.5 w-4.5 transition-transform duration-200 group-hover:scale-110" />
                   <span>{isUrdu ? 'واٹس ایپ پر کوٹ لیں' : 'Get a Quote'}</span>
@@ -133,7 +133,7 @@ export const HeroSection: React.FC = () => {
                 <a
                   id="hero-call-now-btn"
                   href={`tel:${COMPANY_INFO.phoneRaw1}`}
-                  className={`btn-animated inline-flex min-h-[54px] items-center justify-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm sm:text-base font-bold text-white backdrop-blur-sm transition-all hover:bg-white/[0.10] hover:border-amber-300/30 ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+                  className={`btn-animated inline-flex w-full sm:w-auto min-h-[54px] items-center justify-center gap-2.5 rounded-2xl border border-white/20 bg-white/[0.04] px-6 py-3.5 text-sm sm:text-base font-bold text-white backdrop-blur-sm transition-all hover:bg-white/[0.10] hover:border-amber-300/30 ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                 >
                   <PhoneCall className="h-4 w-4 text-[#f3d38a]" />
                   <span className="font-mono tracking-wide">{COMPANY_INFO.phone1}</span>

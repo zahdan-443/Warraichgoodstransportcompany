@@ -116,7 +116,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'کرایہ و بکنگ', to: '/booking/' },
     { label: 'عام سوالات', to: '/faq/' },
     { label: 'کاروباری تعارف', to: '/about/' },
-    { label: 'تنبہ دہی', to: '/', action: 'manage-reminders' },
   ] : [
     { label: 'Home', to: '/' },
     { label: 'Fleet', to: '/fleet/' },
@@ -124,7 +123,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Rates & Booking', to: '/booking/' },
     { label: 'FAQs', to: '/faq/' },
     { label: 'About Us', to: '/about/' },
-    { label: 'Reminders', to: '/', action: 'manage-reminders' },
   ];
 
   const allNavLinks = isUrdu ? [
@@ -246,35 +244,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Right: Desktop Navigation vs Mobile Hamburger */}
           <div className="flex items-center gap-2 flex-shrink-0">
             
-            {/* Desktop Navigation Links with Sliding Active Underline */}
-            <nav ref={navRef} className="hidden xl:flex items-center gap-1 relative py-1" aria-label="Main navigation menu">
+            {/* Desktop Navigation Links with Sliding Active Underline (visible from lg/1024px up) */}
+            <nav ref={navRef} className="hidden lg:flex items-center gap-0.5 xl:gap-1 relative py-1" aria-label="Main navigation menu">
               {navLinks.map((link) => {
-                const active = !link.action && isActive(link.to);
-                const itemKey = link.action ? `${link.to}-${link.action}` : link.to;
-                // Handle navigation actions (like reminders)
-                if (link.action === 'manage-reminders') {
-                  return (
-                    <a
-                      key={itemKey}
-                      href="#"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavAction(link.action);
-                      }}
-                      className={`px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap text-slate-700 hover:text-slate-950 hover:bg-slate-100/80`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                }
+                const active = isActive(link.to);
                 return (
                   <Link
-                    key={itemKey}
+                    key={link.to}
                     to={link.to}
                     data-nav-active={active ? 'true' : undefined}
                     onMouseEnter={() => void preloadRouteForLocation(link.to)}
                     onFocus={() => void preloadRouteForLocation(link.to)}
-                    className={`px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
+                    className={`px-2.5 xl:px-3 py-2 rounded-lg text-xs lg:text-[13px] xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
                       active 
                         ? 'text-slate-950 bg-amber-50 font-bold shadow-[inset_0_0_0_1px_rgba(217,164,65,0.25)]' 
                         : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
@@ -324,11 +305,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
             </button>
 
-            {/* Mobile Hamburger Toggle Button (Exclusively visible on mobile) */}
+            {/* Desktop Booking CTA (wide screens with extra header room) */}
+            <Link
+              to="/booking/"
+              onMouseEnter={() => void preloadRouteForLocation('/booking/')}
+              className="hidden xl:inline-flex items-center gap-1.5 bg-gradient-to-r from-[#d9a441] to-amber-400 hover:from-[#e7be5a] hover:to-amber-300 text-slate-950 font-black px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm cursor-pointer whitespace-nowrap btn-animated"
+            >
+              <span>{isUrdu ? 'گاڑی بک کریں' : 'Get a Quote'}</span>
+            </Link>
+
+            {/* Mobile / Tablet Hamburger Toggle Button (hidden from lg/1024px up) */}
             <button
               id="mobile-menu-toggle-btn"
               onClick={handleToggle}
-              className="inline-flex xl:hidden items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#d9a441] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
+              className="inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#d9a441] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
               aria-label="Toggle Navigation Menu"
               aria-expanded={isMenuVisible}
               title={isMenuVisible ? "Close Menu" : "Open Menu"}
@@ -350,12 +340,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <>
           {/* Backdrop */}
           <div 
-            className="fixed inset-0 top-14 sm:top-16 bg-slate-900/60 backdrop-blur-sm z-30 xl:hidden animate-fadeIn"
+            className="fixed inset-0 top-14 sm:top-16 bg-slate-900/60 backdrop-blur-sm z-30 lg:hidden animate-fadeIn"
             onClick={handleClose}
             aria-hidden="true"
           />
           
-          <div className={`${MOTION_CONFIG.navbarScrollAndUnderline ? 'mobile-drawer-enter ' : ''}absolute top-full left-0 right-0 z-40 xl:hidden bg-white border-b border-slate-200 shadow-xl px-4 pt-4 pb-6 max-h-[calc(100vh-64px)] overflow-y-auto`}>
+          <div className={`${MOTION_CONFIG.navbarScrollAndUnderline ? 'mobile-drawer-enter ' : ''}absolute top-full left-0 right-0 z-40 lg:hidden bg-white border-b border-slate-200 shadow-xl px-4 pt-4 pb-6 max-h-[calc(100vh-64px)] overflow-y-auto`}>
             
             {/* Top Row: Language Toggle inside Mobile Drawer */}
             <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">

@@ -92,6 +92,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                       imageClassName="card-hover-zoom"
                       badge={language === 'ur' ? '360° ویو' : '360° VIEW'}
                       hint={language === 'ur' ? 'گھمانے کے لیے ڈریگ کریں' : 'Drag to rotate'}
+                      enlargeLabel={language === 'ur' ? 'بڑا دیکھنے کے لیے کلک کریں' : 'Click to enlarge'}
                       onError={() => handleImageError(truck.id)}
                     />
                   ) : (

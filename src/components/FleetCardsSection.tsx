@@ -38,15 +38,15 @@ export const FleetCardsSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
           {FLEET_DATA.map((truck, idx) => {
             const title = isUrdu ? truck.nameUrdu : truck.nameEnglish;
             const capacity = isUrdu ? truck.capacityUrdu : truck.capacity;
             const altText = isUrdu ? (truck.altUrdu || truck.nameUrdu) : (truck.altEnglish || truck.nameEnglish);
             return (
               <TiltCard key={truck.id} id={`fleet-card-${truck.id}`} data-reveal="" data-reveal-variant="zoom-in" style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white min-h-[360px] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] hover:shadow-[0_24px_55px_-18px_rgba(15,23,42,0.35)] transition-all duration-300">
-                <div className="relative h-[250px] sm:h-[270px] bg-[radial-gradient(ellipse_at_50%_35%,#f8fafc_0%,#eef2f7_45%,#dbe4ee_100%)] border-b border-slate-200 overflow-hidden">
+                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white min-h-[360px] xl:min-h-[380px] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] hover:shadow-[0_24px_55px_-18px_rgba(15,23,42,0.35)] transition-all duration-300">
+                <div className="relative h-[250px] sm:h-[290px] xl:h-[270px] bg-[radial-gradient(ellipse_at_50%_35%,#f8fafc_0%,#eef2f7_45%,#dbe4ee_100%)] border-b border-slate-200 overflow-hidden">
                   <Vehicle360Viewer
                     src={getAssetUrl(truck.image)}
                     alt={altText}
@@ -55,6 +55,7 @@ export const FleetCardsSection: React.FC = () => {
                     imageClassName=""
                     badge={isUrdu ? '360° ویو' : '360° VIEW'}
                     hint={isUrdu ? 'ہوور پر پاپ اپ • گھمائیں • کلک کریں' : 'Hover to pop • Drag to rotate • Click to enlarge'}
+                    enlargeLabel={isUrdu ? 'بڑا دیکھنے کے لیے کلک کریں' : 'Click to enlarge'}
                   />
                   <div className="absolute top-3 left-3 z-10 pointer-events-none">
                     <span className="inline-flex rounded-full border border-slate-300/70 bg-white/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-700 backdrop-blur-sm shadow-sm">

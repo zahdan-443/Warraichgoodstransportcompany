@@ -55,8 +55,8 @@ export const QuickRouteRateBar: React.FC = () => {
             <div className="absolute -top-20 -right-20 h-40 w-40 rounded-full bg-amber-200/30 blur-3xl pointer-events-none" />
             <div className="absolute -bottom-16 -left-10 h-32 w-32 rounded-full bg-sky-200/30 blur-3xl pointer-events-none" />
 
-            <div className="relative flex flex-col gap-4 lg:flex-row lg:items-end">
-              <div className="lg:w-56 flex-shrink-0">
+            <div className="relative flex flex-col gap-4 lg:flex-row lg:flex-wrap lg:items-end xl:flex-nowrap">
+              <div className="lg:w-52 xl:w-56 flex-shrink-0">
                 <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200/70 px-3 py-1 text-[11px] font-bold text-amber-800 mb-3">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span className={isUrdu ? 'font-urdu' : 'font-sans'}>{isUrdu ? 'فوری کوٹیشن' : 'Instant Quote'}</span>
@@ -76,7 +76,7 @@ export const QuickRouteRateBar: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="grid min-w-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
                   <label htmlFor="quick-origin-city" className={`mb-1.5 flex items-center gap-1.5 text-[11px] font-bold text-slate-700 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     <MapPin className="h-3.5 w-3.5 text-sky-700" />
@@ -112,7 +112,7 @@ export const QuickRouteRateBar: React.FC = () => {
               </div>
 
               <button id="quick-route-submit-btn" type="submit"
-                className={`btn-animated inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 py-3 text-sm font-black text-white shadow-[0_12px_28px_-14px_rgba(15,23,42,0.8)] transition-all hover:bg-slate-800 lg:w-auto ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                className={`btn-animated inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-6 py-3 text-sm font-black text-white shadow-[0_12px_28px_-14px_rgba(15,23,42,0.8)] transition-all hover:bg-slate-800 xl:w-auto ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 <span>{isUrdu ? 'کرایہ چیک کریں' : 'Check Rate & Book'}</span>
                 <ArrowRight className={`btn-arrow-icon h-4 w-4 flex-shrink-0 text-[#f3d38a] ${isUrdu ? 'rotate-180' : ''}`} />
               </button>

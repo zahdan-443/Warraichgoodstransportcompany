@@ -96,19 +96,13 @@ const CORE_ROUTES: RouteConfig[] = [
     ogTitle: 'Warraich Goods | Samundri & Faisalabad Truck Transport',
     ogDescription:
       'Reliable Goods Transport Company in Samundri & Faisalabad. Book Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
-    ogImage: `${BASE_SITE_URL}/images/logo.png`,
-    ogImageType: 'image/png',
-    ogImageWidth: 503,
-    ogImageHeight: 496,
-    ogImageAlt: 'Warraich Goods Transport Company Official Logo',
+    ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
+    ogImageType: 'image/webp',
+    ogImageWidth: 1120,
+    ogImageHeight: 625,
+    ogImageAlt: 'Warraich Goods Transport commercial trucks on Pakistan highways',
     breadcrumbList: [
       { name: 'Home', item: `${BASE_SITE_URL}/` },
-      { name: 'Our Trucks', item: `${BASE_SITE_URL}/fleet/` },
-      { name: 'Services', item: `${BASE_SITE_URL}/services/` },
-      { name: 'Rates & Booking', item: `${BASE_SITE_URL}/booking/` },
-      { name: 'Service Areas', item: `${BASE_SITE_URL}/service-areas/` },
-      { name: 'FAQs', item: `${BASE_SITE_URL}/faq/` },
-      { name: 'About Us', item: `${BASE_SITE_URL}/about/` },
     ],
     faqs: MAIN_FAQS,
     expectedText: 'Warraich Goods',
@@ -175,7 +169,7 @@ const CORE_ROUTES: RouteConfig[] = [
       { name: 'Home', item: `${BASE_SITE_URL}/` },
       { name: 'Rates & Booking', item: `${BASE_SITE_URL}/booking/` },
     ],
-    expectedText: 'Booking Summary',
+    expectedText: 'Get a Quote / Contact Us',
   },
   {
     path: '/service-areas',
@@ -529,7 +523,13 @@ async function prerender() {
     console.log(`   - Title (${route.title.length}/60): "${route.title}"`);
     console.log(`   - OG Image: ${route.ogImage}`);
     console.log(`   - Size: ${(pageHtml.length / 1024).toFixed(2)} KB`);
-    console.log(`   - Verified content present: ${pageHtml.includes(route.expectedText)}`);
+    const readableHtml = pageHtml
+      .replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>');
+    console.log(`   - Verified content present: ${readableHtml.includes(route.expectedText)}`);
   }
 
   // Create a dedicated noindex 404.html so unknown GitHub Pages URLs never duplicate the homepage HTML
