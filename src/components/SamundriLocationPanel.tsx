@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 interface SamundriLocationPanelProps {
   compact?: boolean;
+  headingAs?: 'h2' | 'h3';
 }
 
 const GOOGLE_MAPS_EMBED_URL =
@@ -12,7 +13,9 @@ const GOOGLE_MAPS_EMBED_URL =
 
 export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
   compact = false,
+  headingAs = 'h3',
 }) => {
+  const HeadingTag = headingAs;
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
 
@@ -51,11 +54,11 @@ export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
                   ? 'سمندری ہیڈ آفس لوکیشن · ضلع فیصل آباد'
                   : 'Samundri Head Office · District Faisalabad · Punjab'}
               </p>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-1 text-balance">
+              <HeadingTag className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-1 text-balance">
                 {isUrdu
                   ? '466 چوک، اوکاڑہ - فیصل آباد روڈ سمندری دفتر'
                   : 'Visit Our 466 Chowk Dispatch Office'}
-              </h3>
+              </HeadingTag>
             </div>
 
             <div className="space-y-2.5 text-xs sm:text-sm text-slate-700">

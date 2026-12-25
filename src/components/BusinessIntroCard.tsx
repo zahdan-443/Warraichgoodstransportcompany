@@ -39,6 +39,7 @@ interface BusinessIntroCardProps {
 
 export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs = 'h2' }) => {
   const HeadingTag = headingAs;
+  const SubHeadingTag = headingAs === 'h1' ? 'h2' : 'h3';
   const { language } = useLanguage();
   const marqueeRef = useRef<HTMLDivElement | null>(null);
   const isMarqueeInView = useInView(marqueeRef, '80px');
@@ -106,18 +107,18 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                 <div>
                   {isUrdu ? (
                     <div className="font-urdu">
-                      <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-950 leading-relaxed">
+                      <SubHeadingTag className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-950 leading-relaxed">
                         {COMPANY_INFO.nameUrdu}
-                      </h3>
+                      </SubHeadingTag>
                       <p className="text-xs text-slate-600 mt-1 font-urdu">
                         پاکستان بھر میں تیز رفتار اور محفوظ فل ٹرک لوڈ (FTL) مال برداری
                       </p>
                     </div>
                   ) : (
                     <div className="font-sans">
-                      <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-slate-950 uppercase tracking-tight leading-none">
+                      <SubHeadingTag className="text-lg sm:text-xl lg:text-2xl font-black text-slate-950 uppercase tracking-tight leading-none">
                         {COMPANY_INFO.nameEnglish}
-                      </h3>
+                      </SubHeadingTag>
                       <p className="text-xs text-slate-600 mt-1">
                         Nationwide Full Truckload (FTL) Freight Haulage Across Pakistan
                       </p>
@@ -425,7 +426,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
               )}
             </div>
 
-            {headingAs === 'h1' && <SamundriLocationPanel />}
+            {headingAs === 'h1' && <SamundriLocationPanel headingAs="h2" />}
 
           </div>
 

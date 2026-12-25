@@ -235,9 +235,9 @@ export const CorporateCredibilitySection: React.FC = () => {
                 <Briefcase className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{isUrdu ? 'صنعتی و تجارتی اداروں کے لیے معاہدے' : 'B2B Enterprise Transport Agreements'}</span>
               </div>
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-urdu">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-urdu">
                 {isUrdu ? 'کارپوریٹ کنٹریکٹ لاجسٹکس کے امتیازی فوائد' : 'Monthly & Annual Transport Contracts'}
-              </h3>
+              </h2>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-600 max-w-md font-urdu leading-relaxed">
@@ -336,9 +336,9 @@ export const CorporateCredibilitySection: React.FC = () => {
               <Users className="w-4 h-4 text-blue-700 flex-shrink-0" />
               <span>{isUrdu ? 'فیلڈ مینجمنٹ اور آن گراؤنڈ سروس' : 'Field Management & Ground Service'}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-urdu">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-urdu">
               {isUrdu ? 'پروپرائٹر سپروائزری، تجربہ کار ڈرائیورز اور فیلڈ آپریشنز' : 'Operational Leadership, Experienced Drivers & Ground Operations'}
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 font-urdu max-w-2xl mx-auto leading-relaxed">
               {isUrdu 
                 ? 'براہِ راست آپریشنل نگرانی، تجربہ کار کمرشل ڈرائیورز اور فیلڈ میں منظم لوڈنگ و روانگی کا نظام۔' 
@@ -404,9 +404,9 @@ export const CorporateCredibilitySection: React.FC = () => {
                 {/* Content Block */}
                 <div className={`p-4 sm:p-5 flex-1 flex flex-col justify-between ${isUrdu ? 'text-right' : 'text-left'}`}>
                   <div>
-                    <h4 className="text-sm sm:text-base font-bold text-slate-900 font-urdu leading-snug mb-1.5">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 font-urdu leading-snug mb-1.5">
                       {isUrdu ? slot.titleUrdu : slot.titleEn}
-                    </h4>
+                    </h3>
                     <p className="text-xs text-slate-600 font-urdu leading-relaxed">
                       {isUrdu ? slot.descUrdu : slot.descEn}
                     </p>

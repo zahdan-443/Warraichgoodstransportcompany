@@ -43,8 +43,7 @@ export const HeroSection: React.FC = () => {
         <div ref={bgLayerRef} className="absolute inset-0 z-0 overflow-hidden">
           <img
             src={getAssetUrl('videos/hero-poster.jpg')}
-            alt=""
-            aria-hidden="true"
+            alt={isUrdu ? 'پاکستان میں وڑائچ گڈز ٹرانسپورٹ ہائی وے کارگو ٹرک' : 'Warraich Goods Transport commercial freight truck on a Pakistan highway'}
             width={1280}
             height={720}
             loading="eager"

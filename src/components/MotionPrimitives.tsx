@@ -386,7 +386,12 @@ const TRUST_SLIDES = [
   },
 ];
 
-export const TrustCarousel: React.FC = () => {
+interface TrustCarouselProps {
+  headingAs?: 'h2' | 'h3';
+}
+
+export const TrustCarousel: React.FC<TrustCarouselProps> = ({ headingAs = 'h3' }) => {
+  const SlideHeadingTag = headingAs;
   const { language, isRtl } = useLanguage();
   const isUrdu = language === 'ur';
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -486,9 +491,9 @@ export const TrustCarousel: React.FC = () => {
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 block mb-0.5">
                     {isUrdu ? slide.tagUr : slide.tagEn}
                   </span>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-950">
+                  <SlideHeadingTag className="text-sm sm:text-base font-bold text-slate-950">
                     {isUrdu ? slide.titleUr : slide.titleEn}
-                  </h4>
+                  </SlideHeadingTag>
                   <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
                     {isUrdu ? slide.descUr : slide.descEn}
                   </p>

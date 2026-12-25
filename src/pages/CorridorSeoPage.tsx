@@ -269,7 +269,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
       <section className="py-10 sm:py-12 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           {/* Hub HQ: Embedded Samundri Map Panel */}
-          {corridor.layoutVariant === 'hub-hq' && <SamundriLocationPanel compact />}
+          {corridor.layoutVariant === 'hub-hq' && <SamundriLocationPanel compact headingAs="h2" />}
 
           {/* Non-Hub Pages: Compact Samundri Google Business Profile HQ Verification Bar */}
           {corridor.layoutVariant !== 'hub-hq' && (

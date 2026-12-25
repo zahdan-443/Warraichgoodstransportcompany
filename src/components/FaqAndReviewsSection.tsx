@@ -21,6 +21,7 @@ interface FaqAndReviewsSectionProps {
 
 export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ headingAs = 'h1' }) => {
   const HeadingTag = headingAs;
+  const SubHeadingTag = headingAs === 'h1' ? 'h2' : 'h3';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
@@ -85,7 +86,7 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
 
           {/* Auto-Sliding Verified Trust & Service Standards Carousel (pauses on hover) */}
           <div data-reveal="">
-            <TrustCarousel />
+            <TrustCarousel headingAs={SubHeadingTag} />
           </div>
 
           {/* Verified Customer Reviews (Rendered automatically when populated in reviewsData.ts) */}
@@ -144,10 +145,10 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
                   )}
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-white flex items-center justify-center lg:justify-start gap-2">
+                <SubHeadingTag className="text-lg sm:text-xl font-bold text-white flex items-center justify-center lg:justify-start gap-2">
                   <MapPin className="w-5 h-5 text-amber-400 flex-shrink-0" />
                   <span>{isUrdu ? 'گوگل میپس ریویوز اور مستند سروس ریکارڈ' : 'Google Maps Reviews & Authentic Service Record'}</span>
-                </h3>
+                </SubHeadingTag>
 
                 <p className="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
                   {isUrdu

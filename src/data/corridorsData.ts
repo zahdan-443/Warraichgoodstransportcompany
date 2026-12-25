@@ -1785,7 +1785,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'تاندلیانوالہ گڈز ٹرانسپورٹ',
     metaTitle: 'Goods Transport Tandlianwala | Warraich Goods',
     metaDescription:
-      'Nearest truck transport in Tandlianwala (~22 km from Samundri HQ). Book Shahzore, Mazda, Sample & Bedford for sugar, grain & home shifting. Call 0300-5370443.',
+      'Book Shahzore, Mazda, Sample & Bedford trucks in Tandlianwala (22 km from Samundri HQ) for sugar, grain & home shifting. Call 0300-5370443.',
     badgeEn: 'Tandlianwala & M-3 Corridor · 22 km from Samundri HQ · Since 2008',
     badgeUr: 'تاندلیانوالہ و M-3 کوریڈور · سمندری آفس سے 22 کلومیٹر · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Tandlianwala',
@@ -2266,7 +2266,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'اوکاڑہ گڈز ٹرانسپورٹ اور شفٹنگ',
     metaTitle: 'Goods Transport & Truck Booking Okara | Warraich Goods',
     metaDescription:
-      'Trusted FTL truck transport & home shifting in Okara via Okara Bypass & N-5. Book Shahzore, Mazda, Sample & Bedford for potato, maize & cargo. 0300-5370443.',
+      'FTL truck transport & home shifting in Okara via Okara Bypass & N-5. Book Shahzore, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
     badgeEn: 'Okara Bypass & N-5 GT Road · Direct Link to Samundri HQ · Since 2008',
     badgeUr: 'اوکاڑہ بائی پاس و N-5 جی ٹی روڈ · سمندری آفس سے براہِ راست لنک · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Okara',

@@ -25,10 +25,7 @@
   font-family: 'nastaleeq';
   src: local('PDMS Jauhar Regular'),
        local('PDMS Jauhar'),
-       url('../fonts/_PDMS_Jauhar_Regular.woff') format('woff'),
-       url('./fonts/_PDMS_Jauhar_Regular.woff') format('woff'),
-       url('/fonts/_PDMS_Jauhar_Regular.woff') format('woff'),
-       url('/Warraichgoodstransportcompany/fonts/_PDMS_Jauhar_Regular.woff') format('woff');
+       url('/fonts/_PDMS_Jauhar_Regular.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -38,10 +35,7 @@
 @font-face {
   font-family: 'akbar';
   src: local('Akbar'),
-       url('../fonts/Akbar.woff') format('woff'),
-       url('./fonts/Akbar.woff') format('woff'),
-       url('/fonts/Akbar.woff') format('woff'),
-       url('/Warraichgoodstransportcompany/fonts/Akbar.woff') format('woff');
+       url('/fonts/Akbar.woff') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: swap;

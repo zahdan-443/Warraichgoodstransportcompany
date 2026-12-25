@@ -32,6 +32,8 @@ interface BiltyTrackingSectionProps {
 
 export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ condensed = false, headingAs = 'h2' }) => {
   const HeadingTag = headingAs;
+  const SubHeadingTag = headingAs === 'h1' ? 'h2' : 'h3';
+  const ItemHeadingTag = headingAs === 'h1' ? 'h3' : 'h4';
   const { language } = useLanguage();
   const t = TRANSLATIONS[language].tracking;
 
@@ -309,9 +311,9 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                         <span className="text-xs font-bold uppercase tracking-wider text-emerald-200 font-mono">
                           {language === 'ur' ? 'تصدیق شدہ بلٹی ریکارڈ' : 'VERIFIED BILTY RECORD'}
                         </span>
-                        <h3 className="text-xl sm:text-2xl font-black font-mono tracking-wide text-white">
+                        <SubHeadingTag className="text-xl sm:text-2xl font-black font-mono tracking-wide text-white">
                           {verifiedRecord.biltyNo}
-                        </h3>
+                        </SubHeadingTag>
                       </div>
                     </div>
 
@@ -454,9 +456,9 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-red-700 font-urdu">
+                  <SubHeadingTag className="text-xl font-bold text-red-700 font-urdu">
                     {language === 'ur' ? 'بلٹی نہیں ملی — تصدیق ناکام' : 'Bilty Not Found — Verification Failed'}
-                  </h3>
+                  </SubHeadingTag>
                   <p className="text-sm font-mono text-slate-600 font-bold">
                     Ref: [{activeReference}]
                   </p>
@@ -496,9 +498,9 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-amber-800 font-urdu">
+                  <SubHeadingTag className="text-xl font-bold text-amber-800 font-urdu">
                     {language === 'ur' ? 'تصدیق ممکن نہیں ہو سکی — دوبارہ کوشش کریں' : 'Unable to Verify — Please Try Again'}
-                  </h3>
+                  </SubHeadingTag>
                   <p className="text-xs text-amber-700 font-urdu font-medium">
                     {errorMessage}
                   </p>
@@ -674,9 +676,9 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 <Truck className="w-3.5 h-3.5 text-slate-700" />
                 <span>{t.corridorsBadge}</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-urdu">
+              <SubHeadingTag className="text-xl sm:text-2xl font-bold text-slate-900 font-urdu">
                 {t.corridorsTitle}
-              </h3>
+              </SubHeadingTag>
               <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl mx-auto font-urdu">
                 {t.corridorsSubtitle}
               </p>
@@ -698,9 +700,9 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                         <span>{language === 'ur' ? item.transitUr : item.transitEn}</span>
                       </span>
                     </div>
-                    <h4 className="text-sm sm:text-base font-bold text-slate-900 font-urdu mb-1">
+                    <ItemHeadingTag className="text-sm sm:text-base font-bold text-slate-900 font-urdu mb-1">
                       {language === 'ur' ? item.corridorUr : item.corridorEn}
-                    </h4>
+                    </ItemHeadingTag>
                     <p className="text-xs text-slate-600 font-urdu leading-relaxed">
                       {language === 'ur' ? item.highwayUr : item.highwayEn}
                     </p>

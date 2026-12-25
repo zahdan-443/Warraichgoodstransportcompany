@@ -220,7 +220,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
     <section id="booking" className="relative bg-[#0b1220] text-slate-900 overflow-hidden">
       <div className="relative min-h-[280px] sm:min-h-[340px]">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={getAssetUrl('videos/hero-poster.jpg')} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" loading="eager" />
+          <img src={getAssetUrl('videos/hero-poster.jpg')} alt={isUrdu ? 'وڑائچ گڈز ٹرانسپورٹ بکنگ و کرایہ' : 'Warraich Goods Transport highway freight booking backdrop'} className="absolute inset-0 h-full w-full object-cover" loading="eager" />
           <video className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={getAssetUrl('videos/hero-poster.jpg')} aria-hidden="true">
             <source src={getAssetUrl('videos/hero-logistics.mp4')} type="video/mp4" />
           </video>

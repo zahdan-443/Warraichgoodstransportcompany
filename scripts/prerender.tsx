@@ -359,7 +359,9 @@ async function prerender() {
     const cssRelPath = stylesheetMatch[1].replace(/^\.\//, '');
     const cssAbsPath = path.join(distDir, cssRelPath);
     if (fs.existsSync(cssAbsPath)) {
-      const cssContent = fs.readFileSync(cssAbsPath, 'utf-8');
+      const cssContent = fs
+        .readFileSync(cssAbsPath, 'utf-8')
+        .replace(/url\(\s*(['"]?)(?:\.\.\/|\.\/)fonts\//g, 'url($1/fonts/');
       templateHtml = templateHtml.replace(stylesheetMatch[0], `<style>${cssContent}</style>`);
     }
   }
@@ -518,6 +520,7 @@ async function prerender() {
       pageHtml = pageHtml.replace(/src="\.\/fonts\//g, 'src="../fonts/');
       pageHtml = pageHtml.replace(/href="\.\/(favicon[^"]*|apple-touch-icon\.png)/g, 'href="../$1');
       pageHtml = pageHtml.replace(/(^|["',\s(;])\.\/images\//g, '$1../images/');
+      pageHtml = pageHtml.replace(/(^|["',\s(;])\.\/videos\//g, '$1../videos/');
     }
 
     fs.writeFileSync(targetFilePath, pageHtml, 'utf-8');
@@ -606,6 +609,22 @@ async function prerender() {
       fs.copyFileSync(srcFont, path.join(distAssetsFontsDir, fontFile));
       console.log(`   - Synced font ${fontFile} to dist/fonts/ and dist/assets/fonts/`);
     }
+  }
+
+  // Ensure videos folder is explicitly synced from public/videos to dist/videos
+  const publicVideosDir = path.resolve(__dirname, '../public/videos');
+  const distVideosDir = path.join(distDir, 'videos');
+
+  if (fs.existsSync(publicVideosDir)) {
+    fs.mkdirSync(distVideosDir, { recursive: true });
+    const videoFiles = fs.readdirSync(publicVideosDir);
+    for (const videoFile of videoFiles) {
+      const srcVideo = path.join(publicVideosDir, videoFile);
+      if (fs.statSync(srcVideo).isFile()) {
+        fs.copyFileSync(srcVideo, path.join(distVideosDir, videoFile));
+      }
+    }
+    console.log(`   - Synced ${videoFiles.length} video asset files to dist/videos/`);
   }
 
   // Ensure critical server config, icons, and SEO files are guaranteed present in dist
