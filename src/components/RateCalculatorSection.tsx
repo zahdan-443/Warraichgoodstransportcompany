@@ -217,7 +217,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   };
 
   return (
-    <section id="booking" className="relative bg-[#0b1220] text-slate-900 overflow-hidden">
+    <section data-reveal="fade-up" id="booking" className="relative bg-[#0b1220] text-slate-900 overflow-hidden">
       <div className="relative min-h-[280px] sm:min-h-[340px]">
         <div className="absolute inset-0 overflow-hidden">
           <img src={getAssetUrl('videos/hero-poster.jpg')} alt={isUrdu ? 'وڑائچ گڈز ٹرانسپورٹ بکنگ و کرایہ' : 'Warraich Goods Transport highway freight booking backdrop'} className="absolute inset-0 h-full w-full object-cover" loading="eager" />

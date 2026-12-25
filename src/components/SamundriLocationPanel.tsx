@@ -35,6 +35,7 @@ export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
 
   return (
     <div
+      data-reveal="fade-up"
       dir={isUrdu ? 'rtl' : 'ltr'}
       className={`bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm ${
         compact ? '' : 'mt-6'

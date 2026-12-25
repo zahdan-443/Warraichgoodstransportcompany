@@ -562,7 +562,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom"
+                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom hover-pop-img"
                 />
                 <div
                   aria-hidden="true"
@@ -594,7 +594,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom"
+                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom hover-pop-img"
                 />
                 <div
                   aria-hidden="true"
@@ -626,7 +626,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom"
+                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom hover-pop-img"
                 />
                 <div
                   aria-hidden="true"

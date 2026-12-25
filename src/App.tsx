@@ -170,7 +170,8 @@ export default function App({ ssrPages }: AppProps) {
   const CorridorComp = ssrPages?.corridor ?? LazyCorridorSeoPage.Component;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-amber-400 selection:text-slate-950 w-full pb-24 sm:pb-12">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-amber-400 selection:text-slate-950 w-full pb-24 sm:pb-12 relative overflow-x-hidden">
+      <div aria-hidden="true" className="page-shell-ambient" />
       {/* Scroll restoration on route transition */}
       <ScrollToTop />
 

@@ -31,8 +31,8 @@ export const BookingPage: React.FC = () => {
   };
 
   return (
-    <>
-      {/* Full Rate Calculator Section with pre-selected route/vehicle/goods from route state */}
+    <div className="motion-page" data-reveal="fade-up">
+          {/* Full Rate Calculator Section with pre-selected route/vehicle/goods from route state */}
       <RateCalculatorSection 
         selectedOriginId={state?.originId}
         selectedDestinationId={state?.destinationId}
@@ -44,7 +44,7 @@ export const BookingPage: React.FC = () => {
       <BookingTrustGuides onSelectVehicle={handleSelectVehicle} bgClass="bg-white" />
 
       {/* Compact Link to Dedicated Bilty Verification Page */}
-      <section className="py-10 sm:py-12 bg-slate-50 border-t border-slate-200">
+      <section data-reveal="fade-up" className="py-10 sm:py-12 bg-slate-50 border-t border-slate-200">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-slate-900 text-white border border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className={`space-y-2 max-w-2xl ${isUrdu ? 'font-urdu text-right' : 'font-sans text-left'}`}>
@@ -81,6 +81,6 @@ export const BookingPage: React.FC = () => {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };

@@ -116,7 +116,7 @@ export const BiltyVerificationPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="min-h-[70vh] bg-slate-50">
+    <div data-reveal="fade-up" className="min-h-[70vh] bg-slate-50 motion-page">
       <div className="py-6 sm:py-10">
         <BiltyTrackingSection condensed={false} headingAs="h1" />
       </div>

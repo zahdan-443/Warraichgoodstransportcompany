@@ -815,3 +815,363 @@ html.no-faq-motion .faq-chevron {
   0% { opacity: 0; transform: translateY(10px); }
   100% { opacity: 1; transform: translateY(0); }
 }
+
+/* Global page-level motion (applied across site) */
+.page-shell-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 40% 30% at 10% 10%, rgba(217,164,65,0.07), transparent 60%),
+    radial-gradient(ellipse 30% 25% at 85% 15%, rgba(56,189,248,0.05), transparent 60%),
+    radial-gradient(ellipse 35% 30% at 50% 100%, rgba(217,164,65,0.05), transparent 60%);
+}
+.route-transition > * {
+  animation: pageEnter .42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(10px); filter: saturate(0.96); }
+  to { opacity: 1; transform: translateY(0); filter: saturate(1); }
+}
+img { transition: transform .35s ease, filter .35s ease; }
+a, button { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Lightbox for full vehicle preview */
+.vehicle-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(2,6,23,0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeSlideIn .2s ease-out;
+}
+.vehicle-lightbox-inner {
+  position: relative;
+  width: min(1100px, 96vw);
+  max-height: 92vh;
+  background: linear-gradient(180deg, rgba(15,23,42,0.98), rgba(2,6,23,0.98));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 100px -20px rgba(0,0,0,0.7);
+  overflow: hidden;
+}
+.vehicle-lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 42px; height: 42px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  cursor: pointer;
+}
+.vehicle-lightbox-close:hover { background: rgba(255,255,255,0.16); }
+.vehicle-lightbox-media {
+  padding: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(51,65,85,0.55) 0%, rgba(15,23,42,0.2) 60%, rgba(2,6,23,0) 100%);
+}
+.vehicle-lightbox-img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 25px 35px rgba(0,0,0,0.45));
+}
+.vehicle-lightbox-caption {
+  padding: 0.9rem 1.1rem 1.1rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: #e2e8f0;
+}
+.vehicle-lightbox-caption p { margin-top: 0.35rem; font-size: 0.9rem; line-height: 1.4; }
+.vehicle-lightbox-caption-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+
+/* ===========================
+   Interactive 360 vehicle viewer (fallback: 3D rotate on single image)
+   =========================== */
+.vehicle-360 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 35%, rgba(248,250,252,0.95) 0%, rgba(226,232,240,0.85) 45%, rgba(203,213,225,0.95) 100%);
+}
+.vehicle-360.is-dragging { cursor: grabbing; }
+.vehicle-360-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+.vehicle-360-rotator {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.vehicle-360-img-cover,
+.vehicle-360-img-contain {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+.vehicle-360-img-cover { object-fit: cover; object-position: center; }
+.vehicle-360-img-contain { object-fit: contain; object-position: center; padding: 0.75rem; filter: drop-shadow(0 18px 18px rgba(15,23,42,0.22)); }
+.vehicle-360.is-active .vehicle-360-img-contain {
+  filter: drop-shadow(0 26px 24px rgba(15,23,42,0.32));
+}
+.vehicle-360-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 220ms ease;
+}
+.vehicle-360-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(2,6,23,0.22), rgba(2,6,23,0.0) 35%),
+    linear-gradient(to bottom, rgba(2,6,23,0.10), rgba(2,6,23,0.0) 30%);
+}
+.vehicle-360-shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 7%;
+  height: 18px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(2,6,23,0.45) 0%, rgba(2,6,23,0.18) 40%, rgba(2,6,23,0) 72%);
+  filter: blur(4px);
+  transition: opacity 260ms ease, transform 260ms ease;
+  pointer-events: none;
+}
+.vehicle-360-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 5;
+  pointer-events: none;
+}
+.vehicle-360-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+  background: rgba(15,23,42,0.58);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px -10px rgba(0,0,0,0.6);
+  transition: all 220ms ease;
+}
+.vehicle-360-badge-pill.is-active {
+  background: rgba(15,23,42,0.82);
+  border-color: rgba(217,164,65,0.45);
+  color: #fde68a;
+  box-shadow: 0 10px 24px -10px rgba(217,164,65,0.35);
+}
+.vehicle-360-hint {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 220ms ease;
+}
+.vehicle-360:hover .vehicle-360-hint,
+.vehicle-360:focus-within .vehicle-360-hint,
+.vehicle-360.is-active .vehicle-360-hint,
+.vehicle-360 .vehicle-360-hint.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.vehicle-360-hint-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  background: rgba(2,6,23,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  width: fit-content;
+}
+.vehicle-360-angle-track {
+  margin-top: 0.45rem;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.18);
+  overflow: visible;
+  position: relative;
+}
+.vehicle-360-angle-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(217,164,65,0.25), #d9a441, rgba(125,211,252,0.7));
+  box-shadow: 0 0 12px rgba(217,164,65,0.45);
+}
+.vehicle-360-angle-dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #fde68a;
+  border: 1px solid rgba(255,255,255,0.8);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px rgba(217,164,65,0.12);
+}
+
+/* Idle 360 sway when active but not dragged */
+@keyframes vehicle360Idle {
+  0%   { transform: perspective(1100px) rotateX(0deg) rotateY(-7deg) scale(1.02); }
+  50%  { transform: perspective(1100px) rotateX(1deg) rotateY(7deg) scale(1.02); }
+  100% { transform: perspective(1100px) rotateX(0deg) rotateY(-7deg) scale(1.02); }
+}
+.vehicle-360-idle {
+  animation: vehicle360Idle 4.8s ease-in-out infinite;
+}
+@media (hover: none) {
+  .vehicle-360-hint { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   Extra motion polish
+   =========================== */
+@keyframes floatSoft {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.float-soft { animation: floatSoft 5.5s ease-in-out infinite; }
+
+@keyframes shineSweep {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  15% { opacity: 0.35; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+.shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+.shine-sweep::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+.shine-sweep:hover::after {
+  animation: shineSweep 900ms ease;
+}
+
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(217,164,65,0.0); }
+  50% { box-shadow: 0 0 0 8px rgba(217,164,65,0.08); }
+}
+.pulse-glow-soft { animation: pulseGlow 2.8s ease-in-out infinite; }
+
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: heroStagger 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.reveal-stagger > *:nth-child(1){ animation-delay: .05s; }
+.reveal-stagger > *:nth-child(2){ animation-delay: .12s; }
+.reveal-stagger > *:nth-child(3){ animation-delay: .19s; }
+.reveal-stagger > *:nth-child(4){ animation-delay: .26s; }
+.reveal-stagger > *:nth-child(5){ animation-delay: .33s; }
+.reveal-stagger > *:nth-child(6){ animation-delay: .40s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vehicle-360-idle,
+  .float-soft,
+  .pulse-glow-soft,
+  .reveal-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .vehicle-360,
+  .vehicle-360 * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Full-vehicle friendly card image box */
+.fleet-full-image-frame {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(248,250,252,1) 0%, rgba(241,245,249,1) 45%, rgba(226,232,240,1) 100%);
+}
+.fleet-full-image-frame .vehicle-360 {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255,255,255,0.9) 0%, rgba(226,232,240,0.7) 40%, rgba(148,163,184,0.25) 100%);
+}
+.fleet-full-image-frame .vehicle-360-img-contain {
+  padding: 0.5rem;
+  object-position: center center;
+}
+@media (min-width: 640px) {
+  .fleet-full-image-frame .vehicle-360-img-contain { padding: 0.75rem; }
+}
+
+/* Hover pop on standard images */
+.hover-pop-img {
+  transform-origin: center center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease;
+  will-change: transform;
+}
+.group:hover .hover-pop-img,
+.hover-pop-img:hover {
+  transform: scale(1.045) translateY(-2px);
+  filter: saturate(1.03) contrast(1.02);
+}
+

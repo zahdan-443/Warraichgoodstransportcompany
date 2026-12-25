@@ -5,7 +5,7 @@ import { CargoSafetySection } from '../components/CargoSafetySection';
 
 export const ServicesPage: React.FC = () => {
   return (
-    <>
+    <div className="motion-page" data-reveal="fade-up">
       {/* Corporate Credibility, Tax Compliance (FBR NTN) & Enterprise Vendor Profile */}
       <CorporateCredibilitySection />
 
@@ -14,6 +14,6 @@ export const ServicesPage: React.FC = () => {
 
       {/* 100% Waterproof Tarpaulin & Cargo Safety */}
       <CargoSafetySection />
-    </>
+    </div>
   );
 };

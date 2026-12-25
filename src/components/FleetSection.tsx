@@ -14,6 +14,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 import { getAssetUrl } from '../utils/assetPath';
 import { TiltCard } from './MotionPrimitives';
+import { Vehicle360Viewer } from './Vehicle360Viewer';
 
 interface FleetSectionProps {
   onSelectVehicleForBooking?: (vehicleId: string) => void;
@@ -80,23 +81,20 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                 style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
                 className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 flex flex-col group card-interactive"
               >
-                {/* Truck Photo Image Container with Clean Containment */}
-                <div className="relative h-44 sm:h-48 bg-gradient-to-b from-slate-50 to-white overflow-hidden flex items-center justify-center p-3 border-b border-slate-100">
+                {/* Truck Photo / Interactive 360 View */}
+                <div className="relative h-52 sm:h-56 fleet-full-image-frame overflow-hidden border-b border-slate-100">
                   {!hasError ? (
-                    <img
+                    <Vehicle360Viewer
                       src={imgSrc}
                       alt={altText}
-                      width={560}
-                      height={312}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-contain card-hover-zoom"
-                      onError={() => {
-                        handleImageError(truck.id);
-                      }}
+                      contain
+                      className="absolute inset-0 p-2 sm:p-3"
+                      imageClassName="card-hover-zoom"
+                      badge={language === 'ur' ? '360° ویو' : '360° VIEW'}
+                      hint={language === 'ur' ? 'گھمانے کے لیے ڈریگ کریں' : 'Drag to rotate'}
+                      onError={() => handleImageError(truck.id)}
                     />
                   ) : (
-                    /* Graphic Truck Fallback Card */
                     <div className="w-full h-full bg-slate-50 p-4 flex flex-col items-center justify-center text-center relative">
                       <div className="w-12 h-12 rounded-lg bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center mb-2">
                         <Truck className="w-6 h-6" />
@@ -108,9 +106,8 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                       </span>
                     </div>
                   )}
-                  
-                  {/* Subtle Badge */}
-                  <div className={`absolute top-2.5 right-2.5 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded ${fontClass} shadow-xs`}>
+
+                  <div className={`absolute top-2.5 left-2.5 z-20 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded ${fontClass} shadow-xs`}>
                     {truckBadge}
                   </div>
                 </div>

@@ -5,7 +5,7 @@ import { FleetSpecificationsSection } from '../components/FleetSpecificationsSec
 
 export const FleetPage: React.FC = () => {
   return (
-    <>
+    <div className="motion-page" data-reveal="fade-up">
       {/* Full Fleet Section */}
       <FleetSection preview={false} />
 
@@ -14,6 +14,6 @@ export const FleetPage: React.FC = () => {
 
       {/* Fleet-Unique Comparison Matrix, Pre-Dispatch Checklist & Fleet FAQs */}
       <FleetSpecificationsSection />
-    </>
+    </div>
   );
 };

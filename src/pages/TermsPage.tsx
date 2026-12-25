@@ -64,11 +64,11 @@ export const TermsPage: React.FC = () => {
       ];
 
   return (
-    <section
+    <section data-reveal="fade-up"
       dir={isUrdu ? 'rtl' : 'ltr'}
       className="py-12 sm:py-16 md:py-20 bg-slate-50 text-slate-900 border-b border-slate-200"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div data-reveal="fade-up" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <header className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
           <div className={`inline-flex items-center gap-2 bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-lg text-xs font-bold mb-3 ${fontClass}`}>
             <FileCheck2 className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" />

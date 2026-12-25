@@ -47,7 +47,7 @@ export const QuickRouteRateBar: React.FC = () => {
   };
 
   return (
-    <section aria-label={isUrdu ? 'فوری روٹ اور کرایہ چیک کریں' : 'Quick Route Rate Estimator'} className="relative bg-[#0b1220] py-6 sm:py-8">
+    <section data-reveal="zoom-in" aria-label={isUrdu ? 'فوری روٹ اور کرایہ چیک کریں' : 'Quick Route Rate Estimator'} className="relative bg-[#0b1220] py-6 sm:py-8">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="zoom-in">

@@ -5,6 +5,7 @@ import { FLEET_DATA } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { TiltCard } from './MotionPrimitives';
+import { Vehicle360Viewer } from './Vehicle360Viewer';
 
 export const FleetCardsSection: React.FC = () => {
   const { language } = useLanguage();
@@ -44,31 +45,39 @@ export const FleetCardsSection: React.FC = () => {
             const altText = isUrdu ? (truck.altUrdu || truck.nameUrdu) : (truck.altEnglish || truck.nameEnglish);
             return (
               <TiltCard key={truck.id} id={`fleet-card-${truck.id}`} data-reveal="" data-reveal-variant="zoom-in" style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
-                className="group relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900 min-h-[300px] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.65)] hover:shadow-[0_20px_45px_-18px_rgba(15,23,42,0.75)] transition-all duration-300">
-                <img src={getAssetUrl(truck.image)} alt={altText} width={560} height={312} loading="lazy" decoding="async" referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom" />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-900/10 group-hover:via-slate-950/45 transition-colors duration-300" />
-                <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-950/25 to-transparent" />
-
-                <div className="relative z-10 flex h-full min-h-[300px] flex-col justify-between p-5 sm:p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="inline-flex rounded-full border border-white/15 bg-slate-950/35 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-200 backdrop-blur-sm">
+                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white min-h-[360px] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] hover:shadow-[0_24px_55px_-18px_rgba(15,23,42,0.35)] transition-all duration-300">
+                <div className="relative h-[250px] sm:h-[270px] bg-[radial-gradient(ellipse_at_50%_35%,#f8fafc_0%,#eef2f7_45%,#dbe4ee_100%)] border-b border-slate-200 overflow-hidden">
+                  <Vehicle360Viewer
+                    src={getAssetUrl(truck.image)}
+                    alt={altText}
+                    contain
+                    className="absolute inset-0 z-0"
+                    imageClassName=""
+                    badge={isUrdu ? '360° ویو' : '360° VIEW'}
+                    hint={isUrdu ? 'ہوور پر پاپ اپ • گھمائیں • کلک کریں' : 'Hover to pop • Drag to rotate • Click to enlarge'}
+                  />
+                  <div className="absolute top-3 left-3 z-10 pointer-events-none">
+                    <span className="inline-flex rounded-full border border-slate-300/70 bg-white/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-700 backdrop-blur-sm shadow-sm">
                       {isUrdu ? 'مخصوص FTL' : 'Dedicated FTL'}
                     </span>
-                    <span className="text-[11px] font-mono font-bold text-[#f3d38a] bg-slate-950/70 px-2.5 py-1.5 rounded-lg border border-amber-300/20 shadow-sm">
+                  </div>
+                  <div className="absolute top-3 right-3 z-10 pointer-events-none">
+                    <span className="text-[11px] font-mono font-bold text-amber-900 bg-amber-50/95 px-2.5 py-1.5 rounded-lg border border-amber-200 shadow-sm">
                       {capacity}
                     </span>
                   </div>
+                </div>
 
-                  <div className="pt-16 space-y-2.5">
-                    <h3 className={`text-lg sm:text-xl font-black text-white group-hover:text-[#f3d38a] transition-colors drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                <div className="relative z-10 p-5 sm:p-6 bg-white">
+                  <div className="space-y-2.5">
+                    <h3 className={`text-lg sm:text-xl font-black text-slate-950 group-hover:text-amber-700 transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {title}
                     </h3>
-                    <p className={`text-xs sm:text-sm text-slate-100/95 leading-relaxed line-clamp-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {getSingleLineDesc(truck.id)}
                     </p>
-                    <div className="pt-3 border-t border-white/15">
-                      <Link to="/fleet/" className={`inline-flex items-center gap-1.5 text-xs font-bold text-[#f3d38a] hover:text-amber-200 transition-all ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    <div className="pt-3 border-t border-slate-200">
+                      <Link to="/fleet/" className={`inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 transition-all ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                         <span>{isUrdu ? 'تفصیلات دیکھیں' : 'View details'}</span>
                         <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 ${isUrdu ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
                       </Link>

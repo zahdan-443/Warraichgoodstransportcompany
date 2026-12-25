@@ -80,7 +80,7 @@ export const WhyUsSection: React.FC = () => {
                 className="group relative overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900 min-h-[300px] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.65)] hover:shadow-[0_20px_45px_-18px_rgba(15,23,42,0.75)] transition-all duration-300"
               >
                 <img src={getAssetUrl(item.image)} alt={title} width={800} height={600} loading="lazy" decoding="async" referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom" />
+                  className="absolute inset-0 w-full h-full object-cover object-center card-hover-zoom hover-pop-img" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-900/10 group-hover:via-slate-950/45 transition-colors duration-300" />
                 <div className="relative z-10 flex h-full min-h-[300px] flex-col justify-end p-5 sm:p-6">
                   <div className="pt-24 space-y-2.5">

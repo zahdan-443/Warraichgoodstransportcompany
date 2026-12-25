@@ -235,7 +235,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                     height={600}
                     loading="eager"
                     fetchPriority="high"
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-center hover-pop-img"
                   />
                 </div>
                 <div className="bg-slate-900 border-t border-slate-800 p-4 flex items-center justify-between gap-3">
@@ -739,7 +739,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                 width={560}
                 height={312}
                 loading="lazy"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center hover-pop-img"
               />
             </div>
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-4">
@@ -824,7 +824,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                       width={560}
                       height={312}
                       loading="lazy"
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-cover object-center hover-pop-img"
                     />
                   </div>
                   <div className="p-5 space-y-2">

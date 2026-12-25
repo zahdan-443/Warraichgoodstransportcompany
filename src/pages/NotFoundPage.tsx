@@ -10,13 +10,13 @@ export const NotFoundPage: React.FC = () => {
   const fontClass = isUrdu ? 'font-urdu' : 'font-sans';
 
   return (
-    <section
+    <section data-reveal="fade-up"
       dir={isUrdu ? 'rtl' : 'ltr'}
       className="py-16 sm:py-24 bg-slate-50 text-slate-900 border-b border-slate-200"
     >
-      <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <div data-reveal="fade-up" className="max-w-2xl mx-auto px-4 sm:px-6">
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
+          <div data-reveal="fade-up" className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
             404 · {isUrdu ? 'صفحہ موجود نہیں' : 'Page Not Found'}
           </div>
 
