@@ -8,7 +8,7 @@ import App, { SsrPagesMap } from '../src/App';
 import { LanguageProvider } from '../src/context/LanguageContext';
 import { MASTER_CITIES } from '../src/data/companyData';
 import { CORRIDOR_SEO_PAGES } from '../src/data/corridorsData';
-import { MAIN_FAQS as SHARED_MAIN_FAQS } from '../src/data/faqData';
+import { FLEET_FAQS as SHARED_FLEET_FAQS, MAIN_FAQS as SHARED_MAIN_FAQS } from '../src/data/faqData';
 import { buildSchemaGraph } from '../src/data/schemaBuilder';
 import { SEO_METADATA_MAP } from '../src/data/seoMetadata';
 import { FleetPage } from '../src/pages/FleetPage';
@@ -80,6 +80,11 @@ const MAIN_FAQS: { q: string; a: string }[] = SHARED_MAIN_FAQS.map((f) => ({
   a: f.answerEn,
 }));
 
+const FLEET_FAQS: { q: string; a: string }[] = SHARED_FLEET_FAQS.map((f) => ({
+  q: f.questionEn,
+  a: f.answerEn,
+}));
+
 const CORE_ROUTES: RouteConfig[] = [
   {
     path: '/',
@@ -127,6 +132,7 @@ const CORE_ROUTES: RouteConfig[] = [
       { name: 'Home', item: `${BASE_SITE_URL}/` },
       { name: 'Our Trucks', item: `${BASE_SITE_URL}/fleet/` },
     ],
+    faqs: FLEET_FAQS,
     expectedText: 'Shahzore',
   },
   {
@@ -511,7 +517,7 @@ async function prerender() {
       pageHtml = pageHtml.replace(/href="\.\/fonts\//g, 'href="../fonts/');
       pageHtml = pageHtml.replace(/src="\.\/fonts\//g, 'src="../fonts/');
       pageHtml = pageHtml.replace(/href="\.\/(favicon[^"]*|apple-touch-icon\.png)/g, 'href="../$1');
-      pageHtml = pageHtml.replace(/(^|["',\s])\.\/images\//g, '$1../images/');
+      pageHtml = pageHtml.replace(/(^|["',\s(;])\.\/images\//g, '$1../images/');
     }
 
     fs.writeFileSync(targetFilePath, pageHtml, 'utf-8');

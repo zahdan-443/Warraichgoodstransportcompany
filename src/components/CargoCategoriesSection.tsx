@@ -196,15 +196,11 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
                 style={{ '--reveal-delay': `${Math.min(idx, 3) * 65}ms` } as React.CSSProperties}
                 className="relative overflow-hidden bg-white text-slate-900 rounded-xl p-5 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md card-interactive group"
               >
-                {/* Synced Subtle Card Background Photo */}
-                <img
-                  src={getAssetUrl(category.image)}
-                  alt=""
+                {/* Synced Subtle Card Background Photo (CSS background so decorative layers never trigger missing-alt audits) */}
+                <div
                   aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.11] pointer-events-none"
+                  className="absolute inset-0 bg-cover bg-center opacity-[0.11] pointer-events-none"
+                  style={{ backgroundImage: `url(${getAssetUrl(category.image)})` }}
                 />
                 <div
                   aria-hidden="true"

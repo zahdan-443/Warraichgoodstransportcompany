@@ -249,20 +249,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Desktop Navigation Links with Sliding Active Underline */}
             <nav ref={navRef} className="hidden xl:flex items-center gap-1 relative py-1" aria-label="Main navigation menu">
               {navLinks.map((link) => {
-                const active = isActive(link.to);
+                const active = !link.action && isActive(link.to);
+                const itemKey = link.action ? `${link.to}-${link.action}` : link.to;
                 // Handle navigation actions (like reminders)
                 if (link.action === 'manage-reminders') {
                   return (
                     <a
-                      key={link.to}
+                      key={itemKey}
                       href="#"
-                      onClick={() => handleNavAction(link.action)}
-                      data-nav-active={active ? 'true' : undefined}
-                      className={`px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
-                        active 
-                          ? 'text-slate-950 bg-amber-50 font-bold shadow-[inset_0_0_0_1px_rgba(217,164,65,0.25)]' 
-                          : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
-                      }`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavAction(link.action);
+                      }}
+                      className={`px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap text-slate-700 hover:text-slate-950 hover:bg-slate-100/80`}
                     >
                       {link.label}
                     </a>
@@ -270,7 +269,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
                 return (
                   <Link
-                    key={link.to}
+                    key={itemKey}
                     to={link.to}
                     data-nav-active={active ? 'true' : undefined}
                     onMouseEnter={() => void preloadRouteForLocation(link.to)}
@@ -378,21 +377,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Navigation Links */}
             <div className="space-y-1 mb-4">
               {allNavLinks.map((link, idx) => {
-                const active = isActive(link.to);
+                const active = !link.action && isActive(link.to);
+                const itemKey = link.action ? `${link.to}-${link.action}` : link.to;
                 // Handle navigation actions (like reminders)
                 if (link.action === 'manage-reminders') {
                   return (
                     <a
-                      key={link.to}
+                      key={itemKey}
                       href="#"
                       onClick={(e) => { e.preventDefault(); handleNavAction(link.action || ''); handleClose(); }}
-                      onTouchStart={() => void preloadRouteForLocation(link.to)}
                       style={MOTION_CONFIG.navbarScrollAndUnderline ? { animationDelay: `${idx * 35}ms` } : undefined}
-                      className={`${MOTION_CONFIG.navbarScrollAndUnderline ? 'mobile-item-stagger ' : ''}flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} font-semibold transition-colors ${
-                        active
-                          ? 'text-blue-700 bg-blue-50 font-bold border border-blue-200'
-                          : 'text-slate-800 hover:text-blue-600 hover:bg-slate-50'
-                      }`}
+                      className={`${MOTION_CONFIG.navbarScrollAndUnderline ? 'mobile-item-stagger ' : ''}flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} font-semibold transition-colors text-slate-800 hover:text-blue-600 hover:bg-slate-50`}
                     >
                       {link.label}
                     </a>
@@ -400,7 +395,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
                 return (
                   <Link
-                    key={link.to}
+                    key={itemKey}
                     to={link.to}
                     onClick={handleClose}
                     onTouchStart={() => void preloadRouteForLocation(link.to)}

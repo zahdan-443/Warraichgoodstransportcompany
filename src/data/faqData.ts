@@ -98,3 +98,52 @@ export const MAIN_FAQS: BilingualFaqItem[] = [
       'جی ہاں۔ اگر آپ کراچی پورٹ، لاہور، اسلام آباد، راولپنڈی، ملتان یا پشاور سے واپسی پر سمندری، گوجرہ، رجانہ یا فیصل آباد کے لیے مال بک کروائیں تو واپسی گاڑی کی دستیابی کے مطابق کرایہ مزید مناسب ہو سکتا ہے۔',
   },
 ];
+
+export const FLEET_FAQS: BilingualFaqItem[] = [
+  {
+    id: 'shahzore-vs-mazda',
+    questionEn: 'Should I choose a Shahzore pickup or a Mazda 6-wheeler for my load?',
+    answerEn:
+      'Choose a Shahzore pickup (1–3.5 tons, 10–12 ft body) for 1–2 room house shifting, shop stock, or 15–35 grain sacks. Choose a Mazda 6-wheeler (4–10 tons, 14–18 ft body) for 3–4 bedroom moves, textile yarn and fabric, or full mandi and factory orders on inter-city routes.',
+    questionUr: 'میرے مال کے لیے شہزور پک اپ بہتر ہے یا مزدا 6 وہیلر؟',
+    answerUr:
+      '1 سے 2 کمروں کی گھریلو شفٹنگ، دکان کے اسٹاک یا 15 تا 35 غلہ بوریوں کے لیے شہزور پک اپ (1 تا 3.5 ٹن، 10 تا 12 فٹ) موزوں ہے۔ بڑے گھر کی شفٹنگ، ٹیکسٹائل دھاگہ و کپڑا یا درمیانے کمرشل و انٹرسٹی لوڈ کے لیے مزدا 6 وہیلر (4 تا 10 ٹن، 14 تا 18 فٹ) بہترین انتخاب ہے۔',
+  },
+  {
+    id: 'sample-vs-bedford',
+    questionEn: 'When is a Sample extended truck better than a Bedford heavy hauler?',
+    answerEn:
+      'A Sample extended truck (8–16 tons, 18–22 ft) is ideal for high-volume bulky cargo such as factory cartons, cotton bales, poultry feed, and chemical drums. A Bedford heavy hauler (15–28+ tons, 22–28+ ft) is built for dense, heavy freight including industrial machinery, steel girders, marble slabs, cement, and Karachi Port long-hauls.',
+    questionUr: 'سیمپل ٹرک کب بہتر ہوتا ہے اور بیڈفورڈ ہیوی ٹرک کب لینا چاہیے؟',
+    answerUr:
+      'زیادہ حجم والے سامان جیسے فیکٹری کارٹن، کاٹن بیلز، پولٹری فیڈ اور کیمیکل ڈرمز کے لیے سیمپل ٹرک (8 تا 16 ٹن، 18 تا 22 فٹ) موزوں ہے۔ بھاری اور وزنی لوڈ جیسے صنعتی مشینری، لوہا و سریا، ماربل، سیمنٹ اور کراچی پورٹ لانگ روٹس کے لیے بیڈفورڈ ہیوی ٹرک (15 تا 28+ ٹن، 22 تا 28+ فٹ) استعمال کیا جاتا ہے۔',
+  },
+  {
+    id: 'truck-body-styles',
+    questionEn: 'Are open-body, mesh-body, and covered container options available?',
+    answerEn:
+      'Yes. Depending on the truck tier you select, we dispatch open-body trucks for crane or forklift top loading, mesh-body trucks suited to grain and sacks, and closed container or double-tarpaulin covered options for textiles, cartons, and household furniture.',
+    questionUr: 'کیا اوپن باڈی، جالی باڈی اور کلوزڈ کنٹینر گاڑیاں دستیاب ہیں؟',
+    answerUr:
+      'جی ہاں۔ آپ کے سامان کی نوعیت کے مطابق کرین یا فورک لفٹ لوڈنگ کے لیے اوپن باڈی، غلہ و بوریوں کے لیے جالی باڈی اور ٹیکسٹائل، کارٹن یا گھریلو سامان کے لیے کلوزڈ کنٹینر یا ڈبل واٹر پروف ترپال کور والی گاڑی فراہم کی جاتی ہے۔',
+  },
+  {
+    id: 'axle-load-and-weighbridge',
+    questionEn: 'Does every truck follow motorway axle-load limits and carry weighbridge slips?',
+    answerEn:
+      'Yes. Every commercial dispatch follows National Highway and motorway axle-load limits, and we provide computerized weighbridge scale slips alongside an official written bilty receipt right after loading.',
+    questionUr: 'کیا تمام گاڑیاں موٹروے ایکسل لوڈ قوانین کی پابندی اور کانٹا پرچی کے ساتھ روانہ ہوتی ہیں؟',
+    answerUr:
+      'جی ہاں۔ تمام گاڑیاں قومی شاہراہوں اور موٹروے کے ایکسل لوڈ قوانین کے مطابق لوڈ کی جاتی ہیں اور لوڈنگ کے فوراً بعد کمپیوٹرائزڈ کانٹا پرچی اور تحریری بلٹی فراہم کی جاتی ہے۔',
+  },
+  {
+    id: 'fleet-loading-preparation',
+    questionEn: 'What details should I share to book the right truck size quickly?',
+    answerEn:
+      'Share your loading city, destination city, approximate cargo weight or room count, cargo type (for example grains, textile yarn, machinery, or furniture), and loading date via Call or WhatsApp on 0300-5370443 so we assign the right vehicle class immediately.',
+    questionUr: 'درست سائز کا ٹرک فوری بک کروانے کے لیے کون سی تفصیل بتانی چاہیے؟',
+    answerUr:
+      'اپنا لوڈنگ اور منزل شہر، سامان کی قسم (اناج، ٹیکسٹائل، مشینری یا گھریلو سامان)، اندازاً وزن یا کمروں کی تعداد اور لوڈنگ کی تاریخ 0300-5370443 پر کال یا واٹس ایپ کے ذریعے شیئر کریں تاکہ فوری طور پر موزوں گاڑی مختص کی جا سکے۔',
+  },
+];
+

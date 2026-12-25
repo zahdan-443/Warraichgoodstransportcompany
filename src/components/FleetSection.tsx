@@ -119,9 +119,9 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
                     {/* Title & Subtitle */}
-                    <h3 className={`text-lg sm:text-xl font-bold text-slate-900 ${fontClass}`}>
+                    <h2 className={`text-lg sm:text-xl font-bold text-slate-900 ${fontClass}`}>
                       {truckName}
-                    </h3>
+                    </h2>
                     <p className={`text-xs text-slate-600 mt-0.5 mb-3 ${fontClass}`}>
                       {truckSubtitle}
                     </p>

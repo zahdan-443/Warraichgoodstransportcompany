@@ -7,7 +7,7 @@ import {
   OFFICIAL_SAME_AS_URLS,
 } from './companyData';
 import { CORRIDOR_BY_PATH } from './corridorsData';
-import { MAIN_FAQS } from './faqData';
+import { FLEET_FAQS, MAIN_FAQS } from './faqData';
 import { VERIFIED_BUSINESS_RATING, VERIFIED_CUSTOMER_REVIEWS } from './reviewsData';
 import { BASE_SITE_URL, RouteSeoEntry, SEO_METADATA_MAP } from './seoMetadata';
 
@@ -94,6 +94,13 @@ export function getRouteFaqs(
   const isUr = language === 'ur';
   if (normalizedPath === '/' || normalizedPath === '/faq') {
     return MAIN_FAQS.map((f) => ({
+      q: isUr ? f.questionUr : f.questionEn,
+      a: isUr ? f.answerUr : f.answerEn,
+    }));
+  }
+
+  if (normalizedPath === '/fleet') {
+    return FLEET_FAQS.map((f) => ({
       q: isUr ? f.questionUr : f.questionEn,
       a: isUr ? f.answerUr : f.answerEn,
     }));
@@ -625,13 +632,13 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     about: { '@id': businessId },
   };
 
-  if (faqs.length > 0) {
+  if (normalizedPath === '/fleet') {
+    webPageNode.mainEntity = { '@id': fleetListId };
+  } else if (faqs.length > 0) {
     webPageNode.mainEntity = { '@id': faqId };
   } else if (normalizedPath === '/about') {
     webPageNode.mainEntity = { '@id': businessId };
     webPageNode.mentions = [{ '@id': personId }];
-  } else if (normalizedPath === '/fleet') {
-    webPageNode.mainEntity = { '@id': fleetListId };
   }
 
   const breadcrumbNode = {

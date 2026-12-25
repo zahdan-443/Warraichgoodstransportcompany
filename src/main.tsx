@@ -8,31 +8,47 @@ import { getAssetUrl } from './utils/assetPath';
 import './index.css';
 
 // PWA Service Worker Registration
-// Registers sw.js relative to the app base path so offline caching works
-// both at the root domain and under the GitHub Pages sub-path.
+// Only register in production builds so the dev server's Vite dep bundles
+// are never cached across restarts (which causes duplicate React instances).
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    const swUrl = new URL(getAssetUrl('sw.js'), window.location.origin);
-    const scope = new URL('./', swUrl).pathname;
+  if (import.meta.env.PROD) {
+    window.addEventListener('load', () => {
+      const swUrl = new URL(getAssetUrl('sw.js'), window.location.origin);
+      const scope = new URL('./', swUrl).pathname;
 
-    navigator.serviceWorker
-      .register(swUrl.href, { scope })
-      .then((registration) => {
-        registration.onupdatefound = () => {
-          const installingWorker = registration.installing;
-          if (!installingWorker) return;
-          installingWorker.onstatechange = () => {
-            if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              // New version cached; activate on next load to avoid mid-session changes.
-              installingWorker.postMessage({ type: 'SKIP_WAITING' });
-            }
+      navigator.serviceWorker
+        .register(swUrl.href, { scope })
+        .then((registration) => {
+          registration.onupdatefound = () => {
+            const installingWorker = registration.installing;
+            if (!installingWorker) return;
+            installingWorker.onstatechange = () => {
+              if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                installingWorker.postMessage({ type: 'SKIP_WAITING' });
+              }
+            };
           };
-        };
-      })
-      .catch((err) => {
-        console.warn('SW registration failed:', err);
+        })
+        .catch((err) => {
+          console.warn('SW registration failed:', err);
+        });
+    });
+  } else {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      registrations.forEach((registration) => {
+        void registration.unregister();
       });
-  });
+    });
+    if ('caches' in window) {
+      caches.keys().then((keys) => {
+        keys
+          .filter((key) => key.startsWith('warraichgoods-'))
+          .forEach((key) => {
+            void caches.delete(key);
+          });
+      });
+    }
+  }
 }
 
 const rootElement = document.getElementById('root')!;

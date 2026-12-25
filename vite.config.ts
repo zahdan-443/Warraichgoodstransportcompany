@@ -8,6 +8,7 @@ export default defineConfig(({ command }) => {
     base: command === 'build' ? './' : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
+      dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
@@ -33,6 +34,8 @@ export default defineConfig(({ command }) => {
       },
     },
     server: {
+      // Allow AI Studio preview and reverse-proxy hostnames (prevents Vite 6 host-check 403).
+      allowedHosts: true,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

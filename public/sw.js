@@ -4,7 +4,7 @@
 // This list is filled at build time by scripts/prerender.tsx.
 // Paths are relative to the service worker scope (works at / and /Warraichgoodstransportcompany/).
 const PRECACHE_MANIFEST = ['index.html', 'favicon.ico', 'images/logo-nav.webp'];
-const CACHE_NAME = 'warraichgoods-shell-v2';
+const CACHE_NAME = 'warraichgoods-shell-v3';
 const BASE = new URL('./', self.location.href).pathname;
 const resolveUrl = (p) => `${BASE}${String(p).replace(/^\/+/, '')}`;
 const SHELL_FALLBACK = resolveUrl('index.html');
@@ -44,6 +44,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  if (
+    url.pathname.startsWith('/node_modules/') ||
+    url.pathname.startsWith('/@vite/') ||
+    url.pathname.startsWith('/@fs/') ||
+    url.pathname.startsWith('/@react-refresh') ||
+    url.pathname.startsWith('/src/')
+  ) {
+    return;
+  }
   // Do not cache Firebase/Firestore traffic.
   if (url.hostname.includes('firebase') || url.hostname.includes('googleapis')) return;
 
