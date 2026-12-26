@@ -12,6 +12,26 @@ export const GOOGLE_MAPS_URL =
 export const FOUNDED_YEAR = 2008;
 export const YEARS_IN_SERVICE = 18;
 
+// Canonical Samundri head-office coordinates & 50 km primary dispatch radius (single source of truth)
+export const SAMUNDRI_GEO_CENTER = {
+  latitude: 31.0638,
+  longitude: 72.9522,
+} as const;
+
+export const SAMUNDRI_SERVICE_RADIUS_METERS = 50000;
+
+export const SAMUNDRI_50KM_CITY_IDS: string[] = [
+  'samundri',
+  'dijkot',
+  'mureed-wala',
+  'khiderwala',
+  'rajana',
+  'mamun-kanjan',
+  'kanjwani',
+  'gojra',
+  'tandlianwala',
+];
+
 export const COMPANY_INFO = {
   nameUrdu: 'وڑائچ گڈز ٹرانسپورٹ کمپنی',
   nameEnglish: 'Warraich Goods Transport Company',

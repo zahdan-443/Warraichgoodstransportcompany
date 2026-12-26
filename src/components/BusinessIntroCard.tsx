@@ -116,7 +116,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                     </div>
                   ) : (
                     <div className="font-sans">
-                      <SubHeadingTag className="text-lg sm:text-xl lg:text-2xl font-black text-slate-950 uppercase tracking-tight leading-none">
+                      <SubHeadingTag className="text-lg sm:text-xl lg:text-2xl font-black text-slate-950 uppercase tracking-tight leading-tight">
                         {COMPANY_INFO.nameEnglish}
                       </SubHeadingTag>
                       <p className="text-xs text-slate-600 mt-1">

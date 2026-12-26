@@ -284,7 +284,7 @@ export const RouteTruckTrack: React.FC<RouteTruckTrackProps> = ({
       <div className="flex items-center gap-1.5 min-w-0 flex-shrink-0 max-w-[34%]">
         <span className="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0" aria-hidden="true" />
         <span
-          className={`text-[11px] sm:text-xs font-bold truncate ${
+          className={`text-[11px] sm:text-xs font-bold leading-snug py-0.5 truncate ${
             compact ? 'text-slate-900' : 'text-white'
           } ${isRtl ? 'font-urdu' : 'font-sans'}`}
         >
@@ -318,7 +318,7 @@ export const RouteTruckTrack: React.FC<RouteTruckTrackProps> = ({
       {/* Destination Node */}
       <div className="flex items-center gap-1.5 min-w-0 flex-shrink-0 max-w-[34%] justify-end">
         <span
-          className={`text-[11px] sm:text-xs font-bold truncate ${
+          className={`text-[11px] sm:text-xs font-bold leading-snug py-0.5 truncate ${
             compact ? 'text-slate-900' : 'text-white'
           } ${isRtl ? 'font-urdu' : 'font-sans'}`}
         >

@@ -5,6 +5,9 @@ import {
   GOOGLE_REVIEW_URL,
   MASTER_CITIES,
   OFFICIAL_SAME_AS_URLS,
+  SAMUNDRI_50KM_CITY_IDS,
+  SAMUNDRI_GEO_CENTER,
+  SAMUNDRI_SERVICE_RADIUS_METERS,
 } from './companyData';
 import { CORRIDOR_BY_PATH } from './corridorsData';
 import { FLEET_FAQS, MAIN_FAQS } from './faqData';
@@ -155,7 +158,25 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     availableLanguage: ['Urdu', 'Punjabi', 'English'],
   };
 
+  const samundriGeoCircle = {
+    '@type': 'GeoCircle',
+    name: '50 km Primary Dispatch Radius Around Samundri',
+    geoMidpoint: {
+      '@type': 'GeoCoordinates',
+      latitude: SAMUNDRI_GEO_CENTER.latitude,
+      longitude: SAMUNDRI_GEO_CENTER.longitude,
+    },
+    geoRadius: SAMUNDRI_SERVICE_RADIUS_METERS,
+  };
+
+  const samundri50KmCities = SAMUNDRI_50KM_CITY_IDS.map((id) =>
+    MASTER_CITIES.find((c) => c.id === id)
+  )
+    .filter((c): c is NonNullable<typeof c> => Boolean(c))
+    .map((c) => ({ '@type': 'City', name: c.nameEnglish }));
+
   const areaServed = [
+    samundriGeoCircle,
     { '@type': 'AdministrativeArea', name: 'Tehsil Samundri, District Faisalabad' },
     { '@type': 'City', name: 'Samundri' },
     { '@type': 'City', name: 'Faisalabad' },
@@ -396,17 +417,10 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
             image: `${BASE_SITE_URL}/images/corporate-factory-dispatch.webp`,
             provider: { '@id': businessId },
             areaServed: [
-              'Samundri',
-              'Dijkot',
-              'Mureed Wala',
-              'Khiderwala',
-              'Rajana',
-              'Mamun Kanjan',
-              'Kanjwani',
-              'Gojra',
-              'Tandlianwala',
-              'Faisalabad',
-              'Pakistan',
+              samundriGeoCircle,
+              ...samundri50KmCities,
+              { '@type': 'City', name: 'Faisalabad' },
+              { '@type': 'Country', name: 'Pakistan' },
             ],
             availableChannel: {
               '@type': 'ServiceChannel',

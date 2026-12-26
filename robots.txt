@@ -52,6 +52,17 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# Yandex Search
+User-agent: Yandex
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+# DuckDuckGo Search
+User-agent: DuckDuckBot
+Allow: /
+
 # Apple Intelligence & Siri
 User-agent: Applebot
 Allow: /

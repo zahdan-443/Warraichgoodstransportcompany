@@ -57,7 +57,7 @@ export const WhyUsSection: React.FC = () => {
             {isUrdu ? 'ہماری بنیادی ضمانتیں' : 'Our Guarantees'}
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#d9a441]" />
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 font-urdu tracking-tight">
+          <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
             {isUrdu ? 'کارپوریٹ سطح کا اعتماد اور شفافیت' : 'Why Traders & Families Across Pakistan Choose Warraich Goods'}
           </h2>
           <p className={`mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
@@ -85,7 +85,7 @@ export const WhyUsSection: React.FC = () => {
                 <div className="relative z-10 flex h-full min-h-[300px] flex-col justify-end p-5 sm:p-6">
                   <div className="pt-24 space-y-2.5">
                     <h3 className={`text-base sm:text-lg font-black text-white group-hover:text-[#f3d38a] transition-colors drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{title}</h3>
-                    <p className={`text-xs sm:text-sm text-slate-100/95 leading-relaxed line-clamp-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{desc}</p>
+                    <p className={`text-xs sm:text-sm text-slate-100/95 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{desc}</p>
                     <div className="pt-3 border-t border-white/15">
                       <Link to={item.to} className={`inline-flex items-center gap-1.5 text-xs font-bold text-[#f3d38a] hover:text-amber-200 transition-all ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                         <span>{isUrdu ? 'مزید جانیں' : 'Learn more'}</span>

@@ -1028,14 +1028,18 @@ a, button { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 }
 .vehicle-360-hint-inner {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  column-gap: 0.4rem;
+  row-gap: 0.15rem;
+  max-width: 100%;
   padding: 0.35rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 0.75rem;
   font-size: 10px;
   font-weight: 700;
+  line-height: 1.3;
   color: rgba(255,255,255,0.95);
-  background: rgba(2,6,23,0.45);
+  background: rgba(2,6,23,0.55);
   border: 1px solid rgba(255,255,255,0.12);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);

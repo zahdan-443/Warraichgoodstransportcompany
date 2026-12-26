@@ -304,6 +304,16 @@ export const Footer: React.FC = () => {
                 ? `${COMPANY_INFO.addressUrdu} · دفتری اوقات: ${COMPANY_INFO.officeHoursUrdu} (واٹس ایپ 24/7) · فون: ${COMPANY_INFO.phone1}`
                 : `${COMPANY_INFO.addressEnglish} · Office Hours: ${COMPANY_INFO.officeHoursEnglish} (WhatsApp 24/7) · Tel: ${COMPANY_INFO.phone1}`}
             </p>
+            <p className="text-[11px] text-slate-300">
+              <Link
+                to="/service-areas/#samundri-50km-radius"
+                className="text-amber-300 hover:text-amber-200 underline-offset-4 hover:underline transition-colors"
+              >
+                {isUrdu
+                  ? 'بنیادی ڈسپیچ دائرہ: سمندری (31.0638° N, 72.9522° E) کے گرد 50 کلومیٹر — ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ و تاندلیانوالہ'
+                  : 'Primary Dispatch Area: 50 km radius of Samundri (31.0638° N, 72.9522° E) — Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra & Tandlianwala'}
+              </Link>
+            </p>
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 pt-0.5 text-[11px]">
               <Link to="/privacy-policy/" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
                 {isUrdu ? 'پرائیویسی پالیسی' : 'Privacy Policy'}

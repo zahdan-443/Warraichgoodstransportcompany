@@ -80,7 +80,7 @@ export const HeroSection: React.FC = () => {
           <div className="absolute top-0 left-[12%] h-24 w-px bg-gradient-to-b from-[#d9a441]/70 to-transparent hidden lg:block" />
         </div>
 
-        <div ref={contentLayerRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20">
+        <div ref={contentLayerRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20 sm:pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
             {/* Left: cinematic copy */}
             <div className="lg:col-span-7 xl:col-span-7">
@@ -93,16 +93,16 @@ export const HeroSection: React.FC = () => {
 
               <div className="hero-stagger-1">
                 {isUrdu ? (
-                  <h1 className="font-urdu text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.08] tracking-tight text-white">
+                  <h1 className="font-urdu text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.52] sm:leading-[1.48] tracking-normal text-white">
                     <span className="block">پورے پاکستان میں</span>
-                    <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-[#f6dea0] via-[#d9a441] to-amber-300 bg-clip-text text-transparent">
+                    <span className="block mt-1 sm:mt-2 pb-2 bg-gradient-to-r from-[#f6dea0] via-[#d9a441] to-amber-300 bg-clip-text text-transparent">
                       بھاری بھر کم مال کی منتقلی۔
                     </span>
                   </h1>
                 ) : (
-                  <h1 className="font-sans text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-black leading-[0.95] tracking-tight text-white">
+                  <h1 className="font-sans text-4xl xs:text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.06] sm:leading-[1.04] tracking-tight text-white">
                     <span className="block">Nationwide</span>
-                    <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-[#f6dea0] via-[#d9a441] to-amber-300 bg-clip-text text-transparent">
+                    <span className="block mt-1 sm:mt-2 pb-1 bg-gradient-to-r from-[#f6dea0] via-[#d9a441] to-amber-300 bg-clip-text text-transparent">
                       Freight.
                     </span>
                     <span className="block mt-1 sm:mt-2 text-white/95">Done Right.</span>
@@ -247,8 +247,8 @@ export const HeroSection: React.FC = () => {
 
         {/* Bottom cinematic city ticker */}
         <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-black/25 backdrop-blur-sm">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 overflow-hidden">
-            <div className="flex items-center gap-6 whitespace-nowrap animate-[marquee-scroll_28s_linear_infinite] motion-paused" style={{width:'max-content'}}>
+          <div className="marquee-container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 overflow-hidden">
+            <div className="marquee-track flex items-center gap-6 whitespace-nowrap">
               {[...Array(2)].map((_, dup) => (
                 <div key={dup} className="flex items-center gap-6">
                   {(isUrdu ? ['سمندری','فیصل آباد','لاہور','کراچی','اسلام آباد','راولپنڈی','ملتان','پشاور','کوئٹہ','سیالکوٹ','گوجرانوالہ','بہاولپور'] : ['SAMUNDRI','FAISALABAD','LAHORE','KARACHI','ISLAMABAD','RAWALPINDI','MULTAN','PESHAWAR','QUETTA','SIALKOT','GUJRANWALA','BAHAWALPUR']).map((city) => (

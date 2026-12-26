@@ -6,17 +6,12 @@ import {
   Globe,
   Menu,
   X,
-  Bell,
-  Calendar,
-  Settings,
-  Sunrise,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { MOTION_CONFIG } from '../config/motionConfig';
 import { preloadRouteForLocation } from '../routes';
-import { requestNotificationPermission } from '../lib/notificationService';
 
 interface NavbarProps {
   onOpenBookingModal?: () => void;
@@ -132,7 +127,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'آن لائن کرایہ و بکنگ', to: '/booking/' },
     { label: 'عام سوالات و جائزے', to: '/faq/' },
     { label: 'کاروباری تعارف و کوائف', to: '/about/' },
-    { label: 'تنبہ دہی', to: '/', action: 'manage-reminders' },
   ] : [
     { label: 'Home', to: '/' },
     { label: 'Commercial Fleet', to: '/fleet/' },
@@ -140,7 +134,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Rate Calculator & Booking', to: '/booking/' },
     { label: 'FAQs & Reviews', to: '/faq/' },
     { label: 'Business Profile & Credentials', to: '/about/' },
-    { label: 'Reminders', to: '/', action: 'manage-reminders' },
   ];
 
   const normalizeRoute = (p: string) => p.replace(/\/+$/, '') || '/';
@@ -150,18 +143,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     const target = normalizeRoute(to);
     if (target === '/') return current === '/';
     return current === target || current.startsWith(`${target}/`);
-  };
-
-  const handleNavAction = (action: string) => {
-    if (action === 'manage-reminders') {
-      void requestNotificationPermission().then((perm) => {
-        if (perm === 'granted') {
-          window.alert(isUrdu ? 'نوٹیفکیشن اجازت فعال ہے۔' : 'Notification permission is enabled.');
-        } else {
-          window.alert(isUrdu ? 'نوٹیفکیشن اجازت فعال نہیں ہے۔' : 'Notification permission is not enabled.');
-        }
-      });
-    }
   };
 
   return (
@@ -189,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       )}
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className={`flex items-center justify-between gap-2 transition-[height] duration-200 ${scrolled && MOTION_CONFIG.navbarScrollAndUnderline ? 'h-12 sm:h-14' : 'h-14 sm:h-16'}`}>
+        <div className={`flex items-center justify-between gap-2 py-1 transition-[min-height] duration-200 ${scrolled && MOTION_CONFIG.navbarScrollAndUnderline ? 'min-h-[52px] sm:min-h-[56px]' : 'min-h-[56px] sm:min-h-[64px]'}`}>
           
           {/* Left: Brand Logo & Single-Line Business Name */}
           <Link 
@@ -221,10 +202,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="min-w-0 flex flex-col justify-center">
               {isUrdu ? (
                 <>
-                  <span className="text-base sm:text-xl font-bold font-urdu text-slate-950 leading-normal">
+                  <span className="text-base sm:text-xl font-bold font-urdu text-slate-950 leading-snug">
                     وڑائچ گڈز
                   </span>
-                  <span className="text-[11px] sm:text-xs font-semibold font-urdu text-amber-700 leading-normal">
+                  <span className="text-[11px] sm:text-xs font-semibold font-urdu text-amber-700 leading-snug">
                     ٹرانسپورٹ کمپنی
                   </span>
                 </>
@@ -233,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="text-sm sm:text-base lg:text-lg font-black font-sans uppercase tracking-tight text-slate-950 leading-tight">
                     Warraich Goods
                   </span>
-                  <span className="text-[10px] sm:text-xs font-bold font-sans uppercase tracking-[0.14em] text-[#a16207] leading-none mt-0.5">
+                  <span className="text-[10px] sm:text-xs font-bold font-sans uppercase tracking-[0.14em] text-[#a16207] leading-tight mt-0.5">
                     Transport Company
                   </span>
                 </>
@@ -255,7 +236,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     data-nav-active={active ? 'true' : undefined}
                     onMouseEnter={() => void preloadRouteForLocation(link.to)}
                     onFocus={() => void preloadRouteForLocation(link.to)}
-                    className={`px-2.5 xl:px-3 py-2 rounded-lg text-xs lg:text-[13px] xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
+                    className={`px-2 xl:px-3 py-2 rounded-lg text-xs lg:text-[13px] xl:text-sm font-semibold transition-all duration-200 ${isUrdu ? 'font-urdu' : 'font-sans'} whitespace-nowrap ${
                       active 
                         ? 'text-slate-950 bg-amber-50 font-bold shadow-[inset_0_0_0_1px_rgba(217,164,65,0.25)]' 
                         : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80'
@@ -367,25 +348,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Navigation Links */}
             <div className="space-y-1 mb-4">
               {allNavLinks.map((link, idx) => {
-                const active = !link.action && isActive(link.to);
-                const itemKey = link.action ? `${link.to}-${link.action}` : link.to;
-                // Handle navigation actions (like reminders)
-                if (link.action === 'manage-reminders') {
-                  return (
-                    <a
-                      key={itemKey}
-                      href="#"
-                      onClick={(e) => { e.preventDefault(); handleNavAction(link.action || ''); handleClose(); }}
-                      style={MOTION_CONFIG.navbarScrollAndUnderline ? { animationDelay: `${idx * 35}ms` } : undefined}
-                      className={`${MOTION_CONFIG.navbarScrollAndUnderline ? 'mobile-item-stagger ' : ''}flex items-center min-h-[44px] px-3.5 py-2.5 rounded-lg text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} font-semibold transition-colors text-slate-800 hover:text-blue-600 hover:bg-slate-50`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                }
+                const active = isActive(link.to);
                 return (
                   <Link
-                    key={itemKey}
+                    key={link.to}
                     to={link.to}
                     onClick={handleClose}
                     onTouchStart={() => void preloadRouteForLocation(link.to)}
@@ -413,16 +379,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span>{isUrdu ? 'ڈرائیور ویب پورٹل' : 'Driver Web Portal'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              {/* Reminders management from mobile drawer */}
-              <a
-                href="#"
-                onClick={(e) => { e.preventDefault(); handleNavAction('manage-reminders'); handleClose(); }}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-semibold py-2.5 rounded-lg text-center text-xs transition"
-                aria-label="Manage Reminders"
-              >
-                <Calendar className="w-3.5 h-3.5" />
-                <span>{isUrdu ? 'تنبہ دہی' : 'Reminders'}</span>
               </a>
             </div>
           </div>

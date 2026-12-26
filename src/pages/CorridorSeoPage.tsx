@@ -241,14 +241,14 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                 <div className="bg-slate-900 border-t border-slate-800 p-4 flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p
-                      className={`text-xs font-bold text-amber-400 truncate ${
+                      className={`text-xs font-bold text-amber-400 leading-snug break-words ${
                         isUrdu ? 'font-urdu' : 'font-sans'
                       }`}
                     >
                       {isUrdu ? COMPANY_INFO.nameUrdu : COMPANY_INFO.nameEnglish}
                     </p>
                     <p
-                      className={`text-xs text-slate-300 truncate mt-0.5 ${
+                      className={`text-xs text-slate-300 leading-snug break-words mt-0.5 ${
                         isUrdu ? 'font-urdu' : 'font-sans'
                       }`}
                     >

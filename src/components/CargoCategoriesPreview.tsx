@@ -57,7 +57,7 @@ export const CargoCategoriesPreview: React.FC = () => {
             {isUrdu ? 'کارگو کی اقسام' : 'Cargo Specializations'}
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#d9a441]" />
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 font-urdu tracking-tight">
+          <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
             {isUrdu ? 'ہر شعبے کے مال کی محفوظ لوڈنگ' : 'Industrial & Agricultural Cargo We Haul Daily'}
           </h2>
           <p className={`mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
@@ -86,7 +86,7 @@ export const CargoCategoriesPreview: React.FC = () => {
                   <div className="pt-24 space-y-2.5">
                     <span className="inline-flex rounded-full border border-emerald-300/20 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-200 backdrop-blur-sm">{isUrdu ? 'محفوظ ٹرانسپورٹ' : 'Handled with care'}</span>
                     <h3 className={`text-base sm:text-lg font-black text-white group-hover:text-emerald-200 transition-colors drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{title}</h3>
-                    <p className={`text-xs sm:text-sm text-slate-100/95 leading-relaxed line-clamp-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{desc}</p>
+                    <p className={`text-xs sm:text-sm text-slate-100/95 leading-relaxed drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{desc}</p>
                     <div className="pt-3 border-t border-white/15">
                       <Link to={cat.to} className={`inline-flex items-center gap-1.5 text-xs font-bold text-[#f3d38a] hover:text-amber-200 transition-all ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                         <span>{isUrdu ? 'مزید دیکھیں' : 'Learn more'}</span>
@@ -105,7 +105,7 @@ export const CargoCategoriesPreview: React.FC = () => {
         <div data-reveal="" className="mt-8 text-center">
           <Link
             to="/fleet/#cargo"
-            className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm transition-colors shadow-xs font-urdu"
+            className={`btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm transition-colors shadow-xs ${isUrdu ? 'font-urdu' : 'font-sans'}`}
           >
             <span>{isUrdu ? 'تمام کارگو کی اقسام اور تفصیلات دیکھیں' : 'View all cargo categories'}</span>
             <ArrowRight className={`btn-arrow-icon w-4 h-4 flex-shrink-0 ${isUrdu ? 'rotate-180' : ''}`} />

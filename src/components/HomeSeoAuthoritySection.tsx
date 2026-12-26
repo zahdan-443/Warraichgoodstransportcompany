@@ -31,8 +31,8 @@ export const HomeSeoAuthoritySection: React.FC = () => {
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             {isUrdu
-              ? 'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے ضلع فیصل آباد اور پاکستان کے 42 سے زائد شہروں کے لیے براہِ راست کمرشل گاڑیاں اور گھریلو شفٹنگ کی سہولت فراہم کی جاتی ہے۔'
-              : 'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated single-party trucks across District Faisalabad and 42+ cities nationwide.'}
+              ? 'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری کے گرد 50 کلومیٹر کے بنیادی دائرے (ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ و تاندلیانوالہ) سمیت ضلع فیصل آباد اور پاکستان کے 42 سے زائد شہروں کے لیے براہِ راست کمرشل گاڑیاں اور گھریلو شفٹنگ کی سہولت فراہم کی جاتی ہے۔'
+              : 'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 (31.0638° N, 72.9522° E), Warraich Goods Transport Company dispatches dedicated single-party trucks across a primary 50 km radius around Samundri — Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Tandlianwala — as well as District Faisalabad and 42+ cities nationwide.'}
           </p>
         </div>
 
@@ -99,6 +99,14 @@ export const HomeSeoAuthoritySection: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <Link
+                to="/service-areas/#samundri-50km-radius"
+                className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-600 whitespace-nowrap shrink-0 ${
+                  isUrdu ? 'font-urdu' : 'font-sans'
+                }`}
+              >
+                <span>{isUrdu ? '50 کلومیٹر سمندری دائرہ' : '50 km Samundri radius'}</span>
+              </Link>
               <Link
                 to="/about/"
                 className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-700 hover:text-amber-600 whitespace-nowrap shrink-0 ${

@@ -41,6 +41,9 @@
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
 
+  # Video (1 Year Caching)
+  ExpiresByType video/mp4 "access plus 1 year"
+
   # Web Fonts (1 Year Caching)
   ExpiresByType font/ttf "access plus 1 year"
   ExpiresByType font/woff "access plus 1 year"
@@ -91,7 +94,12 @@
   <FilesMatch "\.(woff|woff2|ttf|eot)$">
     Header set Cache-Control "max-age=31536000, public, immutable"
   </FilesMatch>
+  <FilesMatch "\.(mp4|webm)$">
+    Header set Cache-Control "max-age=31536000, public, immutable"
+  </FilesMatch>
 </IfModule>
+
+ErrorDocument 404 /404.html
 
 # ==============================================================================
 # Gzip / Deflate Compression

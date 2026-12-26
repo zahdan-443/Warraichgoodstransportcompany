@@ -30,7 +30,7 @@ export const FleetCardsSection: React.FC = () => {
             {isUrdu ? 'کمرشل ٹرک فلیٹ' : 'Commercial Fleet'}
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#d9a441]" />
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 font-urdu tracking-tight">
+          <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
             {isUrdu ? 'ہر لوڈ کے لیے درست ٹرک، ہر سفر کے لیے مکمل اعتماد' : 'The Right Truck for Every Load'}
           </h2>
           <p className={`mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
@@ -53,28 +53,26 @@ export const FleetCardsSection: React.FC = () => {
                     contain
                     className="absolute inset-0 z-0"
                     imageClassName=""
-                    badge={isUrdu ? '360° ویو' : '360° VIEW'}
-                    hint={isUrdu ? 'ہوور پر پاپ اپ • گھمائیں • کلک کریں' : 'Hover to pop • Drag to rotate • Click to enlarge'}
                     enlargeLabel={isUrdu ? 'بڑا دیکھنے کے لیے کلک کریں' : 'Click to enlarge'}
+                    showBadge={false}
+                    showHint={false}
                   />
-                  <div className="absolute top-3 left-3 z-10 pointer-events-none">
-                    <span className="inline-flex rounded-full border border-slate-300/70 bg-white/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-700 backdrop-blur-sm shadow-sm">
-                      {isUrdu ? 'مخصوص FTL' : 'Dedicated FTL'}
-                    </span>
-                  </div>
-                  <div className="absolute top-3 right-3 z-10 pointer-events-none">
-                    <span className="text-[11px] font-mono font-bold text-amber-900 bg-amber-50/95 px-2.5 py-1.5 rounded-lg border border-amber-200 shadow-sm">
-                      {capacity}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="relative z-10 p-5 sm:p-6 bg-white">
                   <div className="space-y-2.5">
-                    <h3 className={`text-lg sm:text-xl font-black text-slate-950 group-hover:text-amber-700 transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                      {title}
-                    </h3>
-                    <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-700 leading-snug">
+                      {isUrdu ? 'مخصوص FTL' : 'Dedicated FTL'}
+                    </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className={`text-lg sm:text-xl font-black text-slate-950 group-hover:text-amber-700 transition-colors leading-snug ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                        {title}
+                      </h3>
+                      <span className={`text-[11px] font-bold text-amber-900 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 whitespace-nowrap ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
+                        {capacity}
+                      </span>
+                    </div>
+                    <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {getSingleLineDesc(truck.id)}
                     </p>
                     <div className="pt-3 border-t border-slate-200">

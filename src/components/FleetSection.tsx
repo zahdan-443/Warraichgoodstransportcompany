@@ -90,9 +90,9 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                       contain
                       className="absolute inset-0 p-2 sm:p-3"
                       imageClassName="card-hover-zoom"
-                      badge={language === 'ur' ? '360° ویو' : '360° VIEW'}
-                      hint={language === 'ur' ? 'گھمانے کے لیے ڈریگ کریں' : 'Drag to rotate'}
                       enlargeLabel={language === 'ur' ? 'بڑا دیکھنے کے لیے کلک کریں' : 'Click to enlarge'}
+                      showBadge={false}
+                      showHint={false}
                       onError={() => handleImageError(truck.id)}
                     />
                   ) : (
@@ -107,15 +107,14 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                       </span>
                     </div>
                   )}
-
-                  <div className={`absolute top-2.5 left-2.5 z-20 bg-slate-900/90 text-white text-[11px] font-bold px-2 py-0.5 rounded ${fontClass} shadow-xs`}>
-                    {truckBadge}
-                  </div>
                 </div>
 
                 {/* Card Body */}
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
+                    <span className={`inline-flex mb-2 bg-slate-900 text-white text-[11px] font-bold px-2.5 py-0.5 rounded leading-snug ${fontClass}`}>
+                      {truckBadge}
+                    </span>
                     {/* Title & Subtitle */}
                     <h2 className={`text-lg sm:text-xl font-bold text-slate-900 ${fontClass}`}>
                       {truckName}
@@ -136,7 +135,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
                         </span>
                       </div>
 
-                      <div className="border-r border-slate-200 pr-2">
+                      <div className="border-s border-slate-200 ps-2">
                         <div className={`flex items-center gap-1.5 text-slate-600 text-xs mb-0.5 ${fontClass}`}>
                           <Ruler className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
                           <span>{tFleet.dimensionsLabel}</span>

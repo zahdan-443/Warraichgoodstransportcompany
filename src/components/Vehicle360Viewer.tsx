@@ -30,8 +30,8 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
   badge,
   hint = 'Hover to preview • Drag to rotate',
   enlargeLabel = 'Click to enlarge',
-  showBadge = true,
-  showHint = true,
+  showBadge = false,
+  showHint = false,
   onError,
 }) => {
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -249,8 +249,8 @@ export const Vehicle360Viewer: React.FC<Vehicle360ViewerProps> = ({
               <MoveHorizontal className="w-3.5 h-3.5" />
               <span>{hint}</span>
               <span className="mx-1 opacity-50">•</span>
-              <ZoomIn className="w-3.5 h-3.5" />
-              <span>Click to enlarge</span>
+              <ZoomIn className="w-3.5 h-3.5 flex-shrink-0" />
+              <span>{enlargeLabel}</span>
             </div>
             <div className="vehicle-360-angle-track" aria-hidden="true">
               <div className="vehicle-360-angle-fill" style={{ width: `${clamp(yawPct, 4, 100)}%` }} />

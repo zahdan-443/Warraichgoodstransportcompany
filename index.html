@@ -46,11 +46,12 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <!-- Primary Page Title & Meta Description (<=60 chars title) -->
     <title>Warraich Goods | Samundri &amp; Faisalabad Truck Transport</title>
-    <meta name="description" content="Reliable Goods Transport Company in Samundri &amp; Faisalabad. Book Shahzore, Mazda, Sample &amp; Bedford trucks across Pakistan. Call 0300-5370443." />
+    <meta name="description" content="Reliable Goods Transport Company in Samundri (50 km radius) &amp; Faisalabad. Shahzore, Mazda, Sample &amp; Bedford trucks across Pakistan. Call 0300-5370443." />
     <meta name="author" content="Zahdan Nasar Warraich (زاہدان نصر وڑائچ)" />
     <meta name="publisher" content="Warraich Goods Transport Company" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <link rel="canonical" href="https://warraichgoods.eu.cc/" />
     <link rel="alternate" hreflang="en" href="https://warraichgoods.eu.cc/" />
     <link rel="alternate" hreflang="x-default" href="https://warraichgoods.eu.cc/" />
@@ -72,7 +73,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://warraichgoods.eu.cc/" />
     <meta property="og:title" content="Warraich Goods | Samundri &amp; Faisalabad Truck Transport" />
-    <meta property="og:description" content="Reliable Goods Transport Company in Samundri &amp; Faisalabad. Book Shahzore, Mazda, Sample &amp; Bedford trucks across Pakistan. Call 0300-5370443." />
+    <meta property="og:description" content="Reliable Goods Transport Company in Samundri (50 km radius) &amp; Faisalabad. Shahzore, Mazda, Sample &amp; Bedford trucks across Pakistan. Call 0300-5370443." />
     <meta property="og:image" content="https://warraichgoods.eu.cc/images/hero-highway-background.webp" />
     <meta property="og:image:secure_url" content="https://warraichgoods.eu.cc/images/hero-highway-background.webp" />
     <meta property="og:image:type" content="image/webp" />
@@ -90,7 +91,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://warraichgoods.eu.cc/" />
     <meta name="twitter:title" content="Warraich Goods | Samundri &amp; Faisalabad Truck Transport" />
-    <meta name="twitter:description" content="Reliable Goods Transport Company in Samundri &amp; Faisalabad. Book Shahzore, Mazda, Sample &amp; Bedford trucks across Pakistan. Call 0300-5370443." />
+    <meta name="twitter:description" content="Reliable Goods Transport Company in Samundri (50 km radius) &amp; Faisalabad. Shahzore, Mazda, Sample &amp; Bedford trucks across Pakistan. Call 0300-5370443." />
     <meta name="twitter:image" content="https://warraichgoods.eu.cc/images/hero-highway-background.webp" />
     <meta name="twitter:image:alt" content="Warraich Goods Transport commercial trucks on Pakistan highways" />
 
@@ -100,6 +101,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <meta name="theme-color" content="#0b1220" />
+
+    <!-- Hero Poster Preload (Home LCP; stripped on subfolder routes during prerender) -->
+    <link rel="preload" as="image" href="./videos/hero-poster.jpg" fetchpriority="high" />
 
     <!-- Fonts & CDN Preconnect (Non-Render-Blocking for Fast FCP/LCP) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -227,6 +231,30 @@
             "areaServed": "PK",
             "availableLanguage": ["Urdu", "Punjabi", "English"]
           },
+          "areaServed": [
+            {
+              "@type": "GeoCircle",
+              "name": "50 km Primary Dispatch Radius Around Samundri",
+              "geoMidpoint": {
+                "@type": "GeoCoordinates",
+                "latitude": 31.0638,
+                "longitude": 72.9522
+              },
+              "geoRadius": 50000
+            },
+            { "@type": "AdministrativeArea", "name": "Tehsil Samundri, District Faisalabad" },
+            { "@type": "City", "name": "Samundri" },
+            { "@type": "City", "name": "Dijkot" },
+            { "@type": "City", "name": "Mureed Wala" },
+            { "@type": "City", "name": "Khiderwala" },
+            { "@type": "City", "name": "Rajana" },
+            { "@type": "City", "name": "Mamun Kanjan" },
+            { "@type": "City", "name": "Kanjwani" },
+            { "@type": "City", "name": "Gojra" },
+            { "@type": "City", "name": "Tandlianwala" },
+            { "@type": "City", "name": "Faisalabad" },
+            { "@type": "Country", "name": "Pakistan" }
+          ],
           "knowsAbout": [
             "Goods Transport in Samundri",
             "Commercial Trucking in Samundri & District Faisalabad",
@@ -378,6 +406,16 @@
             }
           ],
           "areaServed": [
+            {
+              "@type": "GeoCircle",
+              "name": "50 km Primary Dispatch Radius Around Samundri",
+              "geoMidpoint": {
+                "@type": "GeoCoordinates",
+                "latitude": 31.0638,
+                "longitude": 72.9522
+              },
+              "geoRadius": 50000
+            },
             { "@type": "AdministrativeArea", "name": "Tehsil Samundri, District Faisalabad" },
             { "@type": "City", "name": "Samundri" },
             { "@type": "City", "name": "Dijkot" },
@@ -450,7 +488,29 @@
                   "url": "https://warraichgoods.eu.cc/goods-transport-faisalabad-samundri/",
                   "image": "https://warraichgoods.eu.cc/images/corporate-factory-dispatch.webp",
                   "provider": { "@id": "https://warraichgoods.eu.cc/#business" },
-                  "areaServed": ["Samundri", "Dijkot", "Mureed Wala", "Khiderwala", "Rajana", "Mamun Kanjan", "Kanjwani", "Gojra", "Tandlianwala", "Faisalabad", "Pakistan"],
+                  "areaServed": [
+                    {
+                      "@type": "GeoCircle",
+                      "name": "50 km Primary Dispatch Radius Around Samundri",
+                      "geoMidpoint": {
+                        "@type": "GeoCoordinates",
+                        "latitude": 31.0638,
+                        "longitude": 72.9522
+                      },
+                      "geoRadius": 50000
+                    },
+                    { "@type": "City", "name": "Samundri" },
+                    { "@type": "City", "name": "Dijkot" },
+                    { "@type": "City", "name": "Mureed Wala" },
+                    { "@type": "City", "name": "Khiderwala" },
+                    { "@type": "City", "name": "Rajana" },
+                    { "@type": "City", "name": "Mamun Kanjan" },
+                    { "@type": "City", "name": "Kanjwani" },
+                    { "@type": "City", "name": "Gojra" },
+                    { "@type": "City", "name": "Tandlianwala" },
+                    { "@type": "City", "name": "Faisalabad" },
+                    { "@type": "Country", "name": "Pakistan" }
+                  ],
                   "availableChannel": {
                     "@type": "ServiceChannel",
                     "serviceUrl": "https://warraichgoods.eu.cc/booking/",
@@ -674,7 +734,7 @@
           "@id": "https://warraichgoods.eu.cc/#webpage",
           "url": "https://warraichgoods.eu.cc/",
           "name": "Warraich Goods | Samundri & Faisalabad Truck Transport",
-          "description": "Reliable Goods Transport Company in Samundri & Faisalabad. Book Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.",
+          "description": "Reliable Goods Transport Company in Samundri (50 km radius) & Faisalabad. Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.",
           "inLanguage": "en",
           "primaryImageOfPage": {
             "@type": "ImageObject",

@@ -220,7 +220,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
     <section data-reveal="fade-up" id="booking" className="relative bg-[#0b1220] text-slate-900 overflow-hidden">
       <div className="relative min-h-[280px] sm:min-h-[340px]">
         <div className="absolute inset-0 overflow-hidden">
-          <img src={getAssetUrl('videos/hero-poster.jpg')} alt={isUrdu ? 'وڑائچ گڈز ٹرانسپورٹ بکنگ و کرایہ' : 'Warraich Goods Transport highway freight booking backdrop'} className="absolute inset-0 h-full w-full object-cover" loading="eager" />
+          <img src={getAssetUrl('videos/hero-poster.jpg')} alt={isUrdu ? 'وڑائچ گڈز ٹرانسپورٹ بکنگ و کرایہ' : 'Warraich Goods Transport highway freight booking backdrop'} width={1280} height={720} decoding="async" className="absolute inset-0 h-full w-full object-cover" loading="eager" />
           <video className="absolute inset-0 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster={getAssetUrl('videos/hero-poster.jpg')} aria-hidden="true">
             <source src={getAssetUrl('videos/hero-logistics.mp4')} type="video/mp4" />
           </video>
@@ -273,7 +273,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                   <button key={s.key} type="button" onClick={() => { if (i < step) { setDirection('back'); setStep(i); setFormErrors({}); } }}
                     className={`flex items-center gap-1.5 min-w-0 text-left ${i < step ? 'cursor-pointer' : 'cursor-default'}`} aria-current={active ? 'step' : undefined}>
                     <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold border transition-all ${done ? 'bg-emerald-500 border-emerald-500 text-white' : active ? 'bg-[#d9a441] border-[#d9a441] text-slate-950' : 'bg-white border-slate-300 text-slate-400'}`}>{done ? <Check className="w-3.5 h-3.5" /> : i + 1}</span>
-                    <span className={`hidden sm:block truncate text-[11px] font-semibold ${active ? 'text-slate-900' : done ? 'text-emerald-700' : 'text-slate-400'} ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{s.label}</span>
+                    <span className={`hidden sm:block leading-snug text-[11px] font-semibold ${active ? 'text-slate-900' : done ? 'text-emerald-700' : 'text-slate-400'} ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{s.label}</span>
                   </button>
                 );
               })}

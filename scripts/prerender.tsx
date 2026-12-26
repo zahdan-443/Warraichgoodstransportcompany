@@ -91,11 +91,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'index.html',
     title: 'Warraich Goods | Samundri & Faisalabad Truck Transport',
     description:
-      'Reliable Goods Transport Company in Samundri & Faisalabad. Book Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
+      'Reliable Goods Transport Company in Samundri (50 km radius) & Faisalabad. Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
     canonicalUrl: `${BASE_SITE_URL}/`,
     ogTitle: 'Warraich Goods | Samundri & Faisalabad Truck Transport',
     ogDescription:
-      'Reliable Goods Transport Company in Samundri & Faisalabad. Book Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
+      'Reliable Goods Transport Company in Samundri (50 km radius) & Faisalabad. Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 1120,
@@ -176,11 +176,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'service-areas/index.html',
     title: 'Service Areas Across Pakistan | Warraich Goods',
     description:
-      'Warraich Goods books trucks from Samundri, District Faisalabad to 42+ cities across Punjab and Pakistan, plus backhaul loads to Samundri.',
+      'Primary 50 km dispatch radius around Samundri plus dedicated FTL trucks to 42+ cities across Punjab and Pakistan, with return backhaul loads.',
     canonicalUrl: `${BASE_SITE_URL}/service-areas/`,
     ogTitle: 'Service Areas Across Pakistan | Warraich Goods',
     ogDescription:
-      'Warraich Goods books trucks from Samundri, District Faisalabad to 42+ cities across Punjab and Pakistan, plus backhaul loads to Samundri.',
+      'Primary 50 km dispatch radius around Samundri plus dedicated FTL trucks to 42+ cities across Punjab and Pakistan, with return backhaul loads.',
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 1120,
@@ -344,8 +344,9 @@ async function prerender() {
     throw new Error(`dist/index.html not found at ${templatePath}. Please run vite build first.`);
   }
 
-  // Load the built template HTML and inline compiled CSS to eliminate render-blocking stylesheet requests
-  let templateHtml = fs.readFileSync(templatePath, 'utf-8');
+  // Load the built template HTML and keep the fingerprinted external stylesheet cached across routes
+  // (reduces each prerendered HTML page by ~127 KB while normalizing font URLs inside the emitted CSS).
+  const templateHtml = fs.readFileSync(templatePath, 'utf-8');
   const stylesheetMatch = templateHtml.match(
     /<link\s+rel=["']stylesheet["'][^>]*href=["'](\.\/assets\/[^"']+\.css)["'][^>]*>/i
   );
@@ -353,10 +354,10 @@ async function prerender() {
     const cssRelPath = stylesheetMatch[1].replace(/^\.\//, '');
     const cssAbsPath = path.join(distDir, cssRelPath);
     if (fs.existsSync(cssAbsPath)) {
-      const cssContent = fs
+      const normalizedCss = fs
         .readFileSync(cssAbsPath, 'utf-8')
         .replace(/url\(\s*(['"]?)(?:\.\.\/|\.\/)fonts\//g, 'url($1/fonts/');
-      templateHtml = templateHtml.replace(stylesheetMatch[0], `<style>${cssContent}</style>`);
+      fs.writeFileSync(cssAbsPath, normalizedCss, 'utf-8');
     }
   }
 
@@ -505,9 +506,9 @@ async function prerender() {
       `<script id="structured-data-jsonld" type="application/ld+json">\n    ${JSON.stringify(schemaObj, null, 2)}\n    </script>`
     );
 
-    // 8. Fix relative paths for subfolder routes (dist/*/index.html needs ../) and omit Home-only hero preload
+    // 8. Fix relative paths for subfolder routes (dist/*/index.html needs ../) and omit Home-only manual hero preload
     if (isSubfolder) {
-      pageHtml = pageHtml.replace(/<link\s+rel=["']preload["']\s+as=["']image["'][^>]*>/i, '');
+      pageHtml = pageHtml.replace(/<link\s+rel=["']preload["']\s+as=["']image["']\s+href=["']\.\/videos\/hero-poster\.jpg["']\s+fetchpriority=["']high["']\s*\/?>\s*/i, '');
       pageHtml = pageHtml.replace(/href="\.\/assets\//g, 'href="../assets/');
       pageHtml = pageHtml.replace(/src="\.\/assets\//g, 'src="../assets/');
       pageHtml = pageHtml.replace(/href="\.\/fonts\//g, 'href="../fonts/');
@@ -516,6 +517,17 @@ async function prerender() {
       pageHtml = pageHtml.replace(/(^|["',\s(;])\.\/images\//g, '$1../images/');
       pageHtml = pageHtml.replace(/(^|["',\s(;])\.\/videos\//g, '$1../videos/');
     }
+
+    // 8b. Deduplicate any identical <link rel="preload" ... href="..."> tags (e.g. manual Home preload + React 19 SSR hoisted preload)
+    const seenPreloadHrefs = new Set<string>();
+    pageHtml = pageHtml.replace(/<link\b[^>]*rel=["']preload["'][^>]*>/gi, (tag) => {
+      const hrefMatch = tag.match(/\bhref=["']([^"']+)["']/i);
+      if (!hrefMatch) return tag;
+      const hrefKey = hrefMatch[1];
+      if (seenPreloadHrefs.has(hrefKey)) return '';
+      seenPreloadHrefs.add(hrefKey);
+      return tag;
+    });
 
     fs.writeFileSync(targetFilePath, pageHtml, 'utf-8');
 
@@ -541,7 +553,6 @@ async function prerender() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 Page Not Found | Warraich Goods</title>
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="canonical" href="${BASE_SITE_URL}/" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <style>
       body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
@@ -594,20 +605,19 @@ async function prerender() {
     console.log(`   - Synced ${imageFiles.length} image files to dist/images/`);
   }
 
-  // Ensure fonts folder is synced to dist/fonts and dist/assets/fonts
+  // Ensure single canonical fonts folder is synced to dist/fonts (avoids duplicate dist/assets/fonts copy)
   const publicFontsDir = path.resolve(__dirname, '../public/fonts');
   const distFontsDir = path.join(distDir, 'fonts');
-  const distAssetsFontsDir = path.join(distDir, 'assets', 'fonts');
 
   if (fs.existsSync(publicFontsDir)) {
     fs.mkdirSync(distFontsDir, { recursive: true });
-    fs.mkdirSync(distAssetsFontsDir, { recursive: true });
     const fontFiles = fs.readdirSync(publicFontsDir);
     for (const fontFile of fontFiles) {
       const srcFont = path.join(publicFontsDir, fontFile);
-      fs.copyFileSync(srcFont, path.join(distFontsDir, fontFile));
-      fs.copyFileSync(srcFont, path.join(distAssetsFontsDir, fontFile));
-      console.log(`   - Synced font ${fontFile} to dist/fonts/ and dist/assets/fonts/`);
+      if (fs.statSync(srcFont).isFile()) {
+        fs.copyFileSync(srcFont, path.join(distFontsDir, fontFile));
+        console.log(`   - Synced font ${fontFile} to dist/fonts/`);
+      }
     }
   }
 
@@ -629,12 +639,14 @@ async function prerender() {
 
   // Ensure critical server config, icons, and SEO files are guaranteed present in dist
   const filesToSync = [
+    '.nojekyll',
     '.htaccess',
     '_headers',
     'CNAME',
     'robots.txt',
     'llms.txt',
     'sitemap.txt',
+    '4f8a2e9c7d1b6305a4e8c2f19b7d306e.txt',
     'favicon.ico',
     'favicon.png',
     'favicon-48x48.png',

@@ -35,9 +35,9 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'Warraich Goods | Samundri & Faisalabad Truck Transport',
     titleUr: 'وڑائچ گڈز ٹرانسپورٹ کمپنی | سمندری و فیصل آباد',
     descriptionEn:
-      'Reliable Goods Transport Company in Samundri & Faisalabad. Book Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
+      'Reliable Goods Transport Company in Samundri (50 km radius) & Faisalabad. Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
     descriptionUr:
-      'سمندری اور فیصل آباد سے پورے پاکستان کے لیے محفوظ مال برداری اور گھریلو شفٹنگ۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
+      'سمندری (50 کلومیٹر دائرہ) اور فیصل آباد سے پورے پاکستان کے لیے محفوظ مال برداری۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/`,
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
@@ -95,9 +95,9 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'Service Areas Across Pakistan | Warraich Goods',
     titleUr: 'پاکستان بھر میں ٹرانسپورٹ سروس کے علاقے | وڑائچ گڈز',
     descriptionEn:
-      'Warraich Goods books trucks from Samundri, District Faisalabad to 42+ cities across Punjab and Pakistan, plus backhaul loads to Samundri.',
+      'Primary 50 km dispatch radius around Samundri plus dedicated FTL trucks to 42+ cities across Punjab and Pakistan, with return backhaul loads.',
     descriptionUr:
-      'سمندری، ضلع فیصل آباد سے پنجاب اور پاکستان کے 42 سے زائد شہروں میں ٹرانسپورٹ سروس اور واپسی لوڈ (بیک ہال) کی سہولت۔',
+      'سمندری کے گرد 50 کلومیٹر پرائمری ڈسپیچ دائرہ اور پنجاب و پاکستان کے 42 سے زائد شہروں میں ٹرانسپورٹ سروس اور واپسی لوڈ (بیک ہال) کی سہولت۔',
     canonicalUrl: `${BASE_SITE_URL}/service-areas/`,
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
