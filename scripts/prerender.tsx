@@ -673,6 +673,13 @@ async function prerender() {
     fs.copyFileSync(rootBingAuthSrc, path.join(distDir, 'BingSiteAuth.xml'));
     console.log('   - Synced root BingSiteAuth.xml to dist/BingSiteAuth.xml');
   }
+  const projectRoot = path.resolve(__dirname, '..');
+  for (const entry of fs.readdirSync(projectRoot)) {
+    if (/^yandex_[a-z0-9]+\.html$/i.test(entry)) {
+      fs.copyFileSync(path.join(projectRoot, entry), path.join(distDir, entry));
+      console.log(`   - Synced root ${entry} to dist/${entry}`);
+    }
+  }
 
   console.log(`🎉 All ${ROUTES.length} routes successfully prerendered into distinct static HTML pages!`);
 }
