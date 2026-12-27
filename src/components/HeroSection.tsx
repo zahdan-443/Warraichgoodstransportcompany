@@ -44,53 +44,39 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section ref={heroRef} id="hero" className={`relative overflow-hidden bg-[#070b14] text-white ${isHeroInView ? '' : 'anim-paused'}`}>
-      <div className="relative min-h-[88svh] sm:min-h-[92vh] lg:min-h-[94vh] flex items-end">
-        {/* Cinematic video background */}
+      <div className="relative min-h-[78svh] sm:min-h-[82vh] lg:min-h-[84vh] flex items-end">
+        {/* Clean Pakistan highway truck photograph (no aerial video overlay) */}
         <div ref={bgLayerRef} className="absolute inset-0 z-0 overflow-hidden">
           <img
             src={getAssetUrl('videos/hero-poster.jpg')}
-            alt={isUrdu ? 'پاکستان میں وڑائچ گڈز ٹرانسپورٹ ہائی وے کارگو ٹرک' : 'Warraich Goods Transport commercial freight truck on a Pakistan highway'}
+            alt={isUrdu ? 'پاکستان کی شاہراہ پر وڑائچ گڈز ٹرانسپورٹ کا سبز ترپال والا کارگو ٹرک' : 'Warraich Goods Transport white cab freight truck with green waterproof tarpaulin driving on a Pakistan highway at sunset'}
             width={1280}
             height={720}
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
+            className="hero-ken-burns absolute inset-0 h-full w-full object-cover object-[center_62%] sm:object-center scale-[1.02]"
           />
-          <video
-            className="hero-ken-burns absolute inset-0 h-full w-full object-cover object-center"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={getAssetUrl('videos/hero-poster.jpg')}
-            aria-hidden="true"
-          >
-            <source src={getAssetUrl('videos/hero-logistics.mp4')} type="video/mp4" />
-          </video>
-          {/* Cinematic grading */}
-          <div className="absolute inset-0 bg-[#070b14]/45" />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,11,20,0.92)_0%,rgba(7,11,20,0.62)_38%,rgba(7,11,20,0.18)_72%,rgba(7,11,20,0.55)_100%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,20,0.35)_0%,rgba(7,11,20,0.05)_35%,rgba(7,11,20,0.55)_72%,rgba(7,11,20,0.96)_100%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(217,164,65,0.22),transparent_35%),radial-gradient(ellipse_at_20%_80%,rgba(56,189,248,0.10),transparent_30%)]" />
-          {/* subtle film grain feel via noise-like pattern */}
-          <div className="absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{backgroundImage:'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 160 160\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.9\' numOctaves=\'2\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")'}} />
+          {/* Subtle grading keeping the highway truck clearly visible */}
+          <div className="absolute inset-0 bg-[#070b14]/30" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,11,20,0.90)_0%,rgba(7,11,20,0.58)_38%,rgba(7,11,20,0.12)_72%,rgba(7,11,20,0.42)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,20,0.32)_0%,rgba(7,11,20,0.04)_38%,rgba(7,11,20,0.48)_76%,rgba(7,11,20,0.94)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_25%,rgba(217,164,65,0.18),transparent_35%),radial-gradient(ellipse_at_20%_80%,rgba(56,189,248,0.08),transparent_30%)]" />
         </div>
 
         {/* Ambient animated accents */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
-          <div className="absolute top-[18%] right-[12%] h-40 w-40 rounded-full bg-amber-400/10 blur-3xl animate-pulse" />
+          <div className="absolute top-[18%] right-[12%] h-40 w-40 rounded-full bg-amber-400/10 blur-3xl" />
           <div className="absolute bottom-[28%] left-[8%] h-28 w-28 rounded-full bg-sky-400/10 blur-2xl" />
           <div className="absolute top-0 left-[12%] h-full w-px bg-gradient-to-b from-transparent via-white/5 to-transparent hidden lg:block" />
           <div className="absolute top-0 left-[12%] h-24 w-px bg-gradient-to-b from-[#d9a441]/70 to-transparent hidden lg:block" />
         </div>
 
-        <div ref={contentLayerRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-20 sm:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+        <div ref={contentLayerRef} className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-26 pb-14 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-end">
             {/* Left: cinematic copy */}
             <div className="lg:col-span-7 xl:col-span-7">
-              <div className="hero-stagger-1 flex items-center gap-3 mb-6">
+              <div className="hero-stagger-1 flex items-center gap-3 mb-4 sm:mb-5">
                 <span className="h-px w-10 bg-gradient-to-r from-[#d9a441] to-amber-300" />
                 <span className={`text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-[#f3d38a]/95 ${isUrdu ? 'font-urdu tracking-normal' : 'font-sans'}`}>
                   {isUrdu ? 'وڑائچ گڈز ٹرانسپورٹ • سمندری' : 'Warraich Goods Transport • Samundri'}

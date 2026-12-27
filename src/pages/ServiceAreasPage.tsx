@@ -12,6 +12,7 @@ import {
 import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
 import { useLanguage } from '../context/LanguageContext';
 import { CountUp } from '../components/MotionPrimitives';
+import { HomeSeoAuthoritySection } from '../components/HomeSeoAuthoritySection';
 
 const REGION_GROUPS: {
   id: ServiceAreaRegion;
@@ -402,8 +403,11 @@ export const ServiceAreasPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Comprehensive Dispatch, FBR & Backhaul Guide */}
+      <HomeSeoAuthoritySection />
+
       {/* Internal Navigation CTA (No duplicate phone/Call/WhatsApp buttons) */}
-      <section className="pb-12 sm:pb-16 pt-2">
+      <section className="py-12 sm:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div data-reveal="" data-reveal-variant="zoom-in" className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className={isUrdu ? 'font-urdu text-center sm:text-start' : 'font-sans text-center sm:text-start'}>

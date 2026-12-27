@@ -807,14 +807,6 @@ html.no-faq-motion .faq-chevron {
   }
 }
 
-/* Defer footer paint work off-screen without delaying card image sections */
-@supports (content-visibility: auto) {
-  footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 420px;
-  }
-}
-
 
 @keyframes fadeSlideIn {
   0% { opacity: 0; transform: translateY(10px); }

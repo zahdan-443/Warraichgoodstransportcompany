@@ -21,6 +21,8 @@ import { BiltyVerificationPage } from '../src/pages/BiltyVerificationPage';
 import { CorridorSeoPage } from '../src/pages/CorridorSeoPage';
 import { PrivacyPolicyPage } from '../src/pages/PrivacyPolicyPage';
 import { TermsPage } from '../src/pages/TermsPage';
+import { GuaranteesPage } from '../src/pages/GuaranteesPage';
+import { DriverDostPage } from '../src/pages/DriverDostPage';
 
 const SSR_PAGES: SsrPagesMap = {
   '/fleet': FleetPage,
@@ -32,6 +34,8 @@ const SSR_PAGES: SsrPagesMap = {
   '/verify': BiltyVerificationPage,
   '/privacy-policy': PrivacyPolicyPage,
   '/terms': TermsPage,
+  '/guarantees': GuaranteesPage,
+  '/driver-dost': DriverDostPage,
   corridor: CorridorSeoPage,
 };
 
@@ -297,6 +301,48 @@ const CORE_ROUTES: RouteConfig[] = [
       { name: 'Terms & Conditions', item: `${BASE_SITE_URL}/terms/` },
     ],
     expectedText: 'Commercial Freight Terms & Conditions',
+  },
+  {
+    path: '/guarantees',
+    outputFile: 'guarantees/index.html',
+    title: 'FTL Guarantees & Cargo Types | Warraich Goods',
+    description:
+      'Dedicated full-truck guarantees: double waterproof tarpaulins, computerized weighbridge slips, written bilty receipts, and every cargo category carried nationwide.',
+    canonicalUrl: `${BASE_SITE_URL}/guarantees/`,
+    ogTitle: 'FTL Guarantees & Cargo Types | Warraich Goods',
+    ogDescription:
+      'Dedicated full-truck guarantees: double waterproof tarpaulins, computerized weighbridge slips, written bilty receipts, and every cargo category carried nationwide.',
+    ogImage: `${BASE_SITE_URL}/images/safety-waterproof-tarpaulin.webp`,
+    ogImageType: 'image/webp',
+    ogImageWidth: 720,
+    ogImageHeight: 402,
+    ogImageAlt: 'Waterproof Tarpaulin Cargo Protection & FTL Guarantees',
+    breadcrumbList: [
+      { name: 'Home', item: `${BASE_SITE_URL}/` },
+      { name: 'Guarantees & Cargo', item: `${BASE_SITE_URL}/guarantees/` },
+    ],
+    expectedText: 'FTL Guarantees & Cargo Types',
+  },
+  {
+    path: '/driver-dost',
+    outputFile: 'driver-dost/index.html',
+    title: 'Driver Dost Android App | Warraich Goods',
+    description:
+      'Download the official Driver Dost Android app by Warraich Goods Transport Company for trip logs, dispatch updates, and digital bilty records.',
+    canonicalUrl: `${BASE_SITE_URL}/driver-dost/`,
+    ogTitle: 'Driver Dost Android App | Warraich Goods',
+    ogDescription:
+      'Download the official Driver Dost Android app by Warraich Goods Transport Company for trip logs, dispatch updates, and digital bilty records.',
+    ogImage: `${BASE_SITE_URL}/images/trip-3-scale-slip-signed-bilty.webp`,
+    ogImageType: 'image/webp',
+    ogImageWidth: 600,
+    ogImageHeight: 450,
+    ogImageAlt: 'Driver Dost Android App & Digital Bilty Records - Warraich Goods',
+    breadcrumbList: [
+      { name: 'Home', item: `${BASE_SITE_URL}/` },
+      { name: 'Driver Dost App', item: `${BASE_SITE_URL}/driver-dost/` },
+    ],
+    expectedText: 'Driver Dost Android App',
   },
 ];
 

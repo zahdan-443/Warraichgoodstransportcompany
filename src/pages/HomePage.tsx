@@ -2,46 +2,42 @@ import React from 'react';
 import { HeroSection } from '../components/HeroSection';
 import { QuickRouteRateBar } from '../components/QuickRouteRateBar';
 import { FleetCardsSection } from '../components/FleetCardsSection';
-import { CargoCategoriesPreview } from '../components/CargoCategoriesPreview';
-import { WhyUsSection } from '../components/WhyUsSection';
 import { FaqAndReviewsSection } from '../components/FaqAndReviewsSection';
-import { DriverAppSection } from '../components/DriverAppSection';
-import { BusinessIntroCard } from '../components/BusinessIntroCard';
-import { BiltyTrackingSection } from '../components/BiltyTrackingSection';
-import { HomeSeoAuthoritySection } from '../components/HomeSeoAuthoritySection';
+import {
+  HomeTrustStrip,
+  HomeServicesCompact,
+  HomeHowBookingWorks,
+  HomePopularRoutesCompact,
+  HomeExploreMoreContact,
+} from '../components/HomeCompactSections';
 
 export const HomePage: React.FC = () => {
   return (
     <>
-      {/* 1. Hero Section */}
+      {/* 1. Hero + Quote CTA */}
       <HeroSection />
-
-      {/* 2. Quick Quote on WhatsApp Bar */}
       <QuickRouteRateBar />
 
-      {/* 3. Commercial Fleet Categories Overview */}
+      {/* 2. Trust Strip (Since 2008 · FBR NTN · 5.0 / 18 Google Reviews) */}
+      <HomeTrustStrip />
+
+      {/* 3. Fleet Categories (Exact 4 Categories, untouched) */}
       <FleetCardsSection />
 
-      {/* 4. Core Services & Cargo Preview */}
-      <CargoCategoriesPreview />
+      {/* 4. Clickable Core Services */}
+      <HomeServicesCompact />
 
-      {/* 5. Trust & Guarantees */}
-      <WhyUsSection />
+      {/* 5. How Booking Works */}
+      <HomeHowBookingWorks />
 
-      {/* 6. Reviews & Short FAQ Preview (links to /faq/) */}
+      {/* 6. Popular Two-Way Routes */}
+      <HomePopularRoutesCompact />
+
+      {/* 7. Google Reviews & Short FAQ Preview (4 Questions) */}
       <FaqAndReviewsSection headingAs="h2" isHomePreview={true} />
 
-      {/* 7. Compact Driver Portal / App Section */}
-      <DriverAppSection />
-
-      {/* 8. Official Company Information & Office Address */}
-      <BusinessIntroCard />
-
-      {/* 9. Online Bilty Verification */}
-      <BiltyTrackingSection condensed={true} />
-
-      {/* 10. Regional Freight Guides & SEO Directory (lower down for cleaner scan) */}
-      <HomeSeoAuthoritySection />
+      {/* 8. Explore Dedicated Pages & Direct Contact */}
+      <HomeExploreMoreContact />
     </>
   );
 };

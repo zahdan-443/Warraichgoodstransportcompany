@@ -67,6 +67,29 @@ function formatDateDdMmYyyy(isoDate: string): string {
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
+function parseDdMmYyyyToIso(raw: string): string | null {
+  const match = raw.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  if (year < 2000 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
+    return null;
+  }
+  const dt = new Date(year, month - 1, day);
+  if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) {
+    return null;
+  }
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function formatDateInputMask(raw: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
 function isValidPakistanPhone(raw: string): boolean {
   const normalized = raw.replace(/[\s()-]/g, '');
   return /^(\+92|0)?(3[0-9]{9}|[1-9][0-9]{8,10})$/.test(normalized);
@@ -98,6 +121,8 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   const [formErrors, setFormErrors] = useState<BookingFormErrors>({});
   const [honeypot, setHoneypot] = useState('');
   const [todayDate, setTodayDate] = useState('');
+  const [displayDate, setDisplayDate] = useState('');
+  const nativeDateRef = useRef<HTMLInputElement>(null);
   const mountTimeRef = useRef<number>(Date.now());
   const lastCopyTimeRef = useRef<number>(0);
 
@@ -126,7 +151,11 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   useEffect(() => {
     const today = getTodayIsoDate();
     setTodayDate(today);
-    setFormData((prev) => (prev.loadingDate ? prev : { ...prev, loadingDate: today }));
+    setFormData((prev) => {
+      const nextIso = prev.loadingDate || today;
+      setDisplayDate(formatDateDdMmYyyy(nextIso));
+      return prev.loadingDate ? prev : { ...prev, loadingDate: today };
+    });
   }, []);
 
   useEffect(() => {
@@ -190,6 +219,62 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
       ...(name === 'customerName' ? { customerName: undefined } : {}),
       ...(name === 'specialInstructions' ? { message: undefined } : {}),
     }));
+  };
+
+  const handleDisplayDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const masked = formatDateInputMask(e.target.value);
+    setDisplayDate(masked);
+    if (masked.length === 10) {
+      const parsedIso = parseDdMmYyyyToIso(masked);
+      if (parsedIso) {
+        if (todayDate && parsedIso < todayDate) {
+          setFormData((prev) => ({ ...prev, loadingDate: '' }));
+          setFormErrors((prev) => ({
+            ...prev,
+            loadingDate: isUrdu
+              ? 'براہِ کرم آج یا آئندہ کی تاریخ منتخب کریں۔'
+              : 'Please select today or a future date.',
+          }));
+        } else {
+          setFormData((prev) => ({ ...prev, loadingDate: parsedIso }));
+          setFormErrors((prev) => ({ ...prev, loadingDate: undefined }));
+        }
+      } else {
+        setFormData((prev) => ({ ...prev, loadingDate: '' }));
+        setFormErrors((prev) => ({
+          ...prev,
+          loadingDate: isUrdu
+            ? 'درست تاریخ درج کریں (DD/MM/YYYY)'
+            : 'Enter a valid date (DD/MM/YYYY)',
+        }));
+      }
+    } else {
+      setFormData((prev) => ({ ...prev, loadingDate: '' }));
+      setFormErrors((prev) => ({ ...prev, loadingDate: undefined }));
+    }
+  };
+
+  const handleNativeDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const iso = e.target.value;
+    setFormData((prev) => ({ ...prev, loadingDate: iso }));
+    setDisplayDate(iso ? formatDateDdMmYyyy(iso) : '');
+    setFormErrors((prev) => ({ ...prev, loadingDate: undefined }));
+  };
+
+  const openNativeDatePicker = () => {
+    const el = nativeDateRef.current;
+    if (!el) return;
+    try {
+      if (typeof el.showPicker === 'function') {
+        el.showPicker();
+      } else {
+        el.focus();
+        el.click();
+      }
+    } catch {
+      el.focus();
+      el.click();
+    }
   };
 
   const currentVehicle =
@@ -930,23 +1015,59 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                           <span>{isUrdu ? 'لوڈنگ تاریخ' : 'Loading Date'}</span>
                           <span className="text-red-600">*</span>
                         </label>
-                        <input
-                          id="booking-loading-date"
-                          type="date"
-                          name="loadingDate"
-                          min={todayDate || undefined}
-                          value={formData.loadingDate}
-                          onChange={handleChange}
-                          className={`w-full bg-slate-50 border rounded-xl px-3.5 py-3 text-slate-900 text-sm min-h-[48px] ${
-                            formErrors.loadingDate ? 'border-red-500' : 'border-slate-300'
-                          }`}
-                        />
+                        <div className="relative flex items-center">
+                          <input
+                            id="booking-loading-date"
+                            type="text"
+                            inputMode="numeric"
+                            name="loadingDateDisplay"
+                            dir="ltr"
+                            maxLength={10}
+                            placeholder="DD/MM/YYYY"
+                            autoComplete="off"
+                            value={displayDate}
+                            onChange={handleDisplayDateChange}
+                            onBlur={() => {
+                              if (!displayDate || displayDate.length < 10) {
+                                setFormErrors((prev) => ({
+                                  ...prev,
+                                  loadingDate: isUrdu
+                                    ? 'تاریخ DD/MM/YYYY فارمیٹ میں درج کریں۔'
+                                    : 'Please enter the date in DD/MM/YYYY format.',
+                                }));
+                              }
+                            }}
+                            aria-describedby="booking-loading-date-hint"
+                            className={`w-full bg-slate-50 border rounded-xl pl-3.5 pr-12 py-3 text-slate-900 font-mono text-sm min-h-[48px] text-left focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 ${
+                              formErrors.loadingDate ? 'border-red-500' : 'border-slate-300'
+                            }`}
+                          />
+                          <button
+                            type="button"
+                            onClick={openNativeDatePicker}
+                            aria-label={isUrdu ? 'کیلنڈر سے تاریخ منتخب کریں' : 'Open calendar date picker'}
+                            title={isUrdu ? 'کیلنڈر کھولیں' : 'Choose date'}
+                            className="absolute right-1.5 inline-flex items-center justify-center w-9 h-9 rounded-lg text-sky-700 hover:bg-sky-50 transition-colors cursor-pointer"
+                          >
+                            <Calendar className="w-4 h-4" />
+                          </button>
+                          <input
+                            ref={nativeDateRef}
+                            type="date"
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            min={todayDate || undefined}
+                            value={formData.loadingDate}
+                            onChange={handleNativeDateChange}
+                            className="sr-only pointer-events-none"
+                          />
+                        </div>
                         <div className="min-h-[18px] mt-1">
                           {formErrors.loadingDate ? (
                             <p className="text-xs text-red-700 font-semibold">{formErrors.loadingDate}</p>
                           ) : (
-                            <p className="text-[11px] text-slate-500 font-mono">
-                              {isUrdu ? `منتخب تاریخ: ${formattedDate}` : `Format: ${formattedDate} (DD/MM/YYYY)`}
+                            <p id="booking-loading-date-hint" className="text-[11px] text-slate-500 font-mono">
+                              {isUrdu ? `فارمیٹ: DD/MM/YYYY (منتخب: ${formattedDate})` : `DD/MM/YYYY format (e.g. ${formattedDate})`}
                             </p>
                           )}
                         </div>

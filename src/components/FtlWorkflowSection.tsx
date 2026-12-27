@@ -95,15 +95,15 @@ export const FtlWorkflowSection: React.FC = () => {
         
         {/* Section Header */}
         <div data-reveal="" className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
-          <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-300 text-blue-900 px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3 font-urdu shadow-sm">
+          <div className={`inline-flex items-center gap-2 bg-blue-100 border border-blue-300 text-blue-900 px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3 ${language === 'ur' ? 'font-urdu' : 'font-sans'} shadow-sm`}>
             <Truck className="w-4 h-4 text-blue-700 flex-shrink-0" />
             <span>{t.badge}</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-urdu">
+          <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
             {t.title}
           </h2>
-          <p className="text-slate-600 mt-2 text-sm sm:text-base lg:text-lg font-urdu">
+          <p className={`text-slate-600 mt-2 text-sm sm:text-base lg:text-lg ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
             {t.subtitle}
           </p>
         </div>
@@ -123,15 +123,15 @@ export const FtlWorkflowSection: React.FC = () => {
                     <span className={`text-xl font-black ${s.numColor} font-mono tracking-wider`}>
                       {s.stepNumber}
                     </span>
-                    <span className={`${s.badgeBg} border text-[10px] font-bold px-2 py-0.5 rounded font-urdu`}>
+                    <span className={`${s.badgeBg} border text-[10px] font-bold px-2 py-0.5 rounded ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                       {language === 'ur' ? s.tagUrdu : s.tagEnglish}
                     </span>
                   </div>
 
-                  <p className="text-base font-bold text-slate-900 font-urdu mb-1.5">
+                  <p className={`text-base font-bold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-1.5`}>
                     {language === 'ur' ? s.titleUrdu : s.titleEnglish}
                   </p>
-                  <p className="text-xs text-slate-600 leading-relaxed font-urdu">
+                  <p className={`text-xs text-slate-600 leading-relaxed ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                     {language === 'ur' ? s.descUrdu : s.descEnglish}
                   </p>
                 </div>
@@ -144,16 +144,16 @@ export const FtlWorkflowSection: React.FC = () => {
           
           <div className={`flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-5 sm:pb-6 mb-6 sm:mb-8 ${language === 'ur' ? 'text-right' : 'text-left'}`}>
             <div>
-              <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1 rounded text-xs font-semibold font-urdu mb-2">
+              <div className={`inline-flex items-center gap-2 bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1 rounded text-xs font-semibold ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-2`}>
                 <ShieldCheck className="w-3.5 h-3.5 flex-shrink-0 text-blue-600" />
                 <span>{language === 'ur' ? 'کاروباری اداروں اور فیکٹریوں کے لیے بہترین انتخاب' : 'Built for Shops, Homes & Factories'}</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-urdu">
+              <h3 className={`text-xl sm:text-2xl font-extrabold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                 {language === 'ur' ? 'فل ٹرک لوڈ (FTL) کے اہم فوائد' : 'Why Book a Full Truck (FTL)'}
               </h3>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 max-w-md font-urdu shadow-sm">
+            <div className={`bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900 max-w-md ${language === 'ur' ? 'font-urdu' : 'font-sans'} shadow-sm`}>
               🔒 <strong className="text-amber-800">{language === 'ur' ? 'واضح پالیسی:' : 'Full Truck Policy:'}</strong> {language === 'ur' ? 'وڑائچ گڈز ٹرانسپورٹ کمپنی لوز کارگو / پارسل (LTL) بک نہیں کرتی۔ ہماری تمام گاڑیاں سنگل پارٹی کے مکمل لوڈ کے لیے وقف ہوتی ہیں۔' : 'Warraich Goods does not carry loose parcels or shared cargo. Every truck is booked solely for one customer’s load.'}
             </div>
           </div>
@@ -181,10 +181,10 @@ export const FtlWorkflowSection: React.FC = () => {
                 <span className="inline-block bg-blue-600 text-white text-[11px] font-bold px-2 py-0.5 rounded font-mono mb-1.5 uppercase tracking-wide">
                   Motorway M-4 / M-2 / N-5
                 </span>
-                <p className="font-bold text-sm sm:text-base font-urdu text-white leading-snug">
+                <p className={`font-bold text-sm sm:text-base ${language === 'ur' ? 'font-urdu' : 'font-sans'} text-white leading-snug`}>
                   {language === 'ur' ? 'نان سٹاپ موٹروے کوریڈور سروس' : 'Direct Motorway & Highway Travel'}
                 </p>
-                <p className="text-[11px] text-slate-200 font-urdu mt-0.5 leading-relaxed">
+                <p className={`text-[11px] text-slate-200 ${language === 'ur' ? 'font-urdu' : 'font-sans'} mt-0.5 leading-relaxed`}>
                   {language === 'ur' ? 'لوڈنگ پوائنٹ سے منزل تک بغیر رکے تیز ترین ترسیل' : 'Straight point-to-point travel with no stops along the way'}
                 </p>
               </div>
@@ -201,10 +201,10 @@ export const FtlWorkflowSection: React.FC = () => {
                     className="bg-slate-50 border border-slate-200 p-4 rounded-lg hover:border-slate-300 transition-colors card-interactive"
                   >
                     <div className="space-y-1">
-                      <p className="text-xs sm:text-sm font-bold text-slate-900 font-urdu">
+                      <p className={`text-xs sm:text-sm font-bold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                         {language === 'ur' ? p.titleUrdu : p.titleEnglish}
                       </p>
-                      <p className="text-[11px] text-slate-600 leading-relaxed font-urdu">
+                      <p className={`text-[11px] text-slate-600 leading-relaxed ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                         {language === 'ur' ? p.descUrdu : p.descEnglish}
                       </p>
                     </div>
@@ -215,18 +215,18 @@ export const FtlWorkflowSection: React.FC = () => {
           </div>
 
           {/* Workflow Action */}
-          <div className={`mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 text-xs font-urdu ${language === 'ur' ? 'text-right' : 'text-left'}`}>
+          <div className={`mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 text-xs ${language === 'ur' ? 'font-urdu' : 'font-sans'} ${language === 'ur' ? 'text-right' : 'text-left'}`}>
             <span className="text-slate-600">
               {language === 'ur' ? 'کیا آپ کو فیکٹری خام مال، زرعی غلہ یا ہیوی سامان کے لیے مکمل گاڑی چاہیے؟' : 'Need a dedicated truck for factory raw material, grain sacks, or heavy loads?'}
             </span>
 
             <Link
               to="/booking/"
-              className="btn-animated w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-5 py-3 rounded-lg transition-colors cursor-pointer text-xs sm:text-sm font-urdu shadow-sm hover:shadow-md min-h-[44px]"
+              className={`btn-animated w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-5 py-3 rounded-lg transition-colors cursor-pointer text-xs sm:text-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} shadow-sm hover:shadow-md min-h-[44px]`}
               aria-label="Calculate dedicated truckload freight rates"
             >
               <Truck className="w-4 h-4 text-amber-400 flex-shrink-0" />
-              <span className="font-urdu font-bold">
+              <span className={`${language === 'ur' ? 'font-urdu' : 'font-sans'} font-bold`}>
                 {language === 'ur' ? 'گاڑی کا کرایہ تخمینہ لگائیں' : 'Calculate Freight Estimate'}
               </span>
             </Link>

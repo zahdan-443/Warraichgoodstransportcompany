@@ -192,12 +192,18 @@ export const Navbar: React.FC<NavbarProps> = ({
       )}
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className={`flex items-center justify-between gap-2 py-1 transition-[min-height] duration-200 ${scrolled && MOTION_CONFIG.navbarScrollAndUnderline ? 'min-h-[52px] sm:min-h-[56px]' : 'min-h-[56px] sm:min-h-[64px]'}`}>
+        <div className={`flex items-center justify-between gap-2 transition-[min-height] duration-200 ${
+          isUrdu
+            ? 'py-2 min-h-[64px] sm:min-h-[72px]'
+            : scrolled && MOTION_CONFIG.navbarScrollAndUnderline
+            ? 'py-1 min-h-[52px] sm:min-h-[56px]'
+            : 'py-1 min-h-[56px] sm:min-h-[64px]'
+        }`}>
           
           {/* Left: Brand Logo & Single-Line Business Name */}
           <Link 
             to="/" 
-            className="flex items-center gap-2.5 group flex-shrink min-w-0 py-1" 
+            className="flex items-center gap-2.5 group flex-shrink min-w-0 py-1.5 overflow-visible" 
             aria-label="Warraich Goods Transport Company Home"
             onClick={handleClose}
           >
@@ -221,13 +227,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Business Name: Two Lines */}
-            <div className="min-w-0 flex flex-col justify-center py-0.5">
+            <div className={`min-w-0 flex flex-col justify-center overflow-visible ${isUrdu ? 'pt-1.5 pb-1 gap-0.5' : 'py-0.5'}`}>
               {isUrdu ? (
                 <>
-                  <span className="text-base sm:text-xl font-bold font-urdu text-slate-950 leading-normal pb-0.5">
+                  <span className="text-base sm:text-xl font-bold font-urdu text-slate-950 leading-[1.85] pt-0.5 overflow-visible block">
                     وڑائچ گڈز
                   </span>
-                  <span className="text-[11px] sm:text-xs font-semibold font-urdu text-amber-700 leading-normal">
+                  <span className="text-[11px] sm:text-xs font-semibold font-urdu text-amber-700 leading-[1.7] overflow-visible block">
                     ٹرانسپورٹ کمپنی
                   </span>
                 </>

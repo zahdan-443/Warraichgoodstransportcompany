@@ -12,12 +12,25 @@ import {
   Twitter,
   AtSign,
   MapPin,
-  MessageCircle
+  MessageCircle,
+  Linkedin
 } from 'lucide-react';
 import { COMPANY_INFO, GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL, SITE_URL } from '../data/companyData';
 import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
 import { useLanguage } from '../context/LanguageContext';
 import { openCookieSettingsModal } from '../utils/analytics';
+
+const TikTokIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
+  </svg>
+);
 
 export const Footer: React.FC = () => {
   const { language } = useLanguage();
@@ -58,7 +71,7 @@ export const Footer: React.FC = () => {
             <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
               {isUrdu ? 'آفیشل سوشل میڈیا و نیٹ ورک' : 'Official Social Media & Channels'}
             </span>
-            <p className="text-xs text-slate-300 font-urdu mt-0.5">
+            <p className={`text-xs text-slate-300 mt-0.5 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               {isUrdu 
                 ? 'تازہ ترین فلیٹ ویڈیوز، لوڈنگ اپڈیٹس اور کسٹمر ریویوز کے لیے ہمارے ساتھ جڑیں' 
                 : 'Follow our pages for loading videos, truck updates, and customer reviews'}
@@ -138,12 +151,36 @@ export const Footer: React.FC = () => {
               <span>X</span>
             </a>
 
+            {/* LinkedIn Company Page */}
+            <a
+              href={COMPANY_INFO.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-[#0A66C2] hover:bg-[#0958a8] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              aria-label="Warraich Goods LinkedIn Company Page"
+            >
+              <Linkedin className="w-4 h-4 fill-current" />
+              <span>LinkedIn</span>
+            </a>
+
+            {/* TikTok Profile */}
+            <a
+              href={COMPANY_INFO.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              aria-label="Warraich Goods TikTok Profile"
+            >
+              <TikTokIcon className="w-4 h-4 flex-shrink-0" />
+              <span>TikTok</span>
+            </a>
+
             {/* Google Maps Office Location */}
             <a
               href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold font-urdu transition shadow-sm"
+              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${isUrdu ? 'font-urdu' : 'font-sans'}`}
               aria-label="Warraich Goods Google Maps Location"
             >
               <MapPin className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
@@ -155,7 +192,7 @@ export const Footer: React.FC = () => {
               href={GOOGLE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-400/50 px-3.5 py-1.5 rounded-lg text-xs font-bold font-urdu transition shadow-sm"
+              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-400/50 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${isUrdu ? 'font-urdu' : 'font-sans'}`}
               aria-label="Review Warraich Goods Transport Company on Google"
             >
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 flex-shrink-0" />
@@ -167,7 +204,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.trustpilotUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 hover:border-emerald-400/50 px-3.5 py-1.5 rounded-lg text-xs font-bold font-urdu transition shadow-sm"
+              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 hover:border-emerald-400/50 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${isUrdu ? 'font-urdu' : 'font-sans'}`}
               aria-label="Review Warraich Goods Transport Company on Trustpilot"
             >
               <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400 flex-shrink-0" />
@@ -183,13 +220,13 @@ export const Footer: React.FC = () => {
               <Share2 className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <span className="font-bold text-white text-xs sm:text-sm font-urdu block">
+              <span className={`font-bold text-white text-xs sm:text-sm block ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 {isUrdu ? 'ہماری سروس اپنے دوستوں اور کاروباری احباب کے ساتھ شیئر کریں:' : 'Share Warraich Goods with your business network:'}
               </span>
-              <p className="text-[11px] text-slate-300 font-urdu mt-0.5">
+              <p className={`text-[11px] text-slate-300 mt-0.5 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 {isUrdu 
                   ? 'فیس بک، لنکڈ ان یا ایکس پر شیئر کریں تاکہ دیگر تاجر بھی معیاری FTL ٹرانسپورٹ سے فائدہ اٹھا سکیں' 
-                  : 'Spread the word across Facebook, LinkedIn & Twitter'}
+                  : 'Spread the word across Facebook, LinkedIn & X'}
               </p>
             </div>
           </div>
@@ -235,7 +272,7 @@ export const Footer: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold font-urdu transition cursor-pointer"
+              className={`inline-flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${isUrdu ? 'font-urdu' : 'font-sans'}`}
               aria-label="Copy website link"
             >
               {copied ? (
@@ -254,7 +291,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* 3. Quick Navigation Links Bar (Distinct Internal Page Links) */}
-        <div data-reveal="" style={{ '--reveal-delay': '130ms' } as React.CSSProperties} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-urdu text-xs sm:text-sm text-slate-300">
+        <div data-reveal="" style={{ '--reveal-delay': '130ms' } as React.CSSProperties} className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs sm:text-sm text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
           <Link to="/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'مرکزی صفحہ' : 'Home'}
           </Link>
@@ -265,6 +302,10 @@ export const Footer: React.FC = () => {
           <span className="text-slate-700 hidden sm:inline">•</span>
           <Link to="/services/" className="hover:text-amber-400 transition-colors py-1">
             {isUrdu ? 'سروسز و حفاظت' : 'Services'}
+          </Link>
+          <span className="text-slate-700 hidden sm:inline">•</span>
+          <Link to="/guarantees/" className="hover:text-amber-400 transition-colors py-1">
+            {isUrdu ? 'ضمانتیں و کارگو' : 'Guarantees'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
           <Link to="/booking/" className="hover:text-amber-400 transition-colors py-1">
@@ -287,6 +328,10 @@ export const Footer: React.FC = () => {
             {isUrdu ? 'بلٹی تصدیق' : 'Verify Bilty'}
           </Link>
           <span className="text-slate-700 hidden sm:inline">•</span>
+          <Link to="/driver-dost/" className="hover:text-amber-400 transition-colors py-1">
+            {isUrdu ? 'ڈرائیور دوست ایپ' : 'Driver Dost App'}
+          </Link>
+          <span className="text-slate-700 hidden sm:inline">•</span>
           <a 
             href={COMPANY_INFO.webAppUrl}
             target="_blank" 
@@ -303,7 +348,7 @@ export const Footer: React.FC = () => {
           <span className={`text-[11px] font-mono uppercase tracking-wider text-amber-400/90 font-bold block mb-2.5 ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
             {isUrdu ? 'اہم روٹس اور واپسی لوڈ سروسز' : 'Popular Routes & Backhaul Guides'}
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300 font-urdu">
+          <div className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
             {CORRIDOR_SEO_PAGES.map((corridor) => (
               <Link
                 key={corridor.slug}
@@ -317,7 +362,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar: Copyright, Legal Links, Office Hours and Back to Top */}
-        <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-urdu text-slate-300">
+        <div className={`mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
           <div className="text-center sm:text-start space-y-1.5">
             <p>
               {isUrdu 

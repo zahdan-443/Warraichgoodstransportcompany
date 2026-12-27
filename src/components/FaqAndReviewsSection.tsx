@@ -31,7 +31,7 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({
   const isUrdu = language === 'ur';
   const tFaq = TRANSLATIONS[language].reviews;
 
-  const faqsSource = isHomePreview ? MAIN_FAQS.slice(0, 5) : MAIN_FAQS;
+  const faqsSource = isHomePreview ? MAIN_FAQS.slice(0, 4) : MAIN_FAQS;
   const currentFaqs = faqsSource.map((item) => ({
     q: isUrdu ? item.questionUr : item.questionEn,
     a: isUrdu ? item.answerUr : item.answerEn,
@@ -46,7 +46,7 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({
               <HelpCircle className="w-4 h-4 text-amber-700 flex-shrink-0" />
               <span>{tFaq.badge}</span>
             </div>
-            <HeadingTag className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 font-urdu tracking-tight">
+            <HeadingTag className={`text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               {tFaq.title}
             </HeadingTag>
             <p className={`text-slate-600 mt-3 text-sm sm:text-base max-w-2xl mx-auto ${isUrdu ? 'font-urdu' : 'font-sans'}`}>

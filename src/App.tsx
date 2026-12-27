@@ -24,6 +24,8 @@ import {
   LazyCorridorSeoPage,
   LazyPrivacyPolicyPage,
   LazyTermsPage,
+  LazyDriverDostPage,
+  LazyGuaranteesPage,
   LazyNotFoundPage,
 } from './routes';
 import { CORRIDOR_SEO_PAGES } from './data/corridorsData';
@@ -38,6 +40,8 @@ export interface SsrPagesMap {
   '/verify': React.ComponentType;
   '/privacy-policy'?: React.ComponentType;
   '/terms'?: React.ComponentType;
+  '/driver-dost'?: React.ComponentType;
+  '/guarantees'?: React.ComponentType;
   corridor?: React.ComponentType<{ corridorPath?: string }>;
 }
 
@@ -167,6 +171,8 @@ export default function App({ ssrPages }: AppProps) {
   const VerifyComp = ssrPages?.['/verify'] ?? LazyBiltyVerificationPage.Component;
   const PrivacyComp = ssrPages?.['/privacy-policy'] ?? LazyPrivacyPolicyPage.Component;
   const TermsComp = ssrPages?.['/terms'] ?? LazyTermsPage.Component;
+  const DriverDostComp = ssrPages?.['/driver-dost'] ?? LazyDriverDostPage.Component;
+  const GuaranteesComp = ssrPages?.['/guarantees'] ?? LazyGuaranteesPage.Component;
   const NotFoundComp = LazyNotFoundPage.Component;
   const CorridorComp = ssrPages?.corridor ?? LazyCorridorSeoPage.Component;
 
@@ -199,6 +205,8 @@ export default function App({ ssrPages }: AppProps) {
                 <Route path="/verify" element={<VerifyComp />} />
                 <Route path="/privacy-policy" element={<PrivacyComp />} />
                 <Route path="/terms" element={<TermsComp />} />
+                <Route path="/driver-dost" element={<DriverDostComp />} />
+                <Route path="/guarantees" element={<GuaranteesComp />} />
                 {CORRIDOR_SEO_PAGES.map((corridor) => (
                   <React.Fragment key={corridor.path}>
                     <Route

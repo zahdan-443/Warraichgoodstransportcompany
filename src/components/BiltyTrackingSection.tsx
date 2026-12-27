@@ -183,16 +183,16 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
         
         {/* Section Header */}
         <div data-reveal="" className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs sm:text-sm font-bold text-blue-900 mb-3 font-urdu">
+          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs sm:text-sm font-bold text-blue-900 mb-3 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
             <ShieldCheck className="w-4 h-4 text-blue-700 flex-shrink-0" />
             <span>{language === 'ur' ? 'آن لائن سیکور بلٹی تصدیق و ٹریکنگ' : 'Secure Bilty Verification & Tracking'}</span>
           </div>
 
-          <HeadingTag className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-urdu tracking-tight">
+          <HeadingTag className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'} tracking-tight`}>
             {language === 'ur' ? 'تصدیق بلٹی و لائیو لوکیشن سروس' : 'Verify Official Bilty Record'}
           </HeadingTag>
 
-          <p className="mt-2 text-sm sm:text-base text-slate-600 font-urdu max-w-2xl mx-auto">
+          <p className={`mt-2 text-sm sm:text-base text-slate-600 ${language === 'ur' ? 'font-urdu' : 'font-sans'} max-w-2xl mx-auto`}>
             {language === 'ur'
               ? 'ڈرائیور دوست ایپ سے جاری کردہ بلٹی کا QR کوڈ اسکین کریں یا بلٹی نمبر درج کر کے آفیشل فل ٹرک لوڈ ریکارڈ کی تصدیق کریں۔'
               : 'Scan the QR code printed on your bilty or enter your bilty number below to check your official trip record.'}
@@ -240,7 +240,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
             <button
               type="submit"
               disabled={loading}
-              className="btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold px-7 py-3.5 rounded-lg text-sm sm:text-base transition-colors shadow-sm font-urdu whitespace-nowrap min-h-[48px] cursor-pointer"
+              className={`btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold px-7 py-3.5 rounded-lg text-sm sm:text-base transition-colors shadow-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} whitespace-nowrap min-h-[48px] cursor-pointer`}
             >
               {loading ? (
                 <>
@@ -256,7 +256,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
             </button>
           </form>
           {validationError && (
-            <p role="alert" className="mt-2.5 text-xs font-semibold text-red-700 font-urdu flex items-center gap-1.5">
+            <p role="alert" className={`mt-2.5 text-xs font-semibold text-red-700 ${language === 'ur' ? 'font-urdu' : 'font-sans'} flex items-center gap-1.5`}>
               <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-600" />
               <span>{validationError}</span>
             </p>
@@ -284,7 +284,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                     <div className={`${MOTION_CONFIG.biltyShakeAndDraw ? 'bilty-shimmer' : 'bg-slate-200'} h-14 rounded-lg`} />
                     <div className={`${MOTION_CONFIG.biltyShakeAndDraw ? 'bilty-shimmer' : 'bg-slate-200'} h-14 rounded-lg`} />
                   </div>
-                  <p className="text-xs sm:text-sm font-bold text-slate-600 font-urdu text-center pt-1">
+                  <p className={`text-xs sm:text-sm font-bold text-slate-600 ${language === 'ur' ? 'font-urdu' : 'font-sans'} text-center pt-1`}>
                     {language === 'ur' ? 'ڈیٹا بیس سے بلٹی ریکارڈ کی تصدیق کی جا رہی ہے...' : 'Checking your bilty record...'}
                   </p>
                 </div>
@@ -317,7 +317,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-900/60 text-emerald-100 border border-emerald-400/40 font-urdu">
+                    <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-900/60 text-emerald-100 border border-emerald-400/40 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                       <FileCheck2 className="w-4 h-4 text-emerald-300" />
                       <span>{language === 'ur' ? 'وڑائچ گڈز ٹرانسپورٹ کمپنی — مصدقہ بلٹی' : 'Authentic Record Verified'}</span>
                     </div>
@@ -328,7 +328,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 <div className="p-6 sm:p-8 space-y-6">
 
                   {/* Public Details Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 sm:p-5 rounded-lg border border-slate-200 font-urdu text-sm">
+                  <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 sm:p-5 rounded-lg border border-slate-200 ${language === 'ur' ? 'font-urdu' : 'font-sans'} text-sm`}>
                     {verifiedRecord.biltyDate && (
                       <div className="flex items-start gap-2.5">
                         <Calendar className="w-4 h-4 text-slate-500 mt-1 flex-shrink-0" />
@@ -415,7 +415,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   </div>
 
                   {/* Safety & Privacy Notice */}
-                  <div className="flex items-center gap-2 bg-slate-100 p-3 rounded-lg text-xs text-slate-600 font-urdu">
+                  <div className={`flex items-center gap-2 bg-slate-100 p-3 rounded-lg text-xs text-slate-600 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                     <Lock className="w-4 h-4 text-slate-500 flex-shrink-0" />
                     <span>
                       {language === 'ur'
@@ -428,7 +428,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Link
                       to="/about/"
-                      className="btn-animated flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold p-4 rounded-lg shadow-sm text-sm sm:text-base transition-colors font-urdu"
+                      className={`btn-animated flex items-center justify-center gap-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold p-4 rounded-lg shadow-sm text-sm sm:text-base transition-colors ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}
                     >
                       <span>{language === 'ur' ? 'دفتر و رابطہ معلومات دیکھیں' : 'View Office & Contact Info'}</span>
                       <ArrowRight className={`btn-arrow-icon w-4 h-4 ${language === 'ur' ? 'rotate-180' : ''}`} />
@@ -436,7 +436,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
 
                     <Link
                       to="/booking/"
-                      className="btn-animated flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold p-4 rounded-lg shadow-sm text-sm sm:text-base transition-colors font-urdu"
+                      className={`btn-animated flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold p-4 rounded-lg shadow-sm text-sm sm:text-base transition-colors ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}
                     >
                       <span>{language === 'ur' ? 'نئی گاڑی کا کرایہ چیک کریں' : 'Check Rates & Book Truck'}</span>
                     </Link>
@@ -456,7 +456,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 </div>
 
                 <div className="space-y-1">
-                  <SubHeadingTag className="text-xl font-bold text-red-700 font-urdu">
+                  <SubHeadingTag className={`text-xl font-bold text-red-700 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                     {language === 'ur' ? 'بلٹی نہیں ملی — تصدیق ناکام' : 'Bilty Not Found — Verification Failed'}
                   </SubHeadingTag>
                   <p className="text-sm font-mono text-slate-600 font-bold">
@@ -464,7 +464,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 font-urdu max-w-lg mx-auto leading-relaxed">
+                <p className={`text-xs sm:text-sm text-slate-600 ${language === 'ur' ? 'font-urdu' : 'font-sans'} max-w-lg mx-auto leading-relaxed`}>
                   {language === 'ur'
                     ? 'کوئی ریکارڈ نہیں ملا۔ براہ کرم بلٹی نمبر چیک کریں یا اسکرین پر موجود فلوٹنگ واٹس ایپ بٹن یا کمپنی کوائف کے صفحے سے رابطہ کریں۔'
                     : 'No record found. Please check the bilty number or visit Company Information for Samundri office contact details.'}
@@ -473,13 +473,13 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <Link
                     to="/about/"
-                    className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm font-urdu transition-colors"
+                    className={`btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} transition-colors`}
                   >
                     <span>{language === 'ur' ? 'دفتر و رابطہ کوائف دیکھیں' : 'View Company Contact Info'}</span>
                   </Link>
                   <Link
                     to="/booking/"
-                    className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3 rounded-lg text-xs sm:text-sm font-urdu transition-colors border border-slate-300"
+                    className={`btn-animated inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3 rounded-lg text-xs sm:text-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} transition-colors border border-slate-300`}
                   >
                     <span>{language === 'ur' ? 'کرایہ و بکنگ فارم' : 'Go to Rates & Booking'}</span>
                   </Link>
@@ -498,15 +498,15 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 </div>
 
                 <div className="space-y-1">
-                  <SubHeadingTag className="text-xl font-bold text-amber-800 font-urdu">
+                  <SubHeadingTag className={`text-xl font-bold text-amber-800 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                     {language === 'ur' ? 'تصدیق ممکن نہیں ہو سکی — دوبارہ کوشش کریں' : 'Unable to Verify — Please Try Again'}
                   </SubHeadingTag>
-                  <p className="text-xs text-amber-700 font-urdu font-medium">
+                  <p className={`text-xs text-amber-700 ${language === 'ur' ? 'font-urdu' : 'font-sans'} font-medium`}>
                     {errorMessage}
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 font-urdu max-w-lg mx-auto leading-relaxed">
+                <p className={`text-xs sm:text-sm text-slate-600 ${language === 'ur' ? 'font-urdu' : 'font-sans'} max-w-lg mx-auto leading-relaxed`}>
                   {language === 'ur'
                     ? 'انٹرنیٹ یا سرور کے عارضی مسئلے کی وجہ سے رابطہ نہیں ہو سکا۔ اس کا مطلب بلٹی کا جعلی ہونا نہیں ہے۔ براہ کرم انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔'
                     : 'Could not connect right now due to a network issue. This does not mean the bilty is invalid. Please check your internet connection and try again.'}
@@ -516,7 +516,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   <button
                     type="button"
                     onClick={() => handlePerformVerification(activeReference)}
-                    className="btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm font-urdu transition-colors shadow-sm cursor-pointer"
+                    className={`btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} transition-colors shadow-sm cursor-pointer`}
                   >
                     <span>{language === 'ur' ? 'دوبارہ کوشش کریں' : 'Try Again'}</span>
                   </button>
@@ -530,10 +530,10 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
         {/* 3 Pillars of Authentic FTL Tracking (Sequential Timeline with Drawing Line) */}
         <div className="max-w-5xl mx-auto mt-6">
           <div data-reveal="" className="text-center mb-6">
-            <p className="text-lg sm:text-xl font-bold text-slate-900 font-urdu">
+            <p className={`text-lg sm:text-xl font-bold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
               {language === 'ur' ? 'گاڑی اور مال کی تازہ معلومات کا طریقہ' : 'How to Check on Your Truck During the Trip'}
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 font-urdu">
+            <p className={`text-xs sm:text-sm text-slate-600 mt-1 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
               {language === 'ur' 
                 ? 'ہم آپ کو ڈرائیور سے براہ راست رابطے میں رکھتے ہیں:'
                 : 'We keep you in direct touch with your driver on the road:'}
@@ -569,10 +569,10 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/5 group-hover:via-slate-950/45 transition-colors"
                 />
                 <div className="relative z-10 pt-20">
-                  <p className="font-bold text-white text-base font-urdu mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  <p className={`font-bold text-white text-base ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]`}>
                     {language === 'ur' ? '1. ڈرائیور کا موبائل نمبر' : '1. Driver Mobile Number'}
                   </p>
-                  <p className="text-xs text-slate-100 leading-relaxed font-urdu drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  <p className={`text-xs text-slate-100 leading-relaxed ${language === 'ur' ? 'font-urdu' : 'font-sans'} drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]`}>
                     {language === 'ur'
                       ? 'گاڑی لوڈ ہو کر روانہ ہوتے ہی گاہک کو ڈرائیور کا موبائل نمبر فراہم کیا جاتا ہے تاکہ سفر کے دوران براہ راست بات کی جا سکے۔'
                       : 'Once the truck is loaded, you get the driver’s mobile number so you can call directly during the trip.'}
@@ -601,10 +601,10 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/5 group-hover:via-slate-950/45 transition-colors"
                 />
                 <div className="relative z-10 pt-20">
-                  <p className="font-bold text-white text-base font-urdu mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  <p className={`font-bold text-white text-base ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]`}>
                     {language === 'ur' ? '2. واٹس ایپ پر لائیو لوکیشن' : '2. WhatsApp Live Location'}
                   </p>
-                  <p className="text-xs text-slate-100 leading-relaxed font-urdu drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  <p className={`text-xs text-slate-100 leading-relaxed ${language === 'ur' ? 'font-urdu' : 'font-sans'} drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]`}>
                     {language === 'ur'
                       ? 'موٹروے یا جی ٹی روڈ پر سفر کے دوران ڈرائیور واٹس ایپ پر لائیو لوکیشن شیئر کر سکتا ہے تاکہ آپ کو گاڑی کا صحیح مقام معلوم رہے۔'
                       : 'Your driver shares live WhatsApp location pins along the motorway so you know exactly where the truck is.'}
@@ -633,10 +633,10 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                   className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/5 group-hover:via-slate-950/45 transition-colors"
                 />
                 <div className="relative z-10 pt-20">
-                  <p className="font-bold text-white text-base font-urdu mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  <p className={`font-bold text-white text-base ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-1.5 drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]`}>
                     {language === 'ur' ? '3. کانٹا پرچی اور بلٹی رسید' : '3. Scale Slip & Signed Bilty'}
                   </p>
-                  <p className="text-xs text-slate-100 leading-relaxed font-urdu drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  <p className={`text-xs text-slate-100 leading-relaxed ${language === 'ur' ? 'font-urdu' : 'font-sans'} drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]`}>
                     {language === 'ur'
                       ? 'مال لوڈنگ پر کمپیوٹرائزڈ وزن پرچی اور منزل پر سامان پہنچنے پر گاہک کے دستخط شدہ بلٹی ثبوت کے طور پر فراہم کی جاتی ہے۔'
                       : 'You get a computer scale slip at loading and a signed bilty receipt upon safe delivery.'}
@@ -650,10 +650,10 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
         {/* If Condensed on Home Page: Show Summary CTA linking to Booking Page with Full Corridors */}
         {condensed ? (
           <div className="max-w-3xl mx-auto mt-8 p-5 bg-white border border-slate-200 rounded-lg shadow-sm text-center">
-            <p className="text-sm font-bold text-slate-900 font-urdu mb-1">
+            <p className={`text-sm font-bold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-1`}>
               {language === 'ur' ? 'ملک گیر ہائی وے روٹس، کراچی پورٹ اور ٹرانزٹ شیڈول' : 'Nationwide Highway Routes, Karachi Port & Transit Times'}
             </p>
-            <p className="text-xs text-slate-600 font-urdu mb-4">
+            <p className={`text-xs text-slate-600 ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-4`}>
               {language === 'ur'
                 ? 'کراچی پورٹ، لاہور، راولپنڈی، پشاور، ملتان، بہاولپور اور تمام قومی کوریڈورز کے ٹرانزٹ اوقات اور کرایہ معلوم کریں۔'
                 : 'View transit times and calculate transparent freight rates for all national highway corridors.'}
@@ -661,7 +661,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to="/booking/"
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-lg text-xs sm:text-sm font-urdu transition-colors shadow-sm"
+                className={`inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-lg text-xs sm:text-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} transition-colors shadow-sm`}
               >
                 <span>{language === 'ur' ? 'مکمل کوریڈورز اور کرایہ کیلکولیٹر دیکھیں' : 'View Full Corridors & Rate Calculator'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -672,14 +672,14 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
           /* Full National Corridors & Highway Transit Times Grid */
           <div className="max-w-5xl mx-auto mt-10 sm:mt-14 pt-8 border-t border-slate-200/80">
             <div className="text-center mb-6 sm:mb-8">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/80 text-slate-800 text-xs font-bold font-urdu mb-2">
+              <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/80 text-slate-800 text-xs font-bold ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-2`}>
                 <Truck className="w-3.5 h-3.5 text-slate-700" />
                 <span>{t.corridorsBadge}</span>
               </div>
-              <SubHeadingTag className="text-xl sm:text-2xl font-bold text-slate-900 font-urdu">
+              <SubHeadingTag className={`text-xl sm:text-2xl font-bold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                 {t.corridorsTitle}
               </SubHeadingTag>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl mx-auto font-urdu">
+              <p className={`text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl mx-auto ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                 {t.corridorsSubtitle}
               </p>
             </div>
@@ -692,7 +692,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded border font-urdu ${item.tagColor}`}>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${language === 'ur' ? 'font-urdu' : 'font-sans'} ${item.tagColor}`}>
                         {language === 'ur' ? item.tagUr : item.tagEn}
                       </span>
                       <span className="text-xs font-mono font-bold text-slate-600 flex items-center gap-1">
@@ -700,10 +700,10 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                         <span>{language === 'ur' ? item.transitUr : item.transitEn}</span>
                       </span>
                     </div>
-                    <ItemHeadingTag className="text-sm sm:text-base font-bold text-slate-900 font-urdu mb-1">
+                    <ItemHeadingTag className={`text-sm sm:text-base font-bold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-1`}>
                       {language === 'ur' ? item.corridorUr : item.corridorEn}
                     </ItemHeadingTag>
-                    <p className="text-xs text-slate-600 font-urdu leading-relaxed">
+                    <p className={`text-xs text-slate-600 ${language === 'ur' ? 'font-urdu' : 'font-sans'} leading-relaxed`}>
                       {language === 'ur' ? item.highwayUr : item.highwayEn}
                     </p>
                   </div>

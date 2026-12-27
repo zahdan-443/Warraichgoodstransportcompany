@@ -134,7 +134,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                   <span>NTN: {COMPANY_INFO.ntn}</span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-xl text-xs font-bold font-urdu">
+                <div className={`inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-2 rounded-xl text-xs font-bold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <span>{isUrdu ? 'ایف بی آر ایکٹو ٹیکس پیئر' : 'Active Taxpayer (FBR)'}</span>
                 </div>
@@ -267,10 +267,10 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                 <p className={`text-xs font-semibold text-amber-700 mb-1 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                   {isUrdu ? 'ملک گیر سروس نیٹ ورک · 42+ شہر' : 'Nationwide Service Network · 42+ Cities'}
                 </p>
-                <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-950 font-urdu tracking-tight">
+                <h2 className={`text-xl sm:text-2xl lg:text-3xl font-black text-slate-950 tracking-tight ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                   {isUrdu ? 'ہمارے سروس علاقے' : 'Our Service Areas'}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 font-urdu mt-1.5 max-w-3xl">
+                <p className={`text-xs sm:text-sm text-slate-600 mt-1.5 max-w-3xl ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                   {isUrdu
                     ? 'سمندری سے پاکستان کے تمام بڑے شہروں اور صنعتی مراکز کے لیے مکمل گاڑی (FTL) بکنگ دستیاب ہے۔'
                     : 'Dedicated Full Truckload (FTL) haulage from Samundri to commercial hubs across Pakistan:'}

@@ -180,6 +180,15 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   };
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        if (!localStorage.getItem(LANG_STORAGE_KEY)) {
+          localStorage.setItem(LANG_STORAGE_KEY, language);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
     applyHeadMetadata(language);
   }, [language, location.pathname, location.search]);
 

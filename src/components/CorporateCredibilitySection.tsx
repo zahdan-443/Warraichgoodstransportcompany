@@ -14,7 +14,8 @@ import {
   Truck,
   UserCheck,
   Users,
-  Camera
+  Camera,
+  ArrowRight
 } from 'lucide-react';
 import { COMPANY_INFO, CORPORATE_CREDENTIALS, FLEET_DATA } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
@@ -114,40 +115,54 @@ export const CorporateCredibilitySection: React.FC = () => {
         
         {/* Top Header Badge */}
         <div data-reveal="" className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3.5 font-urdu shadow-sm">
+          <div className={`inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3.5 ${isUrdu ? 'font-urdu' : 'font-sans'} shadow-sm`}>
             <Award className="w-4 h-4 text-amber-700 flex-shrink-0" />
             <span>
               {isUrdu ? 'سرکاری تصدیق شدہ کارپوریٹ لاجسٹکس | B2B Credibility' : 'FBR Verified Corporate Logistics | Enterprise B2B'}
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-urdu leading-relaxed">
+          <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'} leading-relaxed`}>
             {isUrdu ? 'گڈز ٹرانسپورٹ سروسز — سمندری اور پاکستان' : 'Transport Services in Samundri & Nationwide'}
           </h1>
-          <p className="text-slate-600 mt-2.5 text-sm sm:text-base lg:text-lg font-urdu leading-relaxed">
+          <p className={`text-slate-600 mt-2.5 text-sm sm:text-base lg:text-lg ${isUrdu ? 'font-urdu' : 'font-sans'} leading-relaxed`}>
             {isUrdu
               ? 'مکمل گاڑی (FTL) بکنگ: گڈز ٹرانسپورٹ، ہوم شفٹنگ، آفس شفٹنگ، کمرشل و فیکٹری لوڈ اور سمندری واپسی لوڈ۔ ٹیکسٹائل ملز، فلور ملز، زرعی آڑھتیوں اور کاروباری اداروں کے لیے رجسٹرڈ سروس۔'
               : 'Dedicated full-truck transport for Goods Transport in Samundri, Home Shifting, Office Relocation, Commercial & Factory Load, and Backhaul / Return Load to Samundri.'}
           </p>
 
           {/* Core Services Strip */}
-          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-start font-urdu">
+          <div className={`mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-start ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
             {[
-              { titleEn: 'Goods Transport', titleUr: 'گڈز ٹرانسپورٹ', descEn: 'Dedicated FTL loads', descUr: 'مکمل گاڑی FTL لوڈ' },
-              { titleEn: 'Home Shifting', titleUr: 'ہوم شفٹنگ', descEn: 'Household moves nationwide', descUr: 'گھریلو سامان کی شفٹنگ' },
-              { titleEn: 'Office Relocation', titleUr: 'آفس ری لوکیشن', descEn: 'Furniture & equipment', descUr: 'دفتر کا سامان و فرنیچر' },
-              { titleEn: 'Factory & Commercial', titleUr: 'فیکٹری و کمرشل لوڈ', descEn: 'Mills, textiles & agri', descUr: 'ملز، ٹیکسٹائل اور غلہ' },
-              { titleEn: 'Return Load', titleUr: 'واپسی لوڈ', descEn: 'Backhaul to Samundri', descUr: 'سمندری واپسی لوڈ' },
+              { titleEn: 'Goods Transport', titleUr: 'گڈز ٹرانسپورٹ', descEn: 'Dedicated FTL loads', descUr: 'مکمل گاڑی FTL لوڈ', ctaEn: 'Get Quote', ctaUr: 'کرایہ لیں', to: '/booking/?cargo=Industrial%20%2F%20Factory%20Load' },
+              { titleEn: 'Home Shifting', titleUr: 'ہوم شفٹنگ', descEn: 'Household moves nationwide', descUr: 'گھریلو سامان کی شفٹنگ', ctaEn: 'Book Shifting', ctaUr: 'شفٹنگ بک کریں', to: '/booking/?cargo=Home%20Shifting' },
+              { titleEn: 'Office Relocation', titleUr: 'آفس ری لوکیشن', descEn: 'Furniture & equipment', descUr: 'دفتر کا سامان و فرنیچر', ctaEn: 'Book Move', ctaUr: 'آفس شفٹ کریں', to: '/booking/?cargo=Office%20Relocation' },
+              { titleEn: 'Factory & Commercial', titleUr: 'فیکٹری و کمرشل لوڈ', descEn: 'Mills, textiles & agri', descUr: 'ملز، ٹیکسٹائل اور غلہ', ctaEn: 'Contract Inquiry', ctaUr: 'کنٹریکٹ رابطہ', to: '/booking/?cargo=Factory%20%2F%20Industrial' },
+              { titleEn: 'Return Load', titleUr: 'واپسی لوڈ', descEn: 'Backhaul to Samundri', descUr: 'سمندری واپسی لوڈ', ctaEn: 'Check Routes', ctaUr: 'روٹس دیکھیں', to: '/service-areas/' },
             ].map((svc) => (
-              <div key={svc.titleEn} className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 shadow-xs">
-                <p className="text-xs font-bold text-slate-900 leading-snug">{isUrdu ? svc.titleUr : svc.titleEn}</p>
-                <p className="text-[11px] text-slate-600 leading-snug mt-0.5">{isUrdu ? svc.descUr : svc.descEn}</p>
-              </div>
+              <Link
+                key={svc.titleEn}
+                to={svc.to}
+                className="group bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 rounded-lg px-3.5 py-3 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-2 min-h-[82px]"
+              >
+                <div>
+                  <p className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-700 leading-snug transition-colors">
+                    {isUrdu ? svc.titleUr : svc.titleEn}
+                  </p>
+                  <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                    {isUrdu ? svc.descUr : svc.descEn}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 group-hover:text-blue-800">
+                  <span>{isUrdu ? svc.ctaUr : svc.ctaEn}</span>
+                  <ArrowRight className={`w-3 h-3 transition-transform group-hover:translate-x-0.5 ${isUrdu ? 'rotate-180 group-hover:-translate-x-0.5' : ''}`} />
+                </span>
+              </Link>
             ))}
           </div>
 
           {/* Quick Actions (View Profile Deck & Corporate Inquiry) */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-urdu">
+          <div className={`mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
             <button
               onClick={() => setShowProfileModal(true)}
               className="btn-animated inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-lg text-xs sm:text-sm shadow-sm hover:shadow-md transition-colors cursor-pointer min-h-[44px]"
@@ -172,19 +187,19 @@ export const CorporateCredibilitySection: React.FC = () => {
           {/* Pillar 1: Tax & Legal Registration */}
           <div data-reveal="" style={{ '--reveal-delay': '0ms' } as React.CSSProperties} className="bg-white border border-amber-200 rounded-lg p-5 hover:border-amber-400 hover:shadow-md shadow-sm flex flex-col justify-between group card-interactive">
             <div>
-              <span className="text-[11px] font-bold text-amber-800 font-urdu block mb-1">
+              <span className={`text-[11px] font-bold text-amber-800 ${isUrdu ? 'font-urdu' : 'font-sans'} block mb-1`}>
                 {isUrdu ? 'ایف بی آر تصدیق شدہ' : 'FBR Verified'}
               </span>
-              <p className="text-base font-bold text-slate-900 font-urdu mb-2">
+              <p className={`text-base font-bold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'} mb-2`}>
                 {isUrdu ? 'سرکاری رجسٹریشن و قانونی ساکھ' : 'FBR Registered Tax Compliance'}
               </p>
-              <p className="text-xs text-slate-600 leading-relaxed font-urdu">
+              <p className={`text-xs text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 {isUrdu 
                   ? 'ایف بی آر میں ایکٹو ٹیکس پیئر کے طور پر رجسٹرڈ۔ کارپوریٹ کلائنٹس اور انڈسٹریل ملز کے لیے سیلز ٹیکس اور ودہولڈنگ ٹیکس کی باقاعدہ رسیدیں۔' 
                   : 'Active FBR taxpayer (NTN 7779394-1). We issue proper tax invoices for factories, mills, and corporate companies.'}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-amber-800 font-semibold font-urdu">
+            <div className={`mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-amber-800 font-semibold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
               <span>{isUrdu ? '100% تصدیق شدہ بزنس اینٹیٹی' : '100% Verified Commercial Entity'}</span>
             </div>
@@ -193,19 +208,19 @@ export const CorporateCredibilitySection: React.FC = () => {
           {/* Pillar 2: Computerized Weighbridge & POD */}
           <div data-reveal="" style={{ '--reveal-delay': '70ms' } as React.CSSProperties} className="bg-white border border-slate-200 rounded-lg p-5 hover:border-blue-400 hover:shadow-md shadow-sm flex flex-col justify-between group card-interactive">
             <div>
-              <span className="text-[11px] font-bold text-slate-700 font-urdu tracking-wider block mb-1">
+              <span className={`text-[11px] font-bold text-slate-700 ${isUrdu ? 'font-urdu' : 'font-sans'} tracking-wider block mb-1`}>
                 {isUrdu ? 'کانٹا پرچی اور باقاعدہ بلٹی' : 'Scale Slip & Signed Bilty'}
               </span>
-              <p className="text-base font-bold text-slate-900 font-urdu mb-2">
+              <p className={`text-base font-bold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'} mb-2`}>
                 {isUrdu ? 'شفاف وزن اور دستخط شدہ POD' : 'Official Bilty & Signed POD'}
               </p>
-              <p className="text-xs text-slate-600 leading-relaxed font-urdu">
+              <p className={`text-xs text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 {isUrdu 
                   ? 'لوڈنگ کے فوری بعد کمپیوٹرائزڈ کانٹا پرچی اور سرکاری بلٹی جاری کی جاتی ہے۔ ان لوڈنگ پر وصول کنندہ کی مہر و دستخط کے ساتھ تصدیق۔' 
                   : 'Computer scale slips are provided right after loading, and signed Proof of Delivery (POD) receipts are returned on unloading.'}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-slate-700 font-semibold font-urdu">
+            <div className={`mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-slate-700 font-semibold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               <FileCheck2 className="w-3.5 h-3.5 flex-shrink-0 text-slate-600" />
               <span>{isUrdu ? 'زیرو وزن تنازعہ' : 'Accurate Weight Records'}</span>
             </div>
@@ -214,19 +229,19 @@ export const CorporateCredibilitySection: React.FC = () => {
           {/* Pillar 3: Dedicated Full Truckload Policy */}
           <div data-reveal="" style={{ '--reveal-delay': '140ms' } as React.CSSProperties} className="bg-white border border-blue-200 rounded-lg p-5 hover:border-blue-400 hover:shadow-md shadow-sm flex flex-col justify-between group card-interactive">
             <div>
-              <span className="text-[11px] font-bold text-blue-800 font-urdu tracking-wider block mb-1">
+              <span className={`text-[11px] font-bold text-blue-800 ${isUrdu ? 'font-urdu' : 'font-sans'} tracking-wider block mb-1`}>
                 {isUrdu ? '100% وقف شدہ سنگل پارٹی گاڑی' : '100% Dedicated Single-Party Truck'}
               </span>
-              <p className="text-base font-bold text-slate-900 font-urdu mb-2">
+              <p className={`text-base font-bold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'} mb-2`}>
                 {isUrdu ? 'زیرو مکسنگ اور ڈائریکٹ ترسیل' : 'No Mixed Loads & Direct Delivery'}
               </p>
-              <p className="text-xs text-slate-600 leading-relaxed font-urdu">
+              <p className={`text-xs text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 {isUrdu 
                   ? 'ہم پارسل یا مکس مال نہیں اٹھاتے۔ پوری گاڑی صرف آپ کے مال کے لیے مخصوص ہوتی ہے۔ فیکٹری گیٹ سے منزل تک بغیر رکے ترسیل۔' 
                   : 'We do not take loose parcels or mix goods from different customers. The whole truck goes straight from your gate to the destination.'}
               </p>
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-blue-800 font-semibold font-urdu">
+            <div className={`mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-[11px] text-blue-800 font-semibold ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
               <span>{isUrdu ? 'پوائنٹ ٹو پوائنٹ ڈائریکٹ ہائی وے' : 'Direct Point-to-Point Transit'}</span>
             </div>
@@ -235,13 +250,13 @@ export const CorporateCredibilitySection: React.FC = () => {
           {/* Pillar 4: Leadership & Proprietor Governance */}
           <div data-reveal="" style={{ '--reveal-delay': '210ms' } as React.CSSProperties} className="bg-white border border-slate-200 rounded-lg p-5 hover:border-blue-400 hover:shadow-md shadow-sm flex flex-col justify-between group card-interactive">
             <div>
-              <span className="text-[11px] font-bold text-blue-800 font-urdu tracking-wider block mb-1">
+              <span className={`text-[11px] font-bold text-blue-800 ${isUrdu ? 'font-urdu' : 'font-sans'} tracking-wider block mb-1`}>
                 {isUrdu ? 'ذاتی نگرانی اور اعتماد' : 'Direct Owner Supervision'}
               </span>
-              <p className="text-base font-bold text-slate-900 font-urdu mb-2">
+              <p className={`text-base font-bold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'} mb-2`}>
                 {isUrdu ? 'ڈائریکٹ پروپرائٹر رابطہ' : 'Direct Proprietor Accountability'}
               </p>
-              <p className="text-xs text-slate-600 leading-relaxed font-urdu">
+              <p className={`text-xs text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 {isUrdu 
                   ? `پروپرائٹر ${COMPANY_INFO.proprietorUrdu} تمام کارپوریٹ کنٹریکٹس اور گاڑیوں کے شیڈول کی ذاتی نگرانی کرتے ہیں، جس سے مکمل اعتماد ملتا ہے۔` 
                   : `Proprietor ${COMPANY_INFO.proprietorEnglish} personally oversees daily truck dispatches and company contracts so every booking gets fast decisions.`}
@@ -249,7 +264,7 @@ export const CorporateCredibilitySection: React.FC = () => {
             </div>
             <Link
               to="/about/"
-              className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-blue-700 font-bold font-urdu hover:text-blue-800 transition-colors"
+              className={`mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs text-blue-700 font-bold ${isUrdu ? 'font-urdu' : 'font-sans'} hover:text-blue-800 transition-colors`}
             >
               <UserCheck className="w-3.5 h-3.5 flex-shrink-0 text-blue-600" />
               <span>{isUrdu ? 'پروپرائٹر تعارف و کاروباری کوائف' : 'View Proprietor Profile'}</span>
@@ -262,16 +277,16 @@ export const CorporateCredibilitySection: React.FC = () => {
         <div data-reveal="" className="bg-white border border-slate-200 rounded-lg p-5 sm:p-8 lg:p-10 shadow-sm mb-12 sm:mb-16">
           <div className={`flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-5 sm:pb-6 mb-6 sm:mb-8 ${isUrdu ? 'text-right' : 'text-left'}`}>
             <div>
-              <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1 rounded-full text-xs font-semibold font-urdu mb-2">
+              <div className={`inline-flex items-center gap-2 bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1 rounded-full text-xs font-semibold ${isUrdu ? 'font-urdu' : 'font-sans'} mb-2`}>
                 <Briefcase className="w-3.5 h-3.5 flex-shrink-0" />
                 <span>{isUrdu ? 'صنعتی و تجارتی اداروں کے لیے معاہدے' : 'B2B Enterprise Transport Agreements'}</span>
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-urdu">
+              <h2 className={`text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                 {isUrdu ? 'کارپوریٹ کنٹریکٹ لاجسٹکس کے امتیازی فوائد' : 'Monthly & Annual Transport Contracts'}
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 max-w-md font-urdu leading-relaxed">
+            <p className={`text-xs sm:text-sm text-slate-600 max-w-md ${isUrdu ? 'font-urdu' : 'font-sans'} leading-relaxed`}>
               {isUrdu 
                 ? 'وڑائچ گڈز ٹرانسپورٹ کمپنی ٹیکسٹائل ملز، شوگر ملز اور ڈسٹری بیوٹرز کے ساتھ سالانہ اور ماہانہ باقاعدہ ٹرانسپورٹیشن ایگریمنٹس پر فلیٹ فراہم کرتی ہے۔' 
                 : 'Warraich Goods works with textile mills, sugar mills, and distributors on monthly and yearly contracts with steady trucks and proper tax billing.'}
@@ -301,10 +316,10 @@ export const CorporateCredibilitySection: React.FC = () => {
                 <span className="inline-block bg-amber-500 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded font-mono mb-2 uppercase tracking-wider">
                   B2B Industrial Freight
                 </span>
-                <p className="font-bold text-base font-urdu text-white leading-snug">
+                <p className={`font-bold text-base ${isUrdu ? 'font-urdu' : 'font-sans'} text-white leading-snug`}>
                   {isUrdu ? 'فیکٹری ڈسپیچ و گودام لاجسٹکس' : 'Factory Dispatch & Warehouse Fleet'}
                 </p>
-                <p className="text-xs text-slate-200 font-urdu mt-1 leading-relaxed">
+                <p className={`text-xs text-slate-200 ${isUrdu ? 'font-urdu' : 'font-sans'} mt-1 leading-relaxed`}>
                   {isUrdu 
                     ? 'صنعتی یونٹس، ملز اور مینوفیکچرنگ پلانٹس کے لیے مخصوص لوڈنگ' 
                     : 'Scheduled dedicated loading for textile mills, plants, and manufacturing units'}
@@ -323,10 +338,10 @@ export const CorporateCredibilitySection: React.FC = () => {
                   className="bg-slate-50 border border-slate-200 p-4 sm:p-5 rounded-lg hover:border-blue-300 transition-colors shadow-sm card-interactive"
                 >
                   <div className="space-y-1">
-                    <p className="text-sm font-bold text-slate-900 font-urdu">
+                    <p className={`text-sm font-bold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {isUrdu ? perk.titleUr : perk.titleEn}
                     </p>
-                    <p className="text-xs text-slate-600 leading-relaxed font-urdu">
+                    <p className={`text-xs text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {isUrdu ? perk.descUr : perk.descEn}
                     </p>
                   </div>
@@ -338,17 +353,17 @@ export const CorporateCredibilitySection: React.FC = () => {
 
           {/* Sectors Served Showcase */}
           <div className="mt-8 pt-6 border-t border-slate-200">
-            <p className="text-xs uppercase tracking-wider text-slate-600 font-bold mb-4 text-center font-urdu">
+            <p className={`text-xs uppercase tracking-wider text-slate-600 font-bold mb-4 text-center ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               {isUrdu ? 'اہم صنعتی شعبے جو وڑائچ گڈز ٹرانسپورٹ کمپنی پر اعتماد کرتے ہیں:' : 'Key Industrial Sectors Trusting Warraich Goods:'}
             </p>
             
             <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 ${isUrdu ? 'text-right' : 'text-left'}`}>
               {CORPORATE_CREDENTIALS.corporateSectors.map((sector, sIdx) => (
                 <div key={sIdx} className="bg-slate-50 border border-slate-200 p-3.5 rounded-lg hover:bg-slate-100/80 transition-colors">
-                  <span className="text-blue-900 font-bold text-xs sm:text-sm block font-urdu mb-1">
+                  <span className={`text-blue-900 font-bold text-xs sm:text-sm block ${isUrdu ? 'font-urdu' : 'font-sans'} mb-1`}>
                     {isUrdu ? sector.nameUr : sector.nameEn}
                   </span>
-                  <p className="text-[11px] sm:text-xs text-slate-600 font-urdu leading-relaxed">
+                  <p className={`text-[11px] sm:text-xs text-slate-600 ${isUrdu ? 'font-urdu' : 'font-sans'} leading-relaxed`}>
                     {isUrdu ? sector.detailsUr : sector.detailsEn}
                   </p>
                 </div>
@@ -363,14 +378,14 @@ export const CorporateCredibilitySection: React.FC = () => {
         <div className="mt-12 sm:mt-16 pt-8 border-t border-slate-200/90">
           
           <div data-reveal="" className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-            <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-300 text-blue-900 px-3.5 py-1.5 rounded-full text-xs font-bold font-urdu mb-3 shadow-xs">
+            <div className={`inline-flex items-center gap-2 bg-blue-100 border border-blue-300 text-blue-900 px-3.5 py-1.5 rounded-full text-xs font-bold ${isUrdu ? 'font-urdu' : 'font-sans'} mb-3 shadow-xs`}>
               <Users className="w-4 h-4 text-blue-700 flex-shrink-0" />
               <span>{isUrdu ? 'فیلڈ مینجمنٹ اور آن گراؤنڈ سروس' : 'Field Management & Ground Service'}</span>
             </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 font-urdu">
+            <h2 className={`text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               {isUrdu ? 'پروپرائٹر سپروائزری، تجربہ کار ڈرائیورز اور فیلڈ آپریشنز' : 'Operational Leadership, Experienced Drivers & Ground Operations'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 font-urdu max-w-2xl mx-auto leading-relaxed">
+            <p className={`text-xs sm:text-sm text-slate-600 mt-2 ${isUrdu ? 'font-urdu' : 'font-sans'} max-w-2xl mx-auto leading-relaxed`}>
               {isUrdu 
                 ? 'براہِ راست آپریشنل نگرانی، تجربہ کار کمرشل ڈرائیورز اور فیلڈ میں منظم لوڈنگ و روانگی کا نظام۔' 
                 : 'Hands-on operational oversight, professional highway drivers, and dedicated dispatch standards.'}
@@ -425,7 +440,7 @@ export const CorporateCredibilitySection: React.FC = () => {
 
                   {/* Top Floating Badge */}
                   <div className={`absolute top-3 z-10 ${isUrdu ? 'left-3' : 'right-3'}`}>
-                    <span className="inline-flex items-center gap-1 bg-slate-950/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-md border border-white/20 font-urdu shadow-sm">
+                    <span className={`inline-flex items-center gap-1 bg-slate-950/80 text-white text-[11px] font-bold px-2.5 py-1 rounded-md border border-white/20 ${isUrdu ? 'font-urdu' : 'font-sans'} shadow-sm`}>
                       <Camera className="w-3 h-3 text-amber-400 flex-shrink-0" />
                       <span>{isUrdu ? slot.badgeUrdu : slot.badgeEn}</span>
                     </span>
@@ -435,15 +450,15 @@ export const CorporateCredibilitySection: React.FC = () => {
                 {/* Content Block */}
                 <div className={`p-4 sm:p-5 flex-1 flex flex-col justify-between ${isUrdu ? 'text-right' : 'text-left'}`}>
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 font-urdu leading-snug mb-1.5">
+                    <h3 className={`text-sm sm:text-base font-bold text-slate-900 ${isUrdu ? 'font-urdu' : 'font-sans'} leading-snug mb-1.5`}>
                       {isUrdu ? slot.titleUrdu : slot.titleEn}
                     </h3>
-                    <p className="text-xs text-slate-600 font-urdu leading-relaxed">
+                    <p className={`text-xs text-slate-600 ${isUrdu ? 'font-urdu' : 'font-sans'} leading-relaxed`}>
                       {isUrdu ? slot.descUrdu : slot.descEn}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 font-urdu">
+                  <div className={`mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     <span className="flex items-center gap-1 text-blue-700 font-semibold">
                       <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
                       <span>{isUrdu ? slot.footerLabelUrdu : slot.footerLabelEn}</span>
@@ -484,7 +499,7 @@ export const CorporateCredibilitySection: React.FC = () => {
                   WG
                 </div>
                 <div className="min-w-0">
-                  <p className="text-base sm:text-lg font-bold text-slate-950 font-urdu truncate">
+                  <p className={`text-base sm:text-lg font-bold text-slate-950 ${isUrdu ? 'font-urdu' : 'font-sans'} truncate`}>
                     {isUrdu ? 'آفیشل کارپوریٹ پروفائل و وینڈر کارڈ' : 'Official Corporate Profile & Vendor Credibility Deck'}
                   </p>
                   <span className="text-xs text-slate-600 font-mono">NTN: {COMPANY_INFO.ntn}</span>
@@ -495,7 +510,7 @@ export const CorporateCredibilitySection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 min-h-[44px] rounded-lg text-xs transition cursor-pointer font-urdu"
+                  className={`inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 min-h-[44px] rounded-lg text-xs transition cursor-pointer ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                   title="Print / Save PDF"
                 >
                   <Printer className="w-4 h-4" />
@@ -543,7 +558,7 @@ export const CorporateCredibilitySection: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 
                 <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-2">
-                  <p className="font-bold text-slate-900 text-sm font-urdu border-b border-slate-200 pb-1.5 flex items-center gap-1.5">
+                  <p className={`font-bold text-slate-900 text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} border-b border-slate-200 pb-1.5 flex items-center gap-1.5`}>
                     <Building2 className="w-4 h-4 text-amber-600" />
                     <span>{isUrdu ? 'کاروباری رجسٹریشن کوائف' : 'Enterprise Registration Details'}</span>
                   </p>
@@ -570,19 +585,19 @@ export const CorporateCredibilitySection: React.FC = () => {
                 </div>
 
                 <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-2">
-                  <p className="font-bold text-slate-900 text-sm font-urdu border-b border-slate-200 pb-1.5 flex items-center gap-1.5">
+                  <p className={`font-bold text-slate-900 text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} border-b border-slate-200 pb-1.5 flex items-center gap-1.5`}>
                     <Warehouse className="w-4 h-4 text-amber-600" />
                     <span>{isUrdu ? 'سروس کوریج و بکنگ طریقہ کار' : 'Service Coverage & Booking'}</span>
                   </p>
                   <div className="py-1 border-b border-slate-100">
                     <span className="text-slate-500 block mb-0.5">{isUrdu ? 'سروس کوریج:' : 'Service Coverage:'}</span>
-                    <span className="font-semibold text-slate-900 block font-urdu">
+                    <span className={`font-semibold text-slate-900 block ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {isUrdu ? 'پنجاب، سندھ، خیبر پختونخوا، بلوچستان اور ملک بھر کے تمام کمرشل و انڈسٹریل روٹس' : 'Punjab, Sindh, KPK, Balochistan & all major commercial routes nationwide'}
                     </span>
                   </div>
                   <div className="py-1">
                     <span className="text-slate-500 block mb-0.5">{isUrdu ? 'بکنگ کا طریقہ کار:' : 'Booking Mode:'}</span>
-                    <span className="font-semibold text-slate-900 block font-urdu">
+                    <span className={`font-semibold text-slate-900 block ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                       {isUrdu ? 'ڈائریکٹ فلیٹ ڈسپیچ و آن لائن کرایہ انکوائری' : 'Direct Fleet Dispatch & Online Rate Inquiry'}
                     </span>
                   </div>
@@ -592,13 +607,13 @@ export const CorporateCredibilitySection: React.FC = () => {
 
               {/* Fleet Capacity Table */}
               <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-                <p className="font-bold text-slate-900 text-sm font-urdu mb-2.5 flex items-center gap-1.5">
+                <p className={`font-bold text-slate-900 text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} mb-2.5 flex items-center gap-1.5`}>
                   <Truck className="w-4 h-4 text-amber-600" />
                   <span>{isUrdu ? 'فلیٹ کیٹیگریز اور لوڈنگ گنجائش' : 'Fleet Specifications & Weight Classes'}</span>
                 </p>
                 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse font-urdu">
+                  <table className={`w-full text-left text-xs border-collapse ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                     <thead>
                       <tr className="bg-slate-200 text-slate-800">
                         <th className="p-2 font-bold">{isUrdu ? 'گاڑی کا نام' : 'Vehicle Type'}</th>
@@ -623,12 +638,12 @@ export const CorporateCredibilitySection: React.FC = () => {
 
               {/* Formal SOP & Compliance Checklist */}
               <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
-                <p className="font-bold text-slate-900 text-sm font-urdu mb-2 flex items-center gap-1.5">
+                <p className={`font-bold text-slate-900 text-sm ${isUrdu ? 'font-urdu' : 'font-sans'} mb-2 flex items-center gap-1.5`}>
                   <FileCheck2 className="w-4 h-4 text-blue-600" />
                   <span>{isUrdu ? 'معیاری آپریٹنگ طریقہ کار (SOPs) برائے کارپوریٹ کلائنٹس' : 'Standard Operating Procedures (SOPs) for Corporate Clients'}</span>
                 </p>
                 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-urdu">
+                <div className={`grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                   <div className="flex items-center gap-2 text-slate-700">
                     <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
                     <span>{isUrdu ? '100% واٹر پروف ڈبل پی وی سی ترپال لازمی' : '100% Waterproof Heavy Double Tarpaulin'}</span>
@@ -650,10 +665,10 @@ export const CorporateCredibilitySection: React.FC = () => {
 
               {/* Proprietor Endorsement Stamp */}
               <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-                <div className="font-urdu text-amber-900 text-center sm:text-start">
+                <div className={`${isUrdu ? 'font-urdu' : 'font-sans'} text-amber-900 text-center sm:text-start`}>
                   <strong>{isUrdu ? 'باضابطہ تصدیق:' : 'Official Endorsement:'}</strong> {isUrdu ? 'یہ کوائف وڑائچ گڈز ٹرانسپورٹ کمپنی کی آفیشل وینڈر تصدیق کے لیے جاری کیے گئے ہیں۔' : 'Issued by Warraich Goods Transport Company as official proof of corporate credibility.'}
                 </div>
-                <div className="text-center sm:text-right font-urdu font-bold text-slate-900">
+                <div className={`text-center sm:text-right ${isUrdu ? 'font-urdu' : 'font-sans'} font-bold text-slate-900`}>
                   <div className="text-amber-700">{isUrdu ? COMPANY_INFO.proprietorUrdu : COMPANY_INFO.proprietorEnglish}</div>
                   <div className="text-[10px] text-slate-500 font-normal">{isUrdu ? COMPANY_INFO.proprietorRoleUrdu : COMPANY_INFO.proprietorRoleEnglish}</div>
                 </div>
@@ -662,13 +677,13 @@ export const CorporateCredibilitySection: React.FC = () => {
             </div>
 
             {/* Modal Bottom Actions */}
-            <div className="mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 font-urdu">
+            <div className={`mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
               <button
                 onClick={() => window.print()}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition-colors cursor-pointer min-h-[44px]"
               >
                 <FileText className="w-4 h-4 text-amber-400" />
-                <span className="font-urdu font-bold">
+                <span className={`${isUrdu ? 'font-urdu' : 'font-sans'} font-bold`}>
                   {isUrdu ? 'کاروباری پروفائل پرنٹ / محفوظ کریں' : 'Print / Save Profile'}
                 </span>
               </button>

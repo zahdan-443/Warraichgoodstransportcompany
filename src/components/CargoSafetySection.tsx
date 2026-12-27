@@ -59,15 +59,15 @@ export const CargoSafetySection: React.FC = () => {
         
         {/* Header */}
         <div data-reveal="" className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3 font-urdu shadow-sm">
+          <div className={`inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3 ${language === 'ur' ? 'font-urdu' : 'font-sans'} shadow-sm`}>
             <ShieldCheck className="w-4 h-4 text-blue-700 flex-shrink-0" />
             <span>{t.badge}</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-urdu">
+          <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
             {t.title}
           </h2>
-          <p className="text-slate-600 mt-2 text-sm sm:text-base font-urdu">
+          <p className={`text-slate-600 mt-2 text-sm sm:text-base ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
             {t.subtitle}
           </p>
         </div>
@@ -83,10 +83,10 @@ export const CargoSafetySection: React.FC = () => {
                 className={`bg-white p-5 rounded-lg border ${feat.borderColor} hover:shadow-md shadow-sm flex flex-col justify-between group card-interactive`}
               >
                 <div>
-                  <p className="font-bold text-base text-slate-900 font-urdu mb-1.5">
+                  <p className={`font-bold text-base text-slate-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'} mb-1.5`}>
                     {language === 'ur' ? feat.titleUrdu : feat.titleEnglish}
                   </p>
-                  <p className="text-xs text-slate-600 leading-relaxed font-urdu">
+                  <p className={`text-xs text-slate-600 leading-relaxed ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}>
                     {language === 'ur' ? feat.descUrdu : feat.descEnglish}
                   </p>
                 </div>
@@ -113,7 +113,7 @@ export const CargoSafetySection: React.FC = () => {
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-3">
-              <span className="text-white text-xs font-semibold font-urdu bg-slate-950/80 px-2.5 py-1 rounded">
+              <span className={`text-white text-xs font-semibold ${language === 'ur' ? 'font-urdu' : 'font-sans'} bg-slate-950/80 px-2.5 py-1 rounded`}>
                 {language === 'ur' ? '100% واٹر پروف ڈبل ترپال و مضبوط بندھائی' : 'Double Waterproof Tarpaulin & Strong Ropes'}
               </span>
             </div>
@@ -122,10 +122,10 @@ export const CargoSafetySection: React.FC = () => {
           {/* Text & Call to Action */}
           <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
             <div className="space-y-2">
-              <p className="text-lg sm:text-xl font-bold text-amber-900 font-urdu leading-snug">
+              <p className={`text-lg sm:text-xl font-bold text-amber-900 ${language === 'ur' ? 'font-urdu' : 'font-sans'} leading-snug`}>
                 {language === 'ur' ? 'کیا آپ کو بارش، نمی یا موسمی اثرات سے حساس قیمتی سامان کے لیے محفوظ گاڑی چاہیے؟' : 'Sending goods that cannot get wet or dusty on the highway?'}
               </p>
-              <p className="text-xs sm:text-sm text-slate-700 font-urdu leading-relaxed">
+              <p className={`text-xs sm:text-sm text-slate-700 ${language === 'ur' ? 'font-urdu' : 'font-sans'} leading-relaxed`}>
                 {language === 'ur' ? 'ہماری تمام اوپن اور جالی باڈی گاڑیوں میں نئی واٹر پروف ترپالیں اور انڈسٹریل ٹائی ڈاؤن رسیاں موجود ہوتی ہیں تاکہ آپ کا مال بارش، تیز دھوپ، آندھی اور دھول مٹی سے 100% محفوظ منزل تک پہنچے۔' : 'All our open and mesh-body trucks carry heavy waterproof PVC tarpaulins and strong ropes so rain, dust, and harsh sun stay out.'}
               </p>
             </div>
@@ -133,11 +133,11 @@ export const CargoSafetySection: React.FC = () => {
             <div>
               <Link
                 to="/services/#corporate-credibility"
-                className="btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors shadow-sm hover:shadow-md font-urdu whitespace-nowrap cursor-pointer min-h-[44px]"
+                className={`btn-animated inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-6 py-3 rounded-lg text-xs sm:text-sm transition-colors shadow-sm hover:shadow-md ${language === 'ur' ? 'font-urdu' : 'font-sans'} whitespace-nowrap cursor-pointer min-h-[44px]`}
                 aria-label="View Safety Details and Company Records"
               >
                 <ShieldCheck className="w-4 h-4 text-amber-400 flex-shrink-0" />
-                <span className="font-urdu font-bold">
+                <span className={`${language === 'ur' ? 'font-urdu' : 'font-sans'} font-bold`}>
                   {language === 'ur' ? 'حفاظتی پروٹوکولز و کارپوریٹ کریڈیبلٹی دیکھیں' : 'View Company & Safety Records'}
                 </span>
               </Link>

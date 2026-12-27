@@ -50,7 +50,7 @@ export const FloatingActions: React.FC = () => {
   return (
     <aside
       aria-label={isUrdu ? 'فوری رابطہ اور اوپر جائیں' : 'Quick actions'}
-      className={`fixed bottom-[76px] right-4 lg:bottom-7 lg:right-7 z-40 flex flex-col items-center gap-2.5 ${
+      className={`hidden lg:flex fixed bottom-7 right-7 z-40 flex-col items-center gap-2.5 ${
         MOTION_CONFIG.footerAndFabMotion ? 'fab-enter' : ''
       }`}
     >

@@ -69,11 +69,13 @@ export function getDefaultBreadcrumbs(
   const labelMap: Record<string, { en: string; ur: string }> = {
     '/fleet': { en: 'Our Trucks', ur: 'ہماری گاڑیاں' },
     '/services': { en: 'Services', ur: 'سروسز' },
+    '/guarantees': { en: 'Guarantees & Cargo', ur: 'ضمانتیں و کارگو' },
     '/booking': { en: 'Rates & Booking', ur: 'کرایہ و بکنگ' },
     '/service-areas': { en: 'Service Areas', ur: 'سروس کے علاقے' },
     '/faq': { en: 'FAQs', ur: 'عام سوالات' },
     '/about': { en: 'About Us', ur: 'کاروباری تعارف' },
     '/verify': { en: 'Bilty Verification', ur: 'بلٹی تصدیق' },
+    '/driver-dost': { en: 'Driver Dost App', ur: 'ڈرائیور دوست ایپ' },
     '/privacy-policy': { en: 'Privacy Policy', ur: 'پرائیویسی پالیسی' },
     '/terms': { en: 'Terms & Conditions', ur: 'شرائط و ضوابط' },
   };
@@ -217,6 +219,8 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
       COMPANY_INFO.threadsUrl,
       COMPANY_INFO.youtubeUrl,
       COMPANY_INFO.xUrl,
+      COMPANY_INFO.linkedinUrl,
+      COMPANY_INFO.tiktokUrl,
       COMPANY_INFO.trustpilotUrl,
     ],
     inLanguage: ['en', 'ur'],
