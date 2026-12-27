@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { ArrowUp } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { MOTION_CONFIG } from '../config/motionConfig';
@@ -25,6 +26,16 @@ const WhatsAppBrandIcon: React.FC<{ className?: string }> = ({ className = 'w-7 
 export const FloatingActions: React.FC = () => {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowTop(window.scrollY > 480);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const prefilledText = isUrdu
     ? 'السلام علیکم! وڑائچ گڈز ٹرانسپورٹ کمپنی سے لوڈنگ، مکمل گاڑی (FTL) بکنگ اور کرایہ معلوم کرنا ہے۔'
@@ -32,28 +43,45 @@ export const FloatingActions: React.FC = () => {
 
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(prefilledText)}`;
 
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <aside
-      aria-label={isUrdu ? 'واٹس ایپ رابطہ' : 'WhatsApp contact'}
-      className={`fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-50 ${
+      aria-label={isUrdu ? 'فوری رابطہ اور اوپر جائیں' : 'Quick actions'}
+      className={`fixed bottom-[76px] right-4 lg:bottom-7 lg:right-7 z-40 flex flex-col items-center gap-2.5 ${
         MOTION_CONFIG.footerAndFabMotion ? 'fab-enter' : ''
       }`}
     >
+      {showTop && (
+        <button
+          type="button"
+          onClick={handleScrollTop}
+          aria-label={isUrdu ? 'صفحے کے اوپر جائیں' : 'Back to top'}
+          title={isUrdu ? 'اوپر جائیں' : 'Back to top'}
+          className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 shadow-md transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <ArrowUp className="w-4 h-4" />
+        </button>
+      )}
+
       <a
         id="floating-whatsapp-btn"
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackEvent('whatsapp_fab_click', { language })}
-        className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg shadow-emerald-900/25 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
+        className="relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg shadow-emerald-900/25 hover:shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-4 focus:ring-[#25D366]/40"
         aria-label={isUrdu ? 'واٹس ایپ پر فوری رابطہ کریں' : 'Chat on WhatsApp'}
         title={isUrdu ? 'واٹس ایپ پر فوری رابطہ کریں' : 'Chat on WhatsApp'}
       >
         {MOTION_CONFIG.footerAndFabMotion && (
           <span className="wa-soft-ring absolute inset-0 rounded-full bg-[#25D366]/60 pointer-events-none" aria-hidden="true" />
         )}
-        <WhatsAppBrandIcon className="w-8 h-8 sm:w-9 sm:h-9 relative z-10" />
+        <WhatsAppBrandIcon className="w-7 h-7 sm:w-8 sm:h-8 relative z-10" />
       </a>
     </aside>
   );
 };
+

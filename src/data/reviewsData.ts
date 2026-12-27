@@ -15,13 +15,16 @@ export interface VerifiedCustomerReview {
 
 /**
  * Verified Google Business Profile aggregate rating.
- * Keep null until populated with real, verifiable Google Business Profile figures
- * (never publish fabricated ratings in structured data).
+ * Single source of truth for both visible Reviews display and JSON-LD aggregateRating.
  */
-export const VERIFIED_BUSINESS_RATING: VerifiedAggregateRating | null = null;
+export const VERIFIED_BUSINESS_RATING: VerifiedAggregateRating = {
+  ratingValue: 5.0,
+  reviewCount: 18,
+  bestRating: 5,
+  worstRating: 1,
+};
 
 /**
- * Verified customer reviews visible on the website / Google Business Profile.
- * Keep empty until real customer review quotes are explicitly added.
+ * Individual customer review quotes. Kept empty until verbatim verified quotes are supplied.
  */
 export const VERIFIED_CUSTOMER_REVIEWS: VerifiedCustomerReview[] = [];

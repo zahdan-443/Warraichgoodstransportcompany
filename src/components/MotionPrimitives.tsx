@@ -60,83 +60,14 @@ interface CountUpProps {
 
 export const CountUp: React.FC<CountUpProps> = ({
   end,
-  start = 0,
-  duration = 650,
   prefix = '',
   suffix = '',
   className = '',
 }) => {
-  const spanRef = useRef<HTMLSpanElement | null>(null);
-  const [displayValue, setDisplayValue] = useState<number>(end);
-  const hasAnimatedRef = useRef<boolean>(false);
-
-  useEffect(() => {
-    const el = spanRef.current;
-    if (
-      !el ||
-      !MOTION_CONFIG.countUp ||
-      prefersReducedMotion() ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
-      setDisplayValue(end);
-      return;
-    }
-
-    let rafId: number | null = null;
-
-    const runAnimation = () => {
-      if (hasAnimatedRef.current) return;
-      hasAnimatedRef.current = true;
-      const startTime = performance.now();
-      const range = end - start;
-
-      const step = (now: number) => {
-        const elapsed = Math.max(0, now - startTime);
-        const t = duration > 0 ? Math.min(1, Math.max(0, elapsed / duration)) : 1;
-        // Ease out cubic
-        const eased = 1 - Math.pow(1 - t, 3);
-        const nextVal = Math.round(start + range * eased);
-        setDisplayValue(Number.isFinite(nextVal) ? nextVal : end);
-        if (t < 1) {
-          rafId = window.requestAnimationFrame(step);
-        } else {
-          setDisplayValue(end);
-        }
-      };
-
-      setDisplayValue(start);
-      rafId = window.requestAnimationFrame(step);
-    };
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
-      runAnimation();
-      return () => {
-        if (rafId !== null) window.cancelAnimationFrame(rafId);
-      };
-    }
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          runAnimation();
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-
-    return () => {
-      io.disconnect();
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-    };
-  }, [end, start, duration]);
-
   return (
-    <span ref={spanRef} className={`tabular-nums ${className}`}>
+    <span className={`tabular-nums ${className}`}>
       {prefix}
-      {displayValue}
+      {end}
       {suffix}
     </span>
   );
@@ -359,7 +290,7 @@ const TRUST_SLIDES = [
     icon: Truck,
     titleEn: '100% Dedicated Full Truckload (Zero Cargo Mixing)',
     titleUr: '100% مخصوص سنگل پارٹی گاڑی (زیرو مکسنگ)',
-    descEn: 'Your entire Shahzore, Mazda, Sample, or Bedford carries only your consignment straight to the destination.',
+    descEn: 'Your entire Shahzor, Mazda, Sample, or Bedford carries only your consignment straight to the destination.',
     descUr: 'پوری گاڑی صرف آپ کے مال کے لیے وقف ہوتی ہے، راستے میں کوئی دوسرا مال یا پارسل مکس نہیں کیا جاتا۔',
     tagEn: 'Dedicated FTL',
     tagUr: 'مخصوص گاڑی',

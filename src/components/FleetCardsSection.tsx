@@ -1,97 +1,166 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { FLEET_DATA } from '../data/companyData';
+import { FLEET_CATEGORIES, FLEET_DATA } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
-import { TiltCard } from './MotionPrimitives';
 import { Vehicle360Viewer } from './Vehicle360Viewer';
 
 export const FleetCardsSection: React.FC = () => {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
+  const fontClass = isUrdu ? 'font-urdu' : 'font-sans';
 
-  const getSingleLineDesc = (id: string) => {
+  const categories = FLEET_CATEGORIES.filter((c) => c.id !== 'all');
+
+  const getCategoryMeta = (id: string) => {
     switch (id) {
-      case 'shehzore': return isUrdu ? 'تیز رفتار لوکل و انٹرسٹی سنگل پارٹی فل گاڑی لوڈنگ۔' : 'Fast Shahzore pickups for local and city-to-city loads.';
-      case 'mazda': return isUrdu ? 'درمیانے درجے کا کارگو اور بین الصوبائی فل ٹرک لوڈ۔' : 'Mid-size 6-wheeler trucks for factory stock and intercity trips.';
-      case 'sample': return isUrdu ? 'توسیع شدہ چیسز اور والیم بیسڈ بلک صنعتی لوڈنگ۔' : 'Extended-body trucks for bulky and high-volume cargo.';
-      case 'bedford': return isUrdu ? 'انتہائی وزنی اور طویل فاصلاتی کارگو و بندرگاہ ٹرانسپورٹ۔' : 'Heavy haulers for steel, machinery, and Karachi Port runs.';
-      default: return '';
+      case 'small-pickup':
+        return {
+          titleEn: 'Small Pickup (Shahzor & JAC)',
+          titleUr: 'چھوٹی پک اپ (Shahzor و JAC)',
+          specEn: '2 Models · 9 ft body',
+          specUr: '2 ماڈلز · 9 فٹ باڈی',
+          descEn: 'Compact full-load pickups for quick city runs, 1–2 room shifting, and shop stock.',
+          descUr: 'تیز شہری ڈلیوری، 1–2 کمروں کی شفٹنگ اور دکان کے سامان کے لیے کمپیکٹ پک اپ۔',
+          targetId: 'shahzor',
+        };
+      case 'mazda':
+        return {
+          titleEn: 'Mazda Trucks (12–20 ft)',
+          titleUr: 'مزدا ٹرکس (12 تا 20 فٹ)',
+          specEn: '5 Sizes · up to 12+ Ton',
+          specUr: '5 سائز · 12+ ٹن تک',
+          descEn: '12 ft, 14 ft (on requirement), 16 ft, 18 ft (7 ft option), and 20 ft commercial trucks.',
+          descUr: '12 و 14 فٹ (ضرورت پر)، 16 فٹ، 18 فٹ (7 فٹ آپشن) اور 20 فٹ کمرشل ٹرکس۔',
+          targetId: 'mazda-16ft',
+        };
+      case 'bedford':
+        return {
+          titleEn: 'Bedford Truck',
+          titleUr: 'Bedford Truck',
+          specEn: '14–16 ft · 22 Ton',
+          specUr: '14–16 فٹ · 22 ٹن',
+          descEn: '14 ft "Rakat Rocket" & 16 ft "Tralo" heavy trucks for machinery, steel, and port runs.',
+          descUr: 'بھاری مشینری، سریا اور کراچی پورٹ روٹس کے لیے 14 فٹ "Rakat Rocket" و 16 فٹ "Tralo"۔',
+          targetId: 'bedford',
+        };
+      case 'sample':
+      default:
+        return {
+          titleEn: 'Sample Truck',
+          titleUr: 'Sample Truck',
+          specEn: '18 Ton · Inter-City',
+          specUr: '18 ٹن · انٹرسٹی',
+          descEn: 'Popular Pakistani medium-to-heavy cargo truck sized between Mazda and Bedford.',
+          descUr: 'مزدا اور بیڈفورڈ کے درمیان کی مقبول پاکستانی 18 ٹن کارگو گاڑی۔',
+          targetId: 'sample',
+        };
     }
   };
 
   return (
-    <section id="fleet-overview" className="py-14 sm:py-18 md:py-20 bg-white border-b border-slate-200">
+    <section
+      id="fleet-overview"
+      className="py-14 sm:py-18 bg-white border-b border-slate-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div data-reveal="" className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <span className={`inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase text-[#a16207] mb-3 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#d9a441]" />
-            {isUrdu ? 'کمرشل ٹرک فلیٹ' : 'Commercial Fleet'}
-            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#d9a441]" />
-          </span>
-          <h2 className={`text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-            {isUrdu ? 'ہر لوڈ کے لیے درست ٹرک، ہر سفر کے لیے مکمل اعتماد' : 'The Right Truck for Every Load'}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <p
+            className={`text-xs font-bold tracking-[0.14em] uppercase text-amber-700 mb-2 ${fontClass}`}
+          >
+            {isUrdu ? 'کمرشل ٹرک فلیٹ' : 'Our Fleet Categories'}
+          </p>
+          <h2
+            className={`text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight ${fontClass}`}
+          >
+            {isUrdu
+              ? '4 کیٹگریز میں 9 مخصوص گاڑیاں'
+              : '9 Dedicated Vehicles Across 4 Categories'}
           </h2>
-          <p className={`mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-            {isUrdu ? 'شہزور سے بیڈفورڈ تک — ہر گاڑی صرف آپ کے مال کے لیے مخصوص، صاف اور پیشہ ورانہ طریقے سے بک کی جاتی ہے۔' : 'From Shahzore pickups to Bedford haulers — every truck is booked exclusively for your cargo with professional handling.'}
+          <p
+            className={`mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed ${fontClass}`}
+          >
+            {isUrdu
+              ? 'Shahzor اور JAC پک اپ سے لے کر 12–20 فٹ Mazda، Sample (18 ٹن) اور Bedford (22 ٹن) تک — ہر گاڑی صرف آپ کے لوڈ کے لیے مخصوص ہوتی ہے۔'
+              : 'From Shahzor and JAC pickups to 12–20 ft Mazda, Sample (18 Ton), and Bedford (22 Ton) trucks — every vehicle is dedicated solely to your load.'}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
-          {FLEET_DATA.map((truck, idx) => {
-            const title = isUrdu ? truck.nameUrdu : truck.nameEnglish;
-            const capacity = isUrdu ? truck.capacityUrdu : truck.capacity;
-            const altText = isUrdu ? (truck.altUrdu || truck.nameUrdu) : (truck.altEnglish || truck.nameEnglish);
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {categories.map((cat) => {
+            const meta = getCategoryMeta(cat.id);
+            const count = FLEET_DATA.filter((v) => v.category === cat.id).length;
+            const img = cat.image || './images/fleet-mazda-6-wheeler.webp';
             return (
-              <TiltCard key={truck.id} id={`fleet-card-${truck.id}`} data-reveal="" data-reveal-variant="zoom-in" style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
-                className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white min-h-[360px] xl:min-h-[380px] shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] hover:shadow-[0_24px_55px_-18px_rgba(15,23,42,0.35)] transition-all duration-300">
-                <div className="relative h-[250px] sm:h-[290px] xl:h-[270px] bg-[radial-gradient(ellipse_at_50%_35%,#f8fafc_0%,#eef2f7_45%,#dbe4ee_100%)] border-b border-slate-200 overflow-hidden">
+              <article
+                key={cat.id}
+                className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col"
+              >
+                <div className="relative h-52 bg-white border-b border-slate-100 p-3 flex items-center justify-center overflow-hidden">
                   <Vehicle360Viewer
-                    src={getAssetUrl(truck.image)}
-                    alt={altText}
+                    src={getAssetUrl(img)}
+                    alt={isUrdu ? meta.titleUr : meta.titleEn}
+                    width={840}
+                    height={560}
                     contain
-                    className="absolute inset-0 z-0"
-                    imageClassName=""
-                    enlargeLabel={isUrdu ? 'بڑا دیکھنے کے لیے کلک کریں' : 'Click to enlarge'}
-                    showBadge={false}
-                    showHint={false}
+                    enlargeLabel={isUrdu ? 'تصویر کا بڑا منظر' : 'Photo Preview'}
                   />
                 </div>
 
-                <div className="relative z-10 p-5 sm:p-6 bg-white">
-                  <div className="space-y-2.5">
-                    <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-700 leading-snug">
-                      {isUrdu ? 'مخصوص FTL' : 'Dedicated FTL'}
-                    </span>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className={`text-lg sm:text-xl font-black text-slate-950 group-hover:text-amber-700 transition-colors leading-snug ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                        {title}
-                      </h3>
-                      <span className={`text-[11px] font-bold text-amber-900 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 whitespace-nowrap ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
-                        {capacity}
-                      </span>
-                    </div>
-                    <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                      {getSingleLineDesc(truck.id)}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <p
+                      className={`text-[11px] font-bold text-amber-700 tabular-nums mb-1.5 ${fontClass}`}
+                    >
+                      {isUrdu ? meta.specUr : meta.specEn}
                     </p>
-                    <div className="pt-3 border-t border-slate-200">
-                      <Link to="/fleet/" className={`inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 transition-all ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                        <span>{isUrdu ? 'تفصیلات دیکھیں' : 'View details'}</span>
-                        <ArrowRight className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 ${isUrdu ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
-                      </Link>
-                    </div>
+                    <h3
+                      className={`text-lg font-black text-slate-950 leading-snug ${fontClass}`}
+                    >
+                      {isUrdu ? meta.titleUr : meta.titleEn}
+                    </h3>
+                    <p
+                      className={`mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed ${fontClass}`}
+                    >
+                      {isUrdu ? meta.descUr : meta.descEn}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <Link
+                      to={`/fleet/#fleet-card-${meta.targetId}`}
+                      className={`min-h-[40px] inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 hover:text-amber-700 transition-colors ${fontClass}`}
+                    >
+                      <span>
+                        {isUrdu
+                          ? `تمام ${count} تفصیلات دیکھیں`
+                          : `View ${count > 1 ? `${count} models` : 'details'}`}
+                      </span>
+                      <ArrowRight
+                        className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 ${
+                          isUrdu ? 'rotate-180 group-hover:-translate-x-0.5' : ''
+                        }`}
+                      />
+                    </Link>
                   </div>
                 </div>
-              </TiltCard>
+              </article>
             );
           })}
         </div>
 
-        <div data-reveal="" className="mt-9 text-center">
-          <Link to="/fleet/" className={`btn-animated inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-950 hover:text-white text-slate-900 font-bold px-6 py-3 text-sm shadow-sm transition-all ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-            <span>{isUrdu ? 'تمام گاڑیاں اور تفصیلات دیکھیں' : 'View all trucks & specs'}</span>
-            <ArrowRight className={`btn-arrow-icon w-4 h-4 ${isUrdu ? 'rotate-180' : ''}`} />
+        <div className="mt-9 text-center">
+          <Link
+            to="/fleet/"
+            className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold px-6 py-3 text-sm shadow-xs transition-colors ${fontClass}`}
+          >
+            <span>
+              {isUrdu
+                ? 'تمام 9 گاڑیوں اور موازنہ ٹیبل دیکھیں'
+                : 'View All 9 Vehicles & Comparison Table'}
+            </span>
+            <ArrowRight className={`w-4 h-4 ${isUrdu ? 'rotate-180' : ''}`} />
           </Link>
         </div>
       </div>

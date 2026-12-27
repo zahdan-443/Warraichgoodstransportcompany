@@ -10,6 +10,7 @@ import {
   MessageCircle,
   ArrowRight,
   ChevronDown,
+  ChevronRight,
   ShieldCheck,
   FileCheck2,
   Package,
@@ -77,18 +78,18 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className={`flex flex-wrap items-center gap-2 text-xs text-slate-300 mb-5 ${
+            className={`flex flex-wrap items-center gap-1.5 text-xs text-slate-300 mb-5 ${
               isUrdu ? 'font-urdu' : 'font-sans'
             }`}
           >
             <Link to="/" className="hover:text-amber-400 transition-colors">
               {isUrdu ? 'مرکزی صفحہ' : 'Home'}
             </Link>
-            <span aria-hidden="true">/</span>
+            <ChevronRight className={`w-3.5 h-3.5 text-slate-500 flex-shrink-0 ${isUrdu ? 'rotate-180' : ''}`} aria-hidden="true" />
             <Link to="/service-areas/" className="hover:text-amber-400 transition-colors">
               {isUrdu ? 'سروس کے علاقے' : 'Service Areas'}
             </Link>
-            <span aria-hidden="true">/</span>
+            <ChevronRight className={`w-3.5 h-3.5 text-slate-500 flex-shrink-0 ${isUrdu ? 'rotate-180' : ''}`} aria-hidden="true" />
             <span className="text-amber-400 font-semibold">
               {isUrdu ? corridor.shortLinkLabelUr : corridor.shortLinkLabelEn}
             </span>
@@ -347,7 +348,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                   </h2>
                 </div>
                 <span className="text-xs font-mono text-slate-500 tabular-nums">
-                  {isUrdu ? '1 تا 28+ ٹن' : '1 – 28+ Tons Range'}
+                  {isUrdu ? '9 گاڑیوں کے آپشنز' : '9 Truck Options'}
                 </span>
               </div>
               <div className="overflow-x-auto">
@@ -443,7 +444,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                   <p className="text-slate-300 leading-relaxed">
                     {isUrdu
                       ? 'طے شدہ وقت پر گاڑی لوڈنگ پوائنٹ پر پہنچتی ہے اور ڈبل ترپال باندھ دی جاتی ہے۔'
-                      : 'Matched Shahzore, Mazda, or Sample truck positions directly at your market lane or factory gate.'}
+                      : 'Matched Shahzor, Mazda, or Sample truck positions directly at your market lane or factory gate.'}
                   </p>
                 </div>
                 <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-1">
@@ -553,7 +554,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                     {isUrdu ? '1 – 2 کمرے / فلیٹ' : '1–2 Rooms / Studio Flat'}
                   </p>
                   <h3 className="font-bold text-slate-950">
-                    {isUrdu ? 'شہزور پک اپ (10–12 فٹ)' : 'Shahzore Pickup (10–12 ft)'}
+                    {isUrdu ? 'شہزور پک اپ' : 'Shahzor Pickup'}
                   </h3>
                   <p className="text-slate-600 leading-relaxed">
                     {isUrdu
@@ -566,7 +567,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                     {isUrdu ? '5 مرلہ تا 1 کنال گھر' : '3-Bedroom / 5 Marla – 1 Kanal Home'}
                   </p>
                   <h3 className="font-bold text-slate-950">
-                    {isUrdu ? 'مزدا 6 وہیلر (14–18 فٹ)' : 'Mazda 6-Wheeler (14–18 ft)'}
+                    {isUrdu ? 'مزدا (12–20 فٹ)' : 'Mazda (12–20 ft)'}
                   </h3>
                   <p className="text-slate-600 leading-relaxed">
                     {isUrdu
@@ -579,7 +580,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                     {isUrdu ? 'بڑا گھر یا مکمل دفتر' : 'Large Residence or Corporate Office'}
                   </p>
                   <h3 className="font-bold text-slate-950">
-                    {isUrdu ? 'سیمپل ایکسٹینڈڈ (18–22 فٹ)' : 'Sample Extended Chassis (18–22 ft)'}
+                    {isUrdu ? 'سیمپل ٹرک' : 'Sample Truck'}
                   </h3>
                   <p className="text-slate-600 leading-relaxed">
                     {isUrdu

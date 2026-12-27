@@ -83,13 +83,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'سمندری اور فیصل آباد گڈز ٹرانسپورٹ',
     metaTitle: 'Goods Transport Samundri & Faisalabad | Warraich Goods',
     metaDescription:
-      'Trusted goods transport in Samundri & Faisalabad since 2008. Book full Shahzore, Mazda, Sample & Bedford trucks near 466 Chowk. Call 0300-5370443.',
+      'Trusted goods transport in Samundri & Faisalabad since 2008. Book full Shahzor, Mazda, Sample & Bedford trucks near 466 Chowk. Call 0300-5370443.',
     badgeEn: 'Head Office Dispatch · Okara - Faisalabad Rd, 466 Chowk, Samundri · Since 2008',
     badgeUr: 'مرکزی دفتر سمندری · اوکاڑہ - فیصل آباد روڈ، 466 چوک · 2008 سے',
     h1En: 'Goods Transport in Samundri & Faisalabad',
     h1Ur: 'سمندری اور فیصل آباد میں بااعتماد گڈز ٹرانسپورٹ',
     heroSummaryEn:
-      'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated Shahzore, Mazda, Sample, and Bedford trucks across Samundri and its 50 km belt — Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Tandlianwala — plus District Faisalabad and 42+ Pakistani cities.',
+      'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated Shahzor, Mazda, Sample, and Bedford trucks across Samundri and its 50 km belt — Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Tandlianwala — plus District Faisalabad and 42+ Pakistani cities.',
     heroSummaryUr:
       'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری اور اس کے 50 کلومیٹر کے قریبی علاقوں — ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور تاندلیانوالہ — سمیت ضلع فیصل آباد اور ملک کے 42+ شہروں کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ فل ٹرک لوڈ سروس دستیاب ہے۔',
     originId: 'samundri',
@@ -216,7 +216,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Do you pick up cargo and home shifting from Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, and Kanjwani?',
         questionUr: 'کیا آپ ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن اور کنجوانی سے بھی ٹرک پک اپ دیتے ہیں؟',
         answerEn:
-          'Yes. Because all of these towns lie within a 20 to 50 km radius of our 466 Chowk office, we dispatch dedicated Shahzore, Mazda, Sample, and Bedford trucks directly to Dijkot, Mureed Wala (Mureedwala), Khiderwala, Rajana (Rajhana), Mamun Kanjan (Mamunkanjan / Manukanjam), Kanjwani, Gojra, and Tandlianwala for grain loads, factory cargo, and house shifting.',
+          'Yes. Because all of these towns lie within a 20 to 50 km radius of our 466 Chowk office, we dispatch dedicated Shahzor, Mazda, Sample, and Bedford trucks directly to Dijkot, Mureed Wala (Mureedwala), Khiderwala, Rajana (Rajhana), Mamun Kanjan (Mamunkanjan / Manukanjam), Kanjwani, Gojra, and Tandlianwala for grain loads, factory cargo, and house shifting.',
         answerUr:
           'جی ہاں، ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور تاندلیانوالہ سمندری سے 20 تا 50 کلومیٹر کے اندر واقع ہیں، اس لیے ہم ان تمام قصبوں اور دیہات سے زرعی اجناس، تجارتی کارگو اور گھریلو شفٹنگ کے لیے براہِ راست مکمل گاڑی فراہم کرتے ہیں۔',
       },
@@ -224,7 +224,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How quickly can a truck reach a Faisalabad factory or Samundri mandi?',
         questionUr: 'فیصل آباد فیکٹری یا سمندری کے قریبی علاقوں میں گاڑی کتنی دیر میں پہنچتی ہے؟',
         answerEn:
-          'For Samundri, Dijkot, Khiderwala, Mureed Wala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Faisalabad industrial zones, Shahzore pickups and Mazda trucks are typically positioned within 1 to 3 hours depending on schedule.',
+          'For Samundri, Dijkot, Khiderwala, Mureed Wala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Faisalabad industrial zones, Shahzor pickups and Mazda trucks are typically positioned within 1 to 3 hours depending on schedule.',
         answerUr:
           'سمندری، ڈجکوٹ، خدر والا، مریدوالا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور فیصل آباد کے صنعتی علاقوں میں شہزور اور مزدا گاڑیاں عموماً 1 سے 3 گھنٹوں میں لوڈنگ کے لیے پہنچ جاتی ہیں۔',
       },
@@ -240,9 +240,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Which truck sizes are available for Samundri goods transport?',
         questionUr: 'سمندری گڈز ٹرانسپورٹ کے لیے کون کون سی گاڑیاں دستیاب ہیں؟',
         answerEn:
-          'We operate 4 truck categories: Shahzore Pickup (1–3.5 tons), Mazda 6-Wheeler (4–10 tons), Sample Extended (8–16 tons), and Bedford Heavy (15–28+ tons).',
+          'We operate 4 truck categories: Shahzor Pickup (9 ft × 5.5 ft), Mazda 6-Wheeler (12–20 ft, up to 12+ Ton), Sample Extended (18 Ton), and Bedford Heavy (22 Ton).',
         answerUr:
-          'ہمارے پاس 4 گاڑیاں دستیاب ہیں: شہزور پک اپ (1 تا 3.5 ٹن)، مزدا 6 وہیلر (4 تا 10 ٹن)، سیمپل ٹرک (8 تا 16 ٹن) اور بیڈفورڈ ہیوی (15 تا 28+ ٹن)۔',
+          'ہمارے پاس 4 گاڑیاں دستیاب ہیں: شہزور پک اپ (9 فٹ)، مزدا 6 وہیلر (10 تا 12+ ٹن)، سیمپل ٹرک (18 ٹن) اور بیڈفورڈ ہیوی (22 ٹن)۔',
       },
     ],
     relatedSlugs: [
@@ -262,13 +262,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'فل ٹرک لوڈ اور واپسی لوڈ سروس پاکستان',
     metaTitle: 'Full Truckload & Backhaul Pakistan | Warraich Goods',
     metaDescription:
-      'Dedicated full truckload (FTL) & discounted backhaul trucks across Pakistan. Book Shahzore, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
+      'Dedicated full truckload (FTL) & discounted backhaul trucks across Pakistan. Book Shahzor, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
     badgeEn: 'Nationwide FTL Network · 42+ Pakistani Cities',
     badgeUr: 'ملک گیر فل ٹرک لوڈ نیٹ ورک · 42+ بڑے شہر',
     h1En: 'Full Truckload (FTL) & Backhaul Services Across Pakistan',
     h1Ur: 'پورے پاکستان میں فل ٹرک لوڈ (FTL) اور بیک ہال سروس',
     heroSummaryEn:
-      'Reserve an entire Shahzore, Mazda, Sample, or Bedford truck exclusively for your cargo or household move across 42+ hubs, or cut return freight costs using our active backhaul fleet heading to Central Punjab.',
+      'Reserve an entire Shahzor, Mazda, Sample, or Bedford truck exclusively for your cargo or household move across 42+ hubs, or cut return freight costs using our active backhaul fleet heading to Central Punjab.',
     heroSummaryUr:
       'اپنے کمرشل مال یا گھریلو سامان کے لیے مکمل شہزور، مزدا، سیمپل یا بیڈفورڈ گاڑی بک کریں، اور ملک کے بڑے شہروں سے وسطی پنجاب آنے والی واپسی گاڑیوں (بیک ہال) پر بچت حاصل کریں۔',
     originId: 'samundri',
@@ -373,11 +373,11 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '03. Axle-Compliant Vehicle Matching (1 Ton to 28+ Tons)',
         headingUr: '03. ایکسل لوڈ کے مطابق 1 ٹن تا 28+ ٹن گاڑیوں کا انتخاب',
         bodyEn: [
-          'Hiring a truck that is too large wastes budget, while overloading a light pickup risks motorway scale penalties. Our dispatchers match your exact tonnage and carton dimensions across Shahzore Pickups (1–3.5T), Mazda 6-Wheelers (4–10T), Sample Extended Trucks (8–16T), and Bedford Heavy Haulers (15–28+T).',
+          'Hiring a truck that is too large wastes budget, while overloading a light pickup risks motorway scale penalties. Our dispatchers match your exact load and dimensions across Shahzor (9 ft × 5.5 ft) and JAC (9 ft × approx. 6 ft) pickups, 12–20 ft Mazda trucks (10–12+ Ton), Sample Truck (18 Ton), and Bedford Truck (14–16 ft, 22 Ton).',
           'Every dispatch includes transparent PKR rates agreed upfront, driver mobile access, computerized scale slips, and signed POD confirmation.',
         ],
         bodyUr: [
-          'ضرورت سے بڑی گاڑی کرایہ بڑھاتی ہے جبکہ اوور لوڈنگ موٹروے قوانین کے خلاف ہے۔ ہم آپ کے وزن کے مطابق شہزور (1–3.5 ٹن)، مزدا (4–10 ٹن)، سیمپل (8–16 ٹن) یا بیڈفورڈ (15–28+ ٹن) منتخب کرتے ہیں۔',
+          'ضرورت سے بڑی گاڑی کرایہ بڑھاتی ہے جبکہ اوور لوڈنگ موٹروے قوانین کے خلاف ہے۔ ہم آپ کے وزن کے مطابق شہزور (9 ft × 5.5 ft)، مزدا (12–20 ft, up to 12+ Ton)، سیمپل (18 Ton) یا بیڈفورڈ (22 Ton) منتخب کرتے ہیں۔',
           'ہر سفر میں واضح پیشگی کرایہ، ڈرائیور کا نمبر، کمپیوٹرائزڈ کانٹا پرچی اور دستخط شدہ رسید (POD) شامل ہوتی ہے۔',
         ],
       },
@@ -387,7 +387,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'What does Full Truckload (FTL) mean at Warraich Goods?',
         questionUr: 'وڑائچ گڈز میں فل ٹرک لوڈ (FTL) سروس سے کیا مراد ہے؟',
         answerEn:
-          'FTL means you reserve an entire Shahzore, Mazda, Sample, or Bedford vehicle exclusively for your shipment with zero loose-parcel mixing.',
+          'FTL means you reserve an entire Shahzor, Mazda, Sample, or Bedford vehicle exclusively for your shipment with zero loose-parcel mixing.',
         answerUr:
           'فل ٹرک لوڈ کا مطلب ہے کہ پوری شہزور، مزدا، سیمپل یا بیڈفورڈ گاڑی صرف آپ کے مال کے لیے بک کی جاتی ہے اور کسی اور کا سامان ساتھ نہیں رکھا جاتا۔',
       },
@@ -433,7 +433,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'لاہور تا سمندری و سمندری تا لاہور ٹرک سروس',
     metaTitle: 'Lahore to Samundri Truck & Backhaul | Warraich Goods',
     metaDescription:
-      'Daily two-way M-3 Motorway trucks between Lahore & Samundri/Faisalabad. Book Shahzore, Mazda, Sample & Bedford trucks at fair rates. Call 0300-5370443.',
+      'Daily two-way M-3 Motorway trucks between Lahore & Samundri/Faisalabad. Book Shahzor, Mazda, Sample & Bedford trucks at fair rates. Call 0300-5370443.',
     badgeEn: 'M-3 Express Corridor · Two-Way Same-Day Trucks',
     badgeUr: 'M-3 موٹروے ایکسپریس · دونوں اطراف سیم ڈے گاڑیاں',
     h1En: 'Lahore ↔ Samundri Goods Transport & Same-Day Backhaul',
@@ -451,7 +451,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     distanceEn: '185 km M-3 Express',
     distanceUr: '185 کلومیٹر M-3 روٹ',
     image: 'images/fleet-shahzore-pickup.webp',
-    imageAltEn: 'Shahzore commercial pickup for Lahore and Samundri same-day M-3 transport',
+    imageAltEn: 'Shahzor commercial pickup for Lahore and Samundri same-day M-3 transport',
     imageAltUr: 'لاہور اور سمندری کے درمیان سیم ڈے ٹرانسپورٹ کے لیے شہزور پک اپ',
     shortLinkLabelEn: 'Lahore ↔ Samundri',
     shortLinkLabelUr: 'لاہور ↔ سمندری',
@@ -459,7 +459,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsTitleUr: 'لاہور M-3 ایکسپریس روٹ کی خصوصی سہولیات',
     highlightsEn: [
       'Direct M-3 Samundri Interchange routing reaches unloading gates in 2.5 to 3.5 hours',
-      'Compact Shahzore pickups built for narrow Akbari Mandi, Brandreth & Shah Alam lanes',
+      'Compact Shahzor pickups built for narrow Akbari Mandi, Brandreth & Shah Alam lanes',
       'Return backhaul rates for Lahore wholesale buyers and outbound dispatch from Samundri',
       'No 2–3 day Ravi Road truck adda waiting — straight loading to destination doorstep',
     ],
@@ -521,7 +521,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingUr: '01. M-3 موٹروے پر دونوں اطراف سیم ڈے سروس',
         bodyEn: [
           'Because M-3 Motorway joins Samundri Interchange directly to Lahore, our fleet runs this 185 km stretch every day—carrying crops, flour, and textile freight toward Lahore in the morning and returning with wholesale hardware, groceries, and household moves back home.',
-          'Rather than parking cartons at Ravi Road addas for days waiting on a shared loader, traders and families book a dedicated Shahzore or Mazda and receive their shipment near 466 Chowk, Samundri, or their warehouse the very same day.',
+          'Rather than parking cartons at Ravi Road addas for days waiting on a shared loader, traders and families book a dedicated Shahzor or Mazda and receive their shipment near 466 Chowk, Samundri, or their warehouse the very same day.',
         ],
         bodyUr: [
           'M-3 موٹروے کے سمندری انٹرچینج سے لاہور براہِ راست جڑنے کی وجہ سے ہماری گاڑیاں روزانہ یہ 185 کلومیٹر کا سفر طے کرتی ہیں۔ صبح سمندری سے زرعی و صنعتی مال لاہور جاتا ہے اور واپسی پر تجارتی اسٹاک سمندری آتا ہے۔',
@@ -532,11 +532,11 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '02. Navigating Lahore’s Inner Wholesale Markets & Industrial Estates',
         headingUr: '02. لاہور کے پرہجوم بازاروں اور انڈسٹریل اسٹیٹس سے پک اپ',
         bodyEn: [
-          'Inner Lahore hubs like Brandreth Road, Akbari Mandi, Shah Alam Market, and Urdu Bazar restrict heavy rigs during daytime hours. Our nimble 1–3.5 ton Shahzore pickups collect orders cleanly between tight lanes, while 4–10 ton Mazda 6-Wheelers and Sample bodies handle bulk factory loading at Sundar Industrial Estate, Kot Lakhpat, and Manga Mandi.',
+          'Inner Lahore hubs like Brandreth Road, Akbari Mandi, Shah Alam Market, and Urdu Bazar restrict heavy rigs during daytime hours. Our nimble 9 ft Shahzor pickups collect orders cleanly between tight lanes, while 12–20 ft Mazda 6-Wheelers and Sample bodies handle bulk factory loading at Sundar Industrial Estate, Kot Lakhpat, and Manga Mandi.',
           'For residential moves in DHA, Bahria Town, Model Town, or Johar Town, every truck carries clean mats and extra furniture ropes.',
         ],
         bodyUr: [
-          'برانڈرتھ روڈ، اکبری منڈی اور شاہ عالم مارکیٹ جیسے تنگ علاقوں میں ہماری 1 تا 3.5 ٹن شہزور پک اپ آسانی سے داخل ہو کر مال لوڈ کرتی ہے، جبکہ سندر اسٹیٹ اور کوٹ لکھپت کے لیے مزدا و سیمپل ٹرک دستیاب ہیں۔',
+          'برانڈرتھ روڈ، اکبری منڈی اور شاہ عالم مارکیٹ جیسے تنگ علاقوں میں ہماری 9 فٹ شہزور پک اپ آسانی سے داخل ہو کر مال لوڈ کرتی ہے، جبکہ سندر اسٹیٹ اور کوٹ لکھپت کے لیے مزدا و سیمپل ٹرک دستیاب ہیں۔',
           'ڈی ایچ اے، بحریہ ٹاؤن اور جوہر ٹاؤن سے گھریلو شفٹنگ کے لیے صاف باڈی اور اضافی رسیوں کا انتظام کیا جاتا ہے۔',
         ],
       },
@@ -558,7 +558,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How long does a truck take between Lahore and Samundri?',
         questionUr: 'لاہور اور سمندری کے درمیان گاڑی پہنچنے میں کتنا وقت لگتا ہے؟',
         answerEn:
-          'Via the M-3 Motorway, a dedicated Shahzore or Mazda truck normally completes the trip in 2.5 to 3.5 hours in either direction.',
+          'Via the M-3 Motorway, a dedicated Shahzor or Mazda truck normally completes the trip in 2.5 to 3.5 hours in either direction.',
         answerUr:
           'M-3 موٹروے کے ذریعے شہزور یا مزدا گاڑی عموماً 2.5 سے 3.5 گھنٹوں میں سمندری اور لاہور کے درمیان سفر مکمل کر لیتی ہے۔',
       },
@@ -574,7 +574,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Do you handle house shifting between Lahore and Samundri?',
         questionUr: 'کیا لاہور اور سمندری کے درمیان گھر کا سامان شفٹ کرنے کی گاڑی ملتی ہے؟',
         answerEn:
-          'Yes. Dedicated Shahzore pickups suit 1–2 room setups and Mazda 6-wheelers carry full household furniture with waterproof tarpaulins.',
+          'Yes. Dedicated Shahzor pickups suit 1–2 room setups and Mazda 6-wheelers carry full household furniture with waterproof tarpaulins.',
         answerUr:
           'جی ہاں، چھوٹے گھر کے لیے شہزور پک اپ اور مکمل گھر کے فرنیچر و سامان کے لیے واٹر پروف ترپال والی مزدا گاڑی بک کی جاتی ہے۔',
       },
@@ -629,13 +629,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsTitleEn: 'Port Clearance & Long-Haul Axle Compliance',
     highlightsTitleUr: 'کراچی پورٹ لوڈنگ اور ایکسل لوڈ قوانین کی پاسداری',
     highlightsEn: [
-      'Heavy Bedford (15–28+ tons) & Sample Extended (8–16 tons) suited for containers, steel & plant cargo',
+      'Heavy Bedford (22 Ton) & Sample Extended (18 Ton) suited for containers, steel & plant cargo',
       'Direct pickups at Mauripur Truck Stand, KPT, Port Qasim, SITE, Korangi, Landhi & Jodia Bazar',
       'Mandatory computerized weighbridge slips complying strictly with NHA & M-5 axle limits',
       'Balanced two-way pricing: textile/grain outbound to Karachi & imported raw material return to Samundri',
     ],
     highlightsUr: [
-      'بندرگاہ، اسٹیل اور مشینری کے وزنی مال کے لیے بیڈفورڈ ہیوی (15–28+ ٹن) اور سیمپل (8–16 ٹن)',
+      'بندرگاہ، اسٹیل اور مشینری کے وزنی مال کے لیے بیڈفورڈ ہیوی (22 Ton) اور سیمپل (18 Ton)',
       'ماڑی پور، کے پی ٹی، پورٹ قاسم، سائٹ، کورنگی، لانڈھی اور جوڑیا بازار سے براہِ راست لوڈنگ',
       'نیشنل ہائی وے اور M-5 ایکسل لوڈ قوانین کے مطابق کمپیوٹرائزڈ کانٹا پرچی لازمی',
       'سمندری سے کراچی ٹیکسٹائل/اجناس روانگی اور کراچی سے واپسی امپورٹڈ مال کے لیے مناسب ریٹ',
@@ -691,7 +691,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '01. Heavy-Duty Freight Across 1,180 km Between Karachi & Samundri',
         headingUr: '01. کراچی اور سمندری کے درمیان 1,180 کلومیٹر ہیوی مال برداری',
         bodyEn: [
-          'Hauling industrial tonnage nearly 1,200 kilometers across Sindh and Punjab demands heavy-chassis frames and seasoned highway drivers. Warraich Goods dispatches 15–28+ ton Bedford trucks, 8–16 ton Sample Extended rigs, and 4–10 ton Mazda 6-Wheelers cleanly along N-5, M-5, and M-4 between Karachi and Samundri/Faisalabad.',
+          'Hauling industrial tonnage nearly 1,200 kilometers across Sindh and Punjab demands heavy-chassis frames and seasoned highway drivers. Warraich Goods dispatches 22-Ton Bedford trucks, 18-Ton Sample Extended rigs, and 12–20 ft Mazda 6-Wheelers cleanly along N-5, M-5, and M-4 between Karachi and Samundri/Faisalabad.',
           'Our Karachi dispatch covers Mauripur, Hawke’s Bay, KPT, Port Qasim, SITE, Korangi, Landhi, Jodia Bazar, and Shershah Steel Market. Covered securely against coastal humidity and desert dust, your truck never mixes outside cargo.',
         ],
         bodyUr: [
@@ -755,7 +755,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         answerEn:
           'Our Bedford Heavy Hauler (15 to 28+ tons) is built specifically for heavy steel coils, plant machinery, and bulk port freight.',
         answerUr:
-          '20 ٹن یا اس سے زائد وزنی لوہے، گارڈرز اور مشینری کے لیے ہمارا بیڈفورڈ ہیوی ٹرک (15 تا 28+ ٹن) سب سے بہترین انتخاب ہے۔',
+          '20 ٹن یا اس سے زائد وزنی لوہے، گارڈرز اور مشینری کے لیے ہمارا بیڈفورڈ ہیوی ٹرک (22 ٹن) سب سے بہترین انتخاب ہے۔',
       },
     ],
     relatedSlugs: [
@@ -775,7 +775,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'اسلام آباد تا سمندری و سمندری تا اسلام آباد ٹرک سروس',
     metaTitle: 'Islamabad to Samundri Truck Booking | Warraich Goods',
     metaDescription:
-      'Safe home shifting & cargo transport between Islamabad & Samundri via M-2 & M-4 Motorways. Book Shahzore, Mazda & heavy trucks. Call 0300-5370443.',
+      'Safe home shifting & cargo transport between Islamabad & Samundri via M-2 & M-4 Motorways. Book Shahzor, Mazda & heavy trucks. Call 0300-5370443.',
     badgeEn: 'M-2 & M-4 All-Motorway · Home Shifting & Commercial',
     badgeUr: 'M-2 و M-4 موٹروے · گھریلو شفٹنگ و کمرشل',
     h1En: 'Islamabad ↔ Samundri Home Shifting & Truck Booking',
@@ -852,7 +852,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     twoWayNoteUr:
       'سمندری/فیصل آباد سے اسلام آباد شفٹنگ اور اسلام آباد کے سیکٹرز سے واپسی سمندری دونوں اطراف محفوظ سروس۔',
     specLabelEn:
-      'Room-matched vehicles (Shahzore 1–2 rooms / Mazda 3+ rooms) · Salt Range rain-shield tarpaulins standard.',
+      'Room-matched vehicles (Shahzor 1–2 rooms / Mazda 3+ rooms) · Salt Range rain-shield tarpaulins standard.',
     specLabelUr:
       'گھر کے سائز کے مطابق گاڑی (شہزور 1–2 کمرے / مزدا مکمل گھر) · ڈبل واٹر پروف ترپال شامل ہے۔',
     fleetHeadingEn: 'Household & Commercial Trucks for Islamabad ↔ Samundri',
@@ -863,7 +863,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingUr: '01. M-2 اور M-4 موٹروے پر جھٹکوں سے پاک گھریلو شفٹنگ',
         bodyEn: [
           'Relocating a family residence or corporate office between Samundri/Faisalabad and Islamabad calls for clean trucks, punctual loading crews, and zero rough GT Road vibrations. Driving via M-2 and M-4 Motorways through Kallar Kahar and Pindi Bhattian keeps wardrobes, glass tops, LED TVs, and appliances safe across 345 km.',
-          'A Shahzore pickup handles 1–2 room flats neatly, while a 14–18 ft Mazda 6-Wheeler carries an entire 5-marla to 1-kanal home on one trip.',
+          'A Shahzor pickup handles 1–2 room flats neatly, while a 16–18 ft Mazda 6-Wheeler carries an entire 5-marla to 1-kanal home on one trip.',
         ],
         bodyUr: [
           'سمندری یا فیصل آباد اور اسلام آباد کے درمیان گھر یا دفتر شفٹ کرتے وقت صاف گاڑی اور ہموار راستہ سب سے اہم ہوتا ہے۔ M-2 اور M-4 موٹروے پر کلر کہار اور پنڈی بھٹیاں کے راستے 345 کلومیٹر کا سفر بغیر جھٹکوں کے طے ہوتا ہے۔',
@@ -908,9 +908,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Which truck suits a 3-bedroom house move from Islamabad?',
         questionUr: 'اسلام آباد سے 3 بیڈروم گھر شفٹ کرنے کے لیے کون سی گاڑی بہتر ہے؟',
         answerEn:
-          'A Mazda 6-Wheeler (14–18 ft body) fits standard 3-bedroom furniture, appliances, and cartons comfortably on one trip; smaller flats use a Shahzore pickup.',
+          'A Mazda 6-Wheeler (16–18 ft body) fits standard 3-bedroom furniture, appliances, and cartons comfortably on one trip; smaller flats use a Shahzor pickup.',
         answerUr:
-          '3 بیڈروم گھر کے مکمل فرنیچر اور سامان کے لیے مزدا 6 وہیلر (14 تا 18 فٹ باڈی) بہترین رہتی ہے جبکہ مختصر سامان شہزور میں آ جاتا ہے۔',
+          '3 بیڈروم گھر کے مکمل فرنیچر اور سامان کے لیے مزدا 6 وہیلر (16 تا 18 فٹ باڈی) بہترین رہتی ہے جبکہ مختصر سامان شہزور میں آ جاتا ہے۔',
       },
       {
         questionEn: 'Can you collect commercial cargo from Sector I-9 or I-10 factories?',
@@ -946,7 +946,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'ملتان تا سمندری و سمندری تا ملتان ٹرانسپورٹ',
     metaTitle: 'Multan to Samundri Goods Transport | Warraich Goods',
     metaDescription:
-      'Daily M-4 Motorway trucks between Multan, South Punjab & Samundri/Faisalabad. Book Shahzore, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
+      'Daily M-4 Motorway trucks between Multan, South Punjab & Samundri/Faisalabad. Book Shahzor, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
     badgeEn: 'M-4 Direct Link · Agricultural & Industrial Fleet',
     badgeUr: 'براہِ راست M-4 روٹ · زرعی و صنعتی کارگو',
     h1En: 'Multan ↔ Samundri Agricultural & Industrial Transport',
@@ -1045,11 +1045,11 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '02. Dedicated Tonnage for Fertilizer, Cotton & Grain Chains',
         headingUr: '02. کھاد، کپاس اور اجناس کی سپلائی کے لیے مخصوص ٹرک',
         bodyEn: [
-          'South Punjab’s agricultural trade moves heavy tonnage in fertilizer, seed bags, pesticides, cotton bales, and poultry feed into Samundri, Tandlianwala, Kamalia, and Faisalabad. We serve bulk weights cleanly on 8–16 ton Extended Sample trucks and 15–28+ ton Bedfords, alongside Mazda 6-Wheelers and Shahzore pickups for faster retail stock.',
+          'South Punjab’s agricultural trade moves heavy tonnage in fertilizer, seed bags, pesticides, cotton bales, and poultry feed into Samundri, Tandlianwala, Kamalia, and Faisalabad. We serve bulk weights cleanly on 18 Ton Extended Sample trucks and 22-Ton Bedfords, alongside Mazda 6-Wheelers and Shahzor pickups for faster retail stock.',
           'Every vehicle carries one customer’s load alone so edible grains, seeds, and fertilizer sacks never risk contamination.',
         ],
         bodyUr: [
-          'جنوبی پنجاب سے کھاد، بیج، زرعی ادویات، روئی اور پولٹری فیڈ کی بڑی کھیپ سمندری، تاندلیانوالہ اور فیصل آباد آتی ہے، جس کے لیے ہمارے پاس سیمپل (8–16 ٹن) اور بیڈفورڈ (15–28+ ٹن) جبکہ درمیانے لوڈ کے لیے مزدا و شہزور دستیاب ہیں۔',
+          'جنوبی پنجاب سے کھاد، بیج، زرعی ادویات، روئی اور پولٹری فیڈ کی بڑی کھیپ سمندری، تاندلیانوالہ اور فیصل آباد آتی ہے، جس کے لیے ہمارے پاس سیمپل (18 Ton) اور بیڈفورڈ (22 Ton) جبکہ درمیانے لوڈ کے لیے مزدا و شہزور دستیاب ہیں۔',
           'سنگل پارٹی بکنگ کے تحت آپ کے بیج، کھاد یا فوڈ آئٹمز کے ساتھ کسی دوسرے کا سامان شامل نہیں کیا جاتا۔',
         ],
       },
@@ -1071,7 +1071,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How long does it take to haul cargo between Multan and Samundri?',
         questionUr: 'ملتان اور سمندری کے درمیان مال پہنچنے میں کتنا وقت لگتا ہے؟',
         answerEn:
-          'Via the M-4 Motorway, a full Shahzore, Mazda, or Sample truck usually completes the trip in 3.5 to 4.5 hours.',
+          'Via the M-4 Motorway, a full Shahzor, Mazda, or Sample truck usually completes the trip in 3.5 to 4.5 hours.',
         answerUr:
           'M-4 موٹروے کے راستے ملتان اور سمندری کے درمیان گاڑی پہنچنے میں عموماً 3.5 سے 4.5 گھنٹے لگتے ہیں۔',
       },
@@ -1117,7 +1117,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'راولپنڈی تا سمندری و سمندری تا راولپنڈی ٹرک سروس',
     metaTitle: 'Rawalpindi to Samundri Truck Loads | Warraich Goods',
     metaDescription:
-      'Two-way trucks between Rawalpindi markets, Saddar & Chakri and Samundri via M-2 & M-4. Book Shahzore, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
+      'Two-way trucks between Rawalpindi markets, Saddar & Chakri and Samundri via M-2 & M-4. Book Shahzor, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
     badgeEn: 'Potohar & Central Punjab · M-2 / M-4 Corridor',
     badgeUr: 'راولپنڈی و سمندری روٹ · M-2 و M-4 موٹروے',
     h1En: 'Rawalpindi ↔ Samundri Commercial Cargo & Shifting',
@@ -1213,14 +1213,14 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         ],
       },
       {
-        headingEn: '02. Agile Shahzore Pickups for Old Bazar Lanes & Larger Rigs for IJP/Rawat',
+        headingEn: '02. Agile Shahzor Pickups for Old Bazar Lanes & Larger Rigs for IJP/Rawat',
         headingUr: '02. تنگ بازاروں کے لیے شہزور اور بڑے گوداموں کے لیے مزدا و سیمپل',
         bodyEn: [
-          'Dense wholesale streets around Raja Bazar, Bohar Bazar, and City Saddar leave narrow windows for commercial loading. Our 1–3.5 ton Shahzore pickups handle compact shop and flat collections effortlessly, while 4–10 ton Mazda 6-Wheelers and 8–16 ton Sample Extended rigs load at spacious IJP Road, Pirwadhai, Chakri, and Rawat godowns.',
+          'Dense wholesale streets around Raja Bazar, Bohar Bazar, and City Saddar leave narrow windows for commercial loading. Our 9 ft Shahzor pickups handle compact shop and flat collections effortlessly, while 12–20 ft Mazda 6-Wheelers and 18-Ton Sample Extended rigs load at spacious IJP Road, Pirwadhai, Chakri, and Rawat godowns.',
           'Your sealed cargo stays aboard one single vehicle from pickup gate to doorstep—never repacked at any intermediate stand.',
         ],
         bodyUr: [
-          'راجہ بازار اور بوہر بازار جیسے پرہجوم علاقوں میں لوڈنگ کے لیے ہماری 1 تا 3.5 ٹن شہزور پک اپ آسانی سے پہنچ جاتی ہے، جبکہ آئی جے پی روڈ، پیر ودہائی، چکری اور روات کے بڑے گوداموں کے لیے مزدا و سیمپل ٹرک دستیاب ہیں۔',
+          'راجہ بازار اور بوہر بازار جیسے پرہجوم علاقوں میں لوڈنگ کے لیے ہماری 9 فٹ شہزور پک اپ آسانی سے پہنچ جاتی ہے، جبکہ آئی جے پی روڈ، پیر ودہائی، چکری اور روات کے بڑے گوداموں کے لیے مزدا و سیمپل ٹرک دستیاب ہیں۔',
           'آپ کا سامان راستے میں کسی دوسرے اڈے پر اتارا یا بدلا نہیں جاتا۔',
         ],
       },
@@ -1242,7 +1242,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Can you dispatch a truck from Pirwadhai or Raja Bazar to Samundri?',
         questionUr: 'کیا پیر ودہائی یا راجہ بازار سے سمندری کے لیے گاڑی مل سکتی ہے؟',
         answerEn:
-          'Yes. We regularly dispatch Shahzore pickups and Mazda trucks for commercial lots around Pirwadhai, IJP Road, Ganjmandi, Raja Bazar, and Rawat.',
+          'Yes. We regularly dispatch Shahzor pickups and Mazda trucks for commercial lots around Pirwadhai, IJP Road, Ganjmandi, Raja Bazar, and Rawat.',
         answerUr:
           'جی ہاں، پیر ودہائی، آئی جے پی روڈ، گنج منڈی، راجہ بازار اور روات سے سمندری کے لیے شہزور اور مزدا گاڑیاں باقاعدگی سے بک کی جاتی ہیں۔',
       },
@@ -1258,7 +1258,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Do you support military or government family shifting from Rawalpindi?',
         questionUr: 'کیا راولپنڈی سے سرکاری یا فیملی شفٹنگ کے لیے ٹرک سروس دستیاب ہے؟',
         answerEn:
-          'Yes. We provide clean tarpaulin-covered Shahzore and Mazda trucks with official bilty receipts for household transfers between Rawalpindi and Samundri.',
+          'Yes. We provide clean tarpaulin-covered Shahzor and Mazda trucks with official bilty receipts for household transfers between Rawalpindi and Samundri.',
         answerUr:
           'جی ہاں، چکلالہ، صدر، بحریہ ٹاؤن اور ڈی ایچ اے سے سمندری و فیصل آباد فیملی شفٹنگ کے لیے صاف گاڑیاں مع باقاعدہ بلٹی دستیاب ہیں۔',
       },
@@ -1375,7 +1375,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '01. Direct KP–Punjab Motorway Corridor (7 to 8.5 Hours)',
         headingUr: '01. خیبرپختونخوا تا پنجاب براہِ راست موٹروے کوریڈور (7 تا 8.5 گھنٹے)',
         bodyEn: [
-          'Moving commercial cargo between Khyber Pakhtunkhwa and Central Punjab requires experienced drivers accustomed to Attock crossings, highway toll corridors, and clean inter-provincial documentation. Warraich Goods runs Mazda 6-Wheelers, Sample Extended rigs, Bedford haulers, and Shahzore pickups nonstop via M-1, M-2, and M-4.',
+          'Moving commercial cargo between Khyber Pakhtunkhwa and Central Punjab requires experienced drivers accustomed to Attock crossings, highway toll corridors, and clean inter-provincial documentation. Warraich Goods runs Mazda 6-Wheelers, Sample Extended rigs, Bedford haulers, and Shahzor pickups nonstop via M-1, M-2, and M-4.',
           'Rather than cross-loading shipments onto unfamiliar local trucks at Attock or Rawalpindi, your cargo rides untouched inside one booked vehicle between Peshawar and Samundri/Faisalabad.',
         ],
         bodyUr: [
@@ -1437,7 +1437,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Do you book home shifting between Peshawar and Samundri?',
         questionUr: 'کیا پشاور اور سمندری کے درمیان گھر کا سامان شفٹ کرنے کی سروس دستیاب ہے؟',
         answerEn:
-          'Yes. Dedicated Shahzore pickups and Mazda 6-Wheelers covered with double waterproof tarpaulins are available via 0300-5370443 (office 9 AM – 6 PM, WhatsApp 24/7).',
+          'Yes. Dedicated Shahzor pickups and Mazda 6-Wheelers covered with double waterproof tarpaulins are available via 0300-5370443 (office 9 AM – 6 PM, WhatsApp 24/7).',
         answerUr:
           'جی ہاں، گھریلو سامان کی محفوظ شفٹنگ کے لیے ڈبل ترپال والی شہزور یا مزدا گاڑی 0300-5370443 پر بک کی جا سکتی ہے (دفتر 9 تا 6، واٹس ایپ 24/7)۔',
       },
@@ -1459,13 +1459,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'گوجرہ گڈز ٹرانسپورٹ اور شفٹنگ',
     metaTitle: 'Goods Transport & Truck Booking Gojra | Warraich Goods',
     metaDescription:
-      'Dedicated full-truckload goods transport and home shifting in Gojra across Pakistan. Book Shahzore, Mazda, Sample & Bedford via M-4. Call 0300-5370443.',
+      'Dedicated full-truckload goods transport and home shifting in Gojra across Pakistan. Book Shahzor, Mazda, Sample & Bedford via M-4. Call 0300-5370443.',
     badgeEn: 'Gojra & M-4 Interchange · Dispatched from Samundri HQ · Since 2008',
     badgeUr: 'گوجرہ و M-4 انٹرچینج · مرکزی دفتر سمندری ڈسپیچ · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Gojra',
     h1Ur: 'گوجرہ میں بااعتماد گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
     heroSummaryEn:
-      'Located just 25–30 km from our 466 Chowk, Samundri head office, Warraich Goods Transport Company provides fast Shahzore, Mazda, Sample, and Bedford truck positioning across Gojra Ghalla Mandi, M-4 Interchange, and residential colonies for nationwide FTL freight and home shifting.',
+      'Located just 25–30 km from our 466 Chowk, Samundri head office, Warraich Goods Transport Company provides fast Shahzor, Mazda, Sample, and Bedford truck positioning across Gojra Ghalla Mandi, M-4 Interchange, and residential colonies for nationwide FTL freight and home shifting.',
     heroSummaryUr:
       'سمندری 466 چوک ہیڈ آفس سے محض 25 تا 30 کلومیٹر کی مسافت پر وڑائچ گڈز ٹرانسپورٹ کمپنی گوجرہ غلہ منڈی، شوگر ملز، M-4 انٹرچینج اور رہائشی کالونیوں سے پورے پاکستان کے لیے مکمل گاڑی (FTL) اور گھریلو شفٹنگ کی تیز رفتار سروس فراہم کرتی ہے۔',
     originId: 'gojra',
@@ -1546,7 +1546,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '01. Fast Dispatch from Samundri HQ to Gojra Mandis & Mills',
         headingUr: '01. سمندری ہیڈ آفس سے گوجرہ منڈیوں اور ملز کے لیے فوری ڈسپیچ',
         bodyEn: [
-          'Because Gojra lies roughly 28 km west of our 466 Chowk, Samundri yard along the direct Samundri–Gojra Road, we position empty Shahzore, Mazda, Sample, and Bedford trucks quickly without middleman delays.',
+          'Because Gojra lies roughly 28 km west of our 466 Chowk, Samundri yard along the direct Samundri–Gojra Road, we position empty Shahzor, Mazda, Sample, and Bedford trucks quickly without middleman delays.',
           'Grain commission agents in Gojra Ghalla Mandi, flour millers, and poultry feed suppliers rely on our single-party full truckload policy so crops and mill stock never mix with unknown parcels.',
         ],
         bodyUr: [
@@ -1558,11 +1558,11 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '02. Dedicated Home & Office Shifting from Gojra Nationwide',
         headingUr: '02. گوجرہ سے پورے پاکستان میں گھریلو اور دفتری شفٹنگ',
         bodyEn: [
-          'Families moving between Gojra and Lahore, Islamabad, Rawalpindi, Multan, or Karachi can book a dedicated 10–12 ft Shahzore pickup for 1–2 room flats or a 14–18 ft Mazda 6-Wheeler for full 5-Marla to 1-Kanal houses.',
+          'Families moving between Gojra and Lahore, Islamabad, Rawalpindi, Multan, or Karachi can book a dedicated 9 ft Shahzor pickup for 1–2 room flats or a 16–18 ft Mazda 6-Wheeler for full 5-Marla to 1-Kanal houses.',
           'Every shifting vehicle arrives clean with heavy waterproof tarpaulins, verified driver contact details, and direct door-to-door unloading without intermediate stand transfers.',
         ],
         bodyUr: [
-          'گوجرہ سے لاہور، اسلام آباد، راولپنڈی، ملتان یا کراچی منتقل ہونے والے خاندان 1 تا 2 کمروں کے لیے شہزور پک اپ اور پورے گھر کے فرنیچر کے لیے 14 تا 18 فٹ مزدا 6 وہیلر بک کر سکتے ہیں۔',
+          'گوجرہ سے لاہور، اسلام آباد، راولپنڈی، ملتان یا کراچی منتقل ہونے والے خاندان 1 تا 2 کمروں کے لیے شہزور پک اپ اور پورے گھر کے فرنیچر کے لیے 16 تا 18 فٹ مزدا 6 وہیلر بک کر سکتے ہیں۔',
           'ہر شفٹنگ گاڑی صاف ستھری باڈی، مضبوط واٹر پروف ترپال اور ڈرائیور کے ذاتی موبائل نمبر کے ساتھ دروازے سے دروازے تک براہِ راست ڈلیوری فراہم کرتی ہے۔',
         ],
       },
@@ -1584,7 +1584,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How quickly can a truck reach Gojra after booking?',
         questionUr: 'بکنگ کے بعد گوجرہ میں گاڑی کتنی دیر میں پہنچ جاتی ہے؟',
         answerEn:
-          'Since our Samundri dispatch yard is about 28 km away, matched Shahzore and Mazda trucks usually reach Gojra within 30 to 45 minutes.',
+          'Since our Samundri dispatch yard is about 28 km away, matched Shahzor and Mazda trucks usually reach Gojra within 30 to 45 minutes.',
         answerUr:
           'ہمارا سمندری دفتر گوجرہ سے تقریباً 28 کلومیٹر کے فاصلے پر ہے، اس لیے شہزور یا مزدا گاڑی عموماً 30 سے 45 منٹ میں لوڈنگ پوائنٹ پر پہنچ جاتی ہے۔',
       },
@@ -1592,7 +1592,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Do you provide home shifting from Gojra to Islamabad or Lahore?',
         questionUr: 'کیا گوجرہ سے اسلام آباد یا لاہور گھر شفٹ کرنے کے لیے گاڑی مل جاتی ہے؟',
         answerEn:
-          'Yes. We provide dedicated Shahzore and Mazda trucks via the M-4 Motorway for direct door-to-door household shifting from Gojra to Lahore, Islamabad, Rawalpindi, Multan, and Karachi.',
+          'Yes. We provide dedicated Shahzor and Mazda trucks via the M-4 Motorway for direct door-to-door household shifting from Gojra to Lahore, Islamabad, Rawalpindi, Multan, and Karachi.',
         answerUr:
           'جی ہاں، گوجرہ سے لاہور، اسلام آباد، راولپنڈی، ملتان اور کراچی کے لیے M-4 موٹروے کے ذریعے مخصوص شہزور اور مزدا گاڑیاں دستیاب ہیں۔',
       },
@@ -1622,7 +1622,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'ٹوبہ ٹیک سنگھ گڈز ٹرانسپورٹ',
     metaTitle: 'Goods Transport Toba Tek Singh | Warraich Goods',
     metaDescription:
-      'Reliable truck booking & home shifting in Toba Tek Singh across Pakistan. Shahzore, Mazda, Sample & Bedford via M-4 & Rajana Road. Call 0300-5370443.',
+      'Reliable truck booking & home shifting in Toba Tek Singh across Pakistan. Shahzor, Mazda, Sample & Bedford via M-4 & Rajana Road. Call 0300-5370443.',
     badgeEn: 'Toba Tek Singh & Rajana Belt · Samundri HQ Dispatch · Since 2008',
     badgeUr: 'ٹوبہ ٹیک سنگھ و رجانہ روڈ · مرکزی دفتر سمندری ڈسپیچ · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Toba Tek Singh',
@@ -1648,7 +1648,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsTitleUr: 'ٹوبہ ٹیک سنگھ ڈسپیچ کی خصوصیات',
     highlightsEn: [
       'Direct dispatch via dualized Samundri–Rajana–Toba Tek Singh Road in 45–60 minutes',
-      'Full household & office shifting with clean dedicated Mazda 6-Wheeler and Shahzore pickups',
+      'Full household & office shifting with clean dedicated Mazda 6-Wheeler and Shahzor pickups',
       'Agricultural grains, citrus/produce packaging, textile stock, and poultry supplies across Pakistan',
       'Central verified booking at 0300-5370443 with written bilty (NTN 7779394-1) and scale slip',
     ],
@@ -1721,7 +1721,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '02. Safe Family & Office Shifting Across Pakistan',
         headingUr: '02. ٹوبہ ٹیک سنگھ سے ملک بھر میں محفوظ فیملی و آفس شفٹنگ',
         bodyEn: [
-          'We match your home or office inventory to the exact truck size — Shahzore pickups for compact 1–2 room moves, Mazda 6-Wheelers for 5-Marla to 1-Kanal residences, and Sample extended trucks for larger commercial or institutional moves.',
+          'We match your home or office inventory to the exact truck size — Shahzor pickups for compact 1–2 room moves, Mazda 6-Wheelers for 5-Marla to 1-Kanal residences, and Sample extended trucks for larger commercial or institutional moves.',
           'Double waterproof PVC tarpaulins protect furniture, mattresses, and electronics against highway dust and sudden rain from loading gate to destination.',
         ],
         bodyUr: [
@@ -1755,9 +1755,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Which truck is best for a 3-bedroom house move from Toba Tek Singh?',
         questionUr: 'ٹوبہ ٹیک سنگھ سے 3 بیڈروم گھر شفٹ کرنے کے لیے کون سی گاڑی بہتر ہے؟',
         answerEn:
-          'A 14–18 ft Mazda 6-Wheeler is ideal for most 3-bedroom or 5–10 Marla house moves, carrying all furniture and appliances in one dedicated trip.',
+          'A 16–18 ft Mazda 6-Wheeler is ideal for most 3-bedroom or 5–10 Marla house moves, carrying all furniture and appliances in one dedicated trip.',
         answerUr:
-          '3 بیڈروم یا 5 تا 10 مرلہ گھر کا مکمل سامان ایک ہی ٹرپ میں محفوظ طریقے سے لے جانے کے لیے 14 تا 18 فٹ مزدا 6 وہیلر سب سے موزوں ہے۔',
+          '3 بیڈروم یا 5 تا 10 مرلہ گھر کا مکمل سامان ایک ہی ٹرپ میں محفوظ طریقے سے لے جانے کے لیے 16 تا 18 فٹ مزدا 6 وہیلر سب سے موزوں ہے۔',
       },
       {
         questionEn: 'How do I confirm a truck rate from Toba Tek Singh?',
@@ -1785,13 +1785,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'تاندلیانوالہ گڈز ٹرانسپورٹ',
     metaTitle: 'Goods Transport Tandlianwala | Warraich Goods',
     metaDescription:
-      'Book Shahzore, Mazda, Sample & Bedford trucks in Tandlianwala (22 km from Samundri HQ) for sugar, grain & home shifting. Call 0300-5370443.',
+      'Book Shahzor, Mazda, Sample & Bedford trucks in Tandlianwala (22 km from Samundri HQ) for sugar, grain & home shifting. Call 0300-5370443.',
     badgeEn: 'Tandlianwala & M-3 Corridor · 22 km from Samundri HQ · Since 2008',
     badgeUr: 'تاندلیانوالہ و M-3 کوریڈور · سمندری آفس سے 22 کلومیٹر · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Tandlianwala',
     h1Ur: 'تاندلیانوالہ میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
     heroSummaryEn:
-      'Only 21–23 km east of our 466 Chowk, Samundri head office, Warraich Goods Transport Company dispatches dedicated Shahzore, Mazda, Sample, and Bedford trucks to Tandlianwala sugar mills, Ghalla Mandi, Kanjwani, and residential areas for nationwide transport.',
+      'Only 21–23 km east of our 466 Chowk, Samundri head office, Warraich Goods Transport Company dispatches dedicated Shahzor, Mazda, Sample, and Bedford trucks to Tandlianwala sugar mills, Ghalla Mandi, Kanjwani, and residential areas for nationwide transport.',
     heroSummaryUr:
       '466 چوک سمندری ہیڈ آفس سے محض 21 تا 23 کلومیٹر کے فاصلے پر واقع تاندلیانوالہ کی شوگر ملز، غلہ منڈی، کنجوانی اور رہائشی علاقوں کے لیے پورے پاکستان میں فوری فل ٹرک لوڈ اور گھریلو شفٹنگ سروس۔',
     originId: 'tandlianwala',
@@ -1803,7 +1803,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     distanceEn: '22 km from Samundri HQ · All Pakistan',
     distanceUr: 'سمندری ہیڈ آفس سے 22 کلومیٹر · ملک بھر',
     image: 'images/fleet-shahzore-pickup.webp',
-    imageAltEn: 'Shahzore and commercial truck transport in Tandlianwala by Warraich Goods',
+    imageAltEn: 'Shahzor and commercial truck transport in Tandlianwala by Warraich Goods',
     imageAltUr: 'تاندلیانوالہ میں شہزور اور کمرشل ٹرک ٹرانسپورٹ - وڑائچ گڈز',
     shortLinkLabelEn: 'Tandlianwala',
     shortLinkLabelUr: 'تاندلیانوالہ',
@@ -1884,7 +1884,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '02. Sugar Mill, Agri-Mandi & Nationwide FTL Loads',
         headingUr: '02. شوگر ملز، غلہ منڈی اور ملک گیر کمرشل لوڈنگ',
         bodyEn: [
-          'From 3-ton Shahzore seed and fertilizer deliveries to 16-ton Sample and 28-ton Bedford sugar and grain shipments bound for KP, Sindh, or major Punjab cities, every truck operates under strict single-party FTL terms.',
+          'From 9 ft Shahzor seed and fertilizer deliveries to 18-ton Sample and 22-ton Bedford sugar and grain shipments bound for KP, Sindh, or major Punjab cities, every truck operates under strict single-party FTL terms.',
           'We issue computerized weighbridge slips immediately after loading and protect bagged commodities with double waterproof tarpaulins.',
         ],
         bodyUr: [
@@ -1896,7 +1896,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '03. Stress-Free Home Shifting from Tandlianwala',
         headingUr: '03. تاندلیانوالہ سے گھر اور دفتر کی محفوظ شفٹنگ',
         bodyEn: [
-          'Moving household goods from Tandlianwala or Kanjwani to Faisalabad, Lahore, or Islamabad is handled with dedicated Shahzore and Mazda trucks, careful tie-downs, and direct delivery without stand transfers.',
+          'Moving household goods from Tandlianwala or Kanjwani to Faisalabad, Lahore, or Islamabad is handled with dedicated Shahzor and Mazda trucks, careful tie-downs, and direct delivery without stand transfers.',
         ],
         bodyUr: [
           'تاندلیانوالہ یا کنجوانی سے فیصل آباد، لاہور یا اسلام آباد گھر شفٹ کرنے کے لیے مخصوص شہزور اور مزدا گاڑیاں بغیر کسی اڈہ تبدیلی کے براہِ راست منزل پر پہنچتی ہیں۔',
@@ -1916,9 +1916,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Can you load heavy Bedford or Sample trucks for sugar & grain mills?',
         questionUr: 'کیا شوگر ملز اور غلہ منڈی کے لیے بیڈفورڈ یا سیمپل ٹرک دستیاب ہیں؟',
         answerEn:
-          'Yes. 8–16 ton Sample trucks and 15–28+ ton Bedford haulers are available with FBR NTN 7779394-1 billing and computerized weight slips.',
+          'Yes. 18-Ton Sample trucks and 22-Ton Bedford haulers are available with FBR NTN 7779394-1 billing and computerized weight slips.',
         answerUr:
-          'جی ہاں، 8 تا 16 ٹن سیمپل اور 15 تا 28+ ٹن بیڈفورڈ ٹرک NTN 7779394-1 بلٹی اور کانٹا پرچی کے ساتھ دستیاب ہیں۔',
+          'جی ہاں، 18 ٹن سیمپل اور 22 ٹن بیڈفورڈ ٹرک NTN 7779394-1 بلٹی اور کانٹا پرچی کے ساتھ دستیاب ہیں۔',
       },
       {
         questionEn: 'Do you also serve Kanjwani and Mamunkanjan near Tandlianwala?',
@@ -1946,13 +1946,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'کمالیہ گڈز اور کھدر ٹرانسپورٹ',
     metaTitle: 'Goods Transport Kamalia & Khaddar | Warraich Goods',
     metaDescription:
-      'Dedicated truck transport in Kamalia for Khaddar textiles, sugar mills, grains & home shifting across Pakistan. Book Shahzore, Mazda & Sample. 0300-5370443.',
+      'Dedicated truck transport in Kamalia for Khaddar textiles, sugar mills, grains & home shifting across Pakistan. Book Shahzor, Mazda & Sample. 0300-5370443.',
     badgeEn: 'Kamalia Khaddar & Agro Belt · Samundri HQ Dispatch · Since 2008',
     badgeUr: 'کمالیہ کھدر و زرعی کوریڈور · سمندری ہیڈ آفس ڈسپیچ · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Kamalia',
     h1Ur: 'کمالیہ میں کھدر، کمرشل کارگو اور گھریلو شفٹنگ سروس',
     heroSummaryEn:
-      'Serving Kamalia’s renowned Khaddar weaving hubs, sugar mills, poultry farms, and residential neighborhoods, Warraich Goods dispatches moisture-protected Shahzore, Mazda, Sample, and Bedford trucks nationwide from our nearby Samundri head office.',
+      'Serving Kamalia’s renowned Khaddar weaving hubs, sugar mills, poultry farms, and residential neighborhoods, Warraich Goods dispatches moisture-protected Shahzor, Mazda, Sample, and Bedford trucks nationwide from our nearby Samundri head office.',
     heroSummaryUr:
       'کمالیہ کے مشہور کھدر بازار، پاور لومز، شوگر ملز، پولٹری فارمز اور رہائشی علاقوں کے لیے سمندری ہیڈ آفس سے پورے پاکستان میں مکمل واٹر پروف گاڑیوں کے ذریعے کمرشل مال برداری اور گھریلو شفٹنگ۔',
     originId: 'kamalia',
@@ -2034,7 +2034,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingUr: '01. کمالیہ کھدر اور ٹیکسٹائل کارگو کی محفوظ ترسیل',
         bodyEn: [
           'Kamalia Khaddar traders and weaving factories ship high-value fabric lots to wholesale markets in Lahore, Karachi, Rawalpindi, Islamabad, and Peshawar. Even minor moisture or friction from mixed freight can damage finished cloth.',
-          'Warraich Goods assigns strictly dedicated Shahzore, Mazda, and Sample trucks with clean decks, rope tie-downs, and double waterproof PVC tarpaulins so every bale arrives dry and intact.',
+          'Warraich Goods assigns strictly dedicated Shahzor, Mazda, and Sample trucks with clean decks, rope tie-downs, and double waterproof PVC tarpaulins so every bale arrives dry and intact.',
         ],
         bodyUr: [
           'کمالیہ کے کھدر تاجر اور ویونگ فیکٹریاں لاہور، کراچی، راولپنڈی، اسلام آباد اور پشاور کی منڈیوں میں قیمتی کپڑا بھجواتی ہیں۔ عام مکس گاڑیوں میں نمی یا رگڑ سے کپڑے کو نقصان کا خطرہ رہتا ہے۔',
@@ -2074,10 +2074,10 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
           'ہر گاڑی پر دوہری مضبوط واٹر پروف ترپال کس کر باندھی جاتی ہے اور روانگی سے قبل مکمل جانچ کی جاتی ہے۔',
       },
       {
-        questionEn: 'Can I book a single Shahzore or Mazda from Kamalia to Lahore or Karachi?',
+        questionEn: 'Can I book a single Shahzor or Mazda from Kamalia to Lahore or Karachi?',
         questionUr: 'کیا کمالیہ سے لاہور یا کراچی کے لیے شہزور یا مزدا بک ہو سکتی ہے؟',
         answerEn:
-          'Yes. Dedicated Shahzore pickups, Mazda 6-Wheelers, Sample trucks, and Bedford haulers are available year-round via 0300-5370443.',
+          'Yes. Dedicated Shahzor pickups, Mazda 6-Wheelers, Sample trucks, and Bedford haulers are available year-round via 0300-5370443.',
         answerUr:
           'جی ہاں، کمالیہ سے لاہور، کراچی اور دیگر تمام شہروں کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیاں 0300-5370443 پر بک کی جا سکتی ہیں۔',
       },
@@ -2107,13 +2107,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'جڑانوالہ گڈز ٹرانسپورٹ اور شفٹنگ',
     metaTitle: 'Goods Transport & Shifting Jaranwala | Warraich Goods',
     metaDescription:
-      'Fast full-truckload transport & home shifting in Jaranwala. Book Shahzore, Mazda, Sample & Bedford for rice, cotton, textiles & moves. Call 0300-5370443.',
+      'Fast full-truckload transport & home shifting in Jaranwala. Book Shahzor, Mazda, Sample & Bedford for rice, cotton, textiles & moves. Call 0300-5370443.',
     badgeEn: 'Jaranwala Agri & Textile Belt · M-3 Access · Since 2008',
     badgeUr: 'جڑانوالہ زرعی و ٹیکسٹائل بیلٹ · M-3 موٹروے رسائی · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Jaranwala',
     h1Ur: 'جڑانوالہ میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
     heroSummaryEn:
-      'Connecting Jaranwala’s rice and flour mills, cotton ginning units, sugar mills, and residential sectors with Lahore, Karachi, Islamabad, and all major Pakistani markets using dedicated Shahzore, Mazda, Sample, and Bedford trucks.',
+      'Connecting Jaranwala’s rice and flour mills, cotton ginning units, sugar mills, and residential sectors with Lahore, Karachi, Islamabad, and all major Pakistani markets using dedicated Shahzor, Mazda, Sample, and Bedford trucks.',
     heroSummaryUr:
       'جڑانوالہ کی رائس و فلور ملز، کاٹن جننگ فیکٹریوں، شوگر ملز اور رہائشی علاقوں کو لاہور، کراچی، اسلام آباد اور ملک بھر کی منڈیوں سے ملانے والی تیز اور محفوظ فل ٹرک لوڈ (FTL) اور گھریلو شفٹنگ سروس۔',
     originId: 'jaranwala',
@@ -2195,7 +2195,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingUr: '01. لاہور، کھرڑیانوالہ اور M-3 انڈسٹریل سٹی سے تیز رابطہ',
         bodyEn: [
           'Sitting directly between Faisalabad’s Khurrianwala industrial corridor and the Lahore–Jaranwala highway, Jaranwala businesses require dependable single-party trucks that load on time without waiting at crowded stands.',
-          'Our Samundri dispatch desk coordinates Shahzore, Mazda, Sample, and Bedford trucks straight to your factory gate or Ghalla Mandi shop.',
+          'Our Samundri dispatch desk coordinates Shahzor, Mazda, Sample, and Bedford trucks straight to your factory gate or Ghalla Mandi shop.',
         ],
         bodyUr: [
           'فیصل آباد کھرڑیانوالہ انڈسٹریل کوریڈور اور لاہور جڑانوالہ شاہراہ کے درمیان واقع ہونے کی وجہ سے جڑانوالہ کے تاجروں کو بروقت سنگل پارٹی ٹرک کی ضرورت رہتی ہے۔',
@@ -2266,7 +2266,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'اوکاڑہ گڈز ٹرانسپورٹ اور شفٹنگ',
     metaTitle: 'Goods Transport & Truck Booking Okara | Warraich Goods',
     metaDescription:
-      'FTL truck transport & home shifting in Okara via Okara Bypass & N-5. Book Shahzore, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
+      'FTL truck transport & home shifting in Okara via Okara Bypass & N-5. Book Shahzor, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
     badgeEn: 'Okara Bypass & N-5 GT Road · Direct Link to Samundri HQ · Since 2008',
     badgeUr: 'اوکاڑہ بائی پاس و N-5 جی ٹی روڈ · سمندری آفس سے براہِ راست لنک · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Okara',
@@ -2353,7 +2353,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '01. Cold-Storage Potato, Maize & Agro Dispatch from Okara',
         headingUr: '01. اوکاڑہ کولڈ اسٹوریج، آلو اور مکئی کی ملک گیر ترسیل',
         bodyEn: [
-          'Okara is one of Pakistan’s largest hubs for potato and maize production. During peak harvest and cold-storage dispatch windows, traders need reliable 10-ton Mazda, 16-ton Sample, and 28-ton Bedford haulers that reach loading docks promptly.',
+          'Okara is one of Pakistan’s largest hubs for potato and maize production. During peak harvest and cold-storage dispatch windows, traders need reliable 10-ton Mazda, 18-ton Sample, and 22-ton Bedford haulers that reach loading docks promptly.',
           'Our Samundri office connects straight onto Okara Bypass (~63 km), supplying inspected trucks with NHA axle-compliant computer scale slips and double tarpaulins.',
         ],
         bodyUr: [
@@ -2375,7 +2375,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '03. Verified Household & Cantt Transfer Shifting in Okara',
         headingUr: '03. اوکاڑہ میں گھریلو اور سرکاری تبادلہ شفٹنگ',
         bodyEn: [
-          'We arrange dedicated Shahzore pickups and Mazda 6-Wheelers for families and officers transferring to or from Okara Cantt and residential colonies, complete with written bilty records and upfront rates.',
+          'We arrange dedicated Shahzor pickups and Mazda 6-Wheelers for families and officers transferring to or from Okara Cantt and residential colonies, complete with written bilty records and upfront rates.',
         ],
         bodyUr: [
           'اوکاڑہ کینٹ اور رہائشی کالونیوں میں سرکاری و فیملی تبادلوں پر گھر شفٹنگ کے لیے تحریری بلٹی اور شفاف کرایہ کے ساتھ مخصوص شہزور اور مزدا گاڑیاں فراہم کی جاتی ہیں۔',
@@ -2395,7 +2395,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Can families book home shifting from Okara Cantt or Bypass?',
         questionUr: 'کیا اوکاڑہ کینٹ یا بائی پاس سے گھر شفٹ کرنے کے لیے گاڑی مل جاتی ہے؟',
         answerEn:
-          'Yes. Call or WhatsApp 0300-5370443 to book a dedicated Shahzore or Mazda truck with double waterproof tarpaulins for any city in Pakistan.',
+          'Yes. Call or WhatsApp 0300-5370443 to book a dedicated Shahzor or Mazda truck with double waterproof tarpaulins for any city in Pakistan.',
         answerUr:
           'جی ہاں، پورے پاکستان کے کسی بھی شہر میں گھر شفٹ کرنے کے لیے 0300-5370443 پر شہزور یا مزدا گاڑی بک کی جا سکتی ہے۔',
       },
@@ -2425,7 +2425,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'ساہیوال گڈز ٹرانسپورٹ اور شفٹنگ',
     metaTitle: 'Goods Transport & Shifting Sahiwal | Warraich Goods',
     metaDescription:
-      'Dedicated truck booking & home shifting in Sahiwal, Chichawatni & Yusafwala across Pakistan. Book Shahzore, Mazda, Sample & Bedford. Call 0300-5370443.',
+      'Dedicated truck booking & home shifting in Sahiwal, Chichawatni & Yusafwala across Pakistan. Book Shahzor, Mazda, Sample & Bedford. Call 0300-5370443.',
     badgeEn: 'Sahiwal Industrial Estate & N-5 · Samundri HQ Link · Since 2008',
     badgeUr: 'ساہیوال انڈسٹریل اسٹیٹ و N-5 · سمندری آفس لنک · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Sahiwal',
@@ -2452,7 +2452,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsEn: [
       'Direct ~53 km access from Samundri HQ to Sahiwal Industrial Estate & Ghalla Mandi',
       'Ideal for dairy/food packaging, maize, cotton ginning, cold-storage & machinery loads',
-      'Clean single-party Shahzore & Mazda trucks for family home & office shifting',
+      'Clean single-party Shahzor & Mazda trucks for family home & office shifting',
       'Official FBR NTN 7779394-1 tax invoicing, computerized scale slips & signed PODs',
     ],
     highlightsUr: [
@@ -2524,7 +2524,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '02. Home & Office Shifting Across Punjab & Pakistan',
         headingUr: '02. ساہیوال سے پنجاب اور ملک بھر میں گھریلو و دفتری شفٹنگ',
         bodyEn: [
-          'Residents of Farid Town, Shadman Town, Scheme No. 2, and Civil Lines relocating to Lahore, Multan, Islamabad, or Karachi can book clean Shahzore or Mazda trucks dedicated solely to their household items.',
+          'Residents of Farid Town, Shadman Town, Scheme No. 2, and Civil Lines relocating to Lahore, Multan, Islamabad, or Karachi can book clean Shahzor or Mazda trucks dedicated solely to their household items.',
         ],
         bodyUr: [
           'فرید ٹاؤن، شادمان ٹاؤن، سول لائنز اور دیگر کالونیوں سے لاہور، ملتان، اسلام آباد یا کراچی منتقل ہونے والے خاندان صرف اپنے سامان کے لیے مخصوص شہزور یا مزدا بک کر سکتے ہیں۔',
@@ -2584,13 +2584,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'جھنگ گڈز ٹرانسپورٹ اور شفٹنگ',
     metaTitle: 'Goods Transport & Shifting Jhang | Warraich Goods',
     metaDescription:
-      'Dedicated full-truckload freight & home shifting in Jhang & Shorkot across Pakistan. Book Shahzore, Mazda, Sample & Bedford via M-4. Call 0300-5370443.',
+      'Dedicated full-truckload freight & home shifting in Jhang & Shorkot across Pakistan. Book Shahzor, Mazda, Sample & Bedford via M-4. Call 0300-5370443.',
     badgeEn: 'Jhang, Shorkot & M-4 Access · Samundri HQ Dispatch · Since 2008',
     badgeUr: 'جھنگ، شورکوٹ و M-4 کوریڈور · سمندری آفس ڈسپیچ · 2008 سے',
     h1En: 'Goods Transport & Home Shifting in Jhang',
     h1Ur: 'جھنگ میں گڈز ٹرانسپورٹ اور گھریلو شفٹنگ سروس',
     heroSummaryEn:
-      'Serving Jhang Sadar, Satellite Town, Shorkot, and cotton/sugar mill zones across District Jhang, Warraich Goods dispatches dedicated Shahzore, Mazda, Sample, and Bedford trucks nationwide via M-4 Motorway links and our Samundri head office.',
+      'Serving Jhang Sadar, Satellite Town, Shorkot, and cotton/sugar mill zones across District Jhang, Warraich Goods dispatches dedicated Shahzor, Mazda, Sample, and Bedford trucks nationwide via M-4 Motorway links and our Samundri head office.',
     heroSummaryUr:
       'جھنگ صدر، سیٹلائٹ ٹاؤن، شورکوٹ اور ضلع جھنگ کی کاٹن و شوگر ملز کے لیے M-4 موٹروے اور سمندری ہیڈ آفس کے ذریعے پورے پاکستان میں مکمل گاڑی (FTL) اور گھریلو شفٹنگ کی سروس۔',
     originId: 'jhang',
@@ -2611,7 +2611,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsEn: [
       'Fast routing via Gojra/Toba Tek Singh & M-4 Motorway Interchanges (Shorkot & Gojra)',
       'Heavy-duty Bedford (28T+) and Sample (16T) trucks for cotton ginning, sugar & grain mills',
-      'Clean Shahzore and Mazda trucks for safe family home shifting & officer relocations',
+      'Clean Shahzor and Mazda trucks for safe family home shifting & officer relocations',
       'Direct central dispatch at 0300-5370443 with NTN 7779394-1 bilty & double tarpaulins',
     ],
     highlightsUr: [
@@ -2683,10 +2683,10 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingEn: '02. Dedicated Home Shifting in Jhang Sadar, Satellite Town & Shorkot',
         headingUr: '02. جھنگ صدر، سیٹلائٹ ٹاؤن اور شورکوٹ میں گھریلو شفٹنگ',
         bodyEn: [
-          'Whether relocating a 2-room apartment in a Shahzore pickup or a full family residence in a 14–18 ft Mazda 6-Wheeler, your household goods travel exclusively in one vehicle directly to your new home.',
+          'Whether relocating a 2-room apartment in a Shahzor pickup or a full family residence in a 16–18 ft Mazda 6-Wheeler, your household goods travel exclusively in one vehicle directly to your new home.',
         ],
         bodyUr: [
-          'چاہے شہزور پک اپ میں مختصر سامان ہو یا 14 تا 18 فٹ مزدا میں پورے گھر کا فرنیچر، آپ کا سامان بغیر کسی مکسنگ کے براہِ راست نئے گھر پہنچایا جاتا ہے۔',
+          'چاہے شہزور پک اپ میں مختصر سامان ہو یا 16 تا 18 فٹ مزدا میں پورے گھر کا فرنیچر، آپ کا سامان بغیر کسی مکسنگ کے براہِ راست نئے گھر پہنچایا جاتا ہے۔',
         ],
       },
       {
@@ -2713,9 +2713,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Which heavy truck do you offer for cotton bales and grain from Jhang?',
         questionUr: 'جھنگ سے کپاس کی گانٹھوں اور غلہ کے لیے کون سا ہیوی ٹرک دستیاب ہے؟',
         answerEn:
-          'We offer 8–16 ton Sample extended trucks for high-volume cotton bales and 15–28+ ton Bedford haulers for long-haul bulk grain and industrial cargo.',
+          'We offer 18-Ton Sample extended trucks for high-volume cotton bales and 22-Ton Bedford haulers for long-haul bulk grain and industrial cargo.',
         answerUr:
-          'کپاس کی گانٹھوں کے لیے 8 تا 16 ٹن سیمپل ایکسٹینڈڈ ٹرک اور طویل روٹس کے بھاری کارگو کے لیے 15 تا 28+ ٹن بیڈفورڈ ٹرک دستیاب ہیں۔',
+          'کپاس کی گانٹھوں کے لیے 18 ٹن سیمپل ایکسٹینڈڈ ٹرک اور طویل روٹس کے بھاری کارگو کے لیے 22 ٹن بیڈفورڈ ٹرک دستیاب ہیں۔',
       },
       {
         questionEn: 'How do I book a home shifting truck from Jhang?',

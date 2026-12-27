@@ -42,9 +42,9 @@ export const CookieConsentBanner: React.FC = () => {
       role="dialog"
       aria-label={isUrdu ? 'کوکیز کی رضامندی اور پرائیویسی' : 'Cookie Consent & Privacy Preferences'}
       dir={isUrdu ? 'rtl' : 'ltr'}
-      className="fixed bottom-4 left-3 right-24 sm:left-6 sm:right-28 z-40 max-w-xl"
+      className="fixed bottom-[76px] left-3 right-3 sm:left-5 sm:right-auto lg:bottom-6 lg:left-6 z-40 sm:max-w-md mb-[env(safe-area-inset-bottom)] lg:mb-0"
     >
-      <div className="bg-slate-950 text-slate-100 border border-slate-700 rounded-xl shadow-2xl p-3.5 sm:p-4">
+      <div className="bg-slate-950 text-slate-100 border border-slate-700 rounded-xl shadow-2xl p-3 sm:p-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/30 flex items-center justify-center flex-shrink-0 mt-0.5">

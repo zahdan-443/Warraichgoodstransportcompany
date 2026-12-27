@@ -30,7 +30,7 @@ const VERIFY_FIELDS = [
   {
     en: 'Vehicle Registration Number',
     ur: 'گاڑی نمبر',
-    descEn: 'Lets you match the arriving Shahzore, Mazda, Sample, or Bedford truck against your receipt.',
+    descEn: 'Lets you match the arriving Shahzor, Mazda, Sample, or Bedford truck against your receipt.',
     descUr: 'آمد پر شہزور، مزدا، سیمپل یا بیڈفورڈ گاڑی کے نمبر کو بلٹی سے میچ کرنے کی سہولت۔',
   },
   {

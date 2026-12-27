@@ -32,10 +32,10 @@ const IMAGE_META_BY_PATH: Record<string, { type: string; width: number; height: 
 const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
   {
     path: '/',
-    titleEn: 'Warraich Goods | Samundri & Faisalabad Truck Transport',
+    titleEn: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     titleUr: 'وڑائچ گڈز ٹرانسپورٹ کمپنی | سمندری و فیصل آباد',
     descriptionEn:
-      'Reliable Goods Transport Company in Samundri (50 km radius) & Faisalabad. Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
+      'Trusted Goods Transport in Samundri (50 km radius) & Faisalabad. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     descriptionUr:
       'سمندری (50 کلومیٹر دائرہ) اور فیصل آباد سے پورے پاکستان کے لیے محفوظ مال برداری۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/`,
@@ -47,10 +47,10 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
   },
   {
     path: '/fleet',
-    titleEn: 'Mazda, Shahzore & Bedford Truck Booking | Warraich Goods',
+    titleEn: 'Truck Rental in Samundri | Shahzor, Mazda & Bedford',
     titleUr: 'مزدا، شہزور اور بیڈفورڈ ٹرک بکنگ | وڑائچ گڈز',
     descriptionEn:
-      'Shahzore pickups, Mazda trucks, Sample and Bedford heavy haulers for home shifting and commercial transport across Pakistan. Call 0300-5370443.',
+      '9 dedicated vehicles: Shahzor, JAC, 12–20 ft Mazda, Bedford (22 Ton) & Sample (18 Ton) trucks for shifting & commercial cargo. Call 0300-5370443.',
     descriptionUr:
       'شہزور پک اپ، مزدا 6 وہیلر، سیمپل ٹرک اور بیڈفورڈ ہیوی ٹرکس کے ذریعے پورے پاکستان میں محفوظ مال برداری اور گھریلو شفٹنگ۔ فون: 0300-5370443',
     canonicalUrl: `${BASE_SITE_URL}/fleet/`,
@@ -80,7 +80,7 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'Goods Transport Rate & Booking | Warraich Goods',
     titleUr: 'گڈز ٹرانسپورٹ کرایہ و بکنگ | وڑائچ گڈز',
     descriptionEn:
-      'Check goods transport rate factors in Pakistan & book Shahzore, Mazda, Sample or Bedford trucks from Samundri & Faisalabad. Call 0300-5370443.',
+      'Get a WhatsApp quote for Shahzor, JAC, Mazda, Bedford or Sample trucks. Home shifting, commercial cargo & return loads to Samundri. Call 0300-5370443.',
     descriptionUr:
       'پاکستان میں گڈز ٹرانسپورٹ کا کرایہ معلوم کرنے کے اصول سمجھیں اور سمندری و فیصل آباد سے مکمل گاڑی بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/booking/`,

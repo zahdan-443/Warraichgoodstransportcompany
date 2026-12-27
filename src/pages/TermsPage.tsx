@@ -39,7 +39,7 @@ export const TermsPage: React.FC = () => {
     : [
         {
           title: '1. Dedicated Full-Truckload (FTL) Policy',
-          body: 'Warraich Goods Transport Company books whole dedicated trucks exclusively for a single shipper per trip (Shahzore, Mazda, Sample, and Bedford). We do not accept mixed loose parcels or shared LTL packages.',
+          body: 'Warraich Goods Transport Company books whole dedicated trucks exclusively for a single shipper per trip (Shahzor, JAC, Mazda, Sample, and Bedford). We do not accept mixed loose parcels or shared LTL packages.',
         },
         {
           title: '2. Official Written Bilty & Weighbridge Slips',

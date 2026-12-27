@@ -5,11 +5,12 @@ import {
   ArrowUp,
   Youtube,
   Facebook,
+  Instagram,
   Star,
   Share2,
   Check,
   Twitter,
-  Linkedin,
+  AtSign,
   MapPin,
   MessageCircle
 } from 'lucide-react';
@@ -77,18 +78,6 @@ export const Footer: React.FC = () => {
               <span>WhatsApp</span>
             </a>
 
-            {/* YouTube Channel */}
-            <a
-              href={COMPANY_INFO.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
-              aria-label="Warraich Goods YouTube Channel"
-            >
-              <Youtube className="w-4 h-4 fill-current text-red-500" />
-              <span>YouTube</span>
-            </a>
-
             {/* Facebook Page */}
             <a
               href={COMPANY_INFO.facebookUrl}
@@ -101,16 +90,52 @@ export const Footer: React.FC = () => {
               <span>Facebook</span>
             </a>
 
-            {/* LinkedIn Company Page */}
+            {/* Instagram Profile */}
             <a
-              href={COMPANY_INFO.linkedinUrl}
+              href={COMPANY_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-90 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              aria-label="Warraich Goods Instagram Profile"
+            >
+              <Instagram className="w-4 h-4" />
+              <span>Instagram</span>
+            </a>
+
+            {/* Threads Profile */}
+            <a
+              href={COMPANY_INFO.threadsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
-              aria-label="Warraich Goods LinkedIn Company Page"
+              aria-label="Warraich Goods Threads Profile"
             >
-              <Linkedin className="w-4 h-4 fill-current text-sky-400" />
-              <span>LinkedIn</span>
+              <AtSign className="w-4 h-4 text-white" />
+              <span>Threads</span>
+            </a>
+
+            {/* YouTube Channel */}
+            <a
+              href={COMPANY_INFO.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              aria-label="Warraich Goods YouTube Channel"
+            >
+              <Youtube className="w-4 h-4 fill-current text-red-500" />
+              <span>YouTube</span>
+            </a>
+
+            {/* X (Twitter) Profile */}
+            <a
+              href={COMPANY_INFO.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 bg-black hover:bg-slate-800 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              aria-label="Warraich Goods X Profile"
+            >
+              <Twitter className="w-4 h-4 fill-current" />
+              <span>X</span>
             </a>
 
             {/* Google Maps Office Location */}
@@ -182,16 +207,16 @@ export const Footer: React.FC = () => {
               <span>{isUrdu ? 'فیس بک پر شیئر' : 'Share Facebook'}</span>
             </a>
 
-            {/* Share on LinkedIn */}
+            {/* Share on WhatsApp */}
             <a
-              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`${shareTitle} ${shareUrl}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm"
-              aria-label="Share on LinkedIn"
+              className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm"
+              aria-label="Share on WhatsApp"
             >
-              <Linkedin className="w-3.5 h-3.5 fill-current" />
-              <span>LinkedIn</span>
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>WhatsApp</span>
             </a>
 
             {/* Share on Twitter / X */}

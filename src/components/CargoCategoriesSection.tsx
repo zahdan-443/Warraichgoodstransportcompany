@@ -37,10 +37,10 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
         'Direct single-party loading from farms, grain markets, and mills',
         'Double waterproof PVC tarpaulins for complete rain protection',
         'Verified computerized scale weight slips at loading',
-        'Recommended trucks: Shahzore pickup, Mazda 6-wheeler, and Sample truck'
+        'Recommended trucks: Shahzor pickup, Mazda (12–20 ft), and Sample truck'
       ],
-      recommendedTruck: 'مزدا 6 وہیلر (4 تا 10 ٹن) یا شہزور فل لوڈ',
-      recommendedTruckEn: 'Mazda 6-Wheeler (4 to 10 Tons) or Shahzore Full Load',
+      recommendedTruck: 'مزدا (12 تا 20 فٹ) یا شہزور فل لوڈ',
+      recommendedTruckEn: 'Mazda (12–20 ft) or Shahzor Full Load',
       routeCoverage: 'لاہور، فیصل آباد، کراچی، ساہیوال، ملتان، راولپنڈی',
       routeCoverageEn: 'Lahore, Faisalabad, Karachi, Sahiwal, Multan, Rawalpindi',
       image: './images/cargo-agricultural-produce-grains.webp'
@@ -65,8 +65,8 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
         'Monthly and regular contracts for spinning and textile mills',
         'Recommended trucks: Mazda Container, Sample truck, and Bedford'
       ],
-      recommendedTruck: 'سیمپل ٹرک و مزدا کنٹینر (8 تا 16 ٹن فل لوڈ)',
-      recommendedTruckEn: 'Sample Truck & Mazda Container (8 to 16 Tons FTL)',
+      recommendedTruck: 'سیمپل ٹرک و مزدا (16 تا 20 فٹ فل لوڈ)',
+      recommendedTruckEn: 'Sample Truck & Mazda (16–20 ft FTL)',
       routeCoverage: 'فیصل آباد، لاہور، کراچی پورٹ، سیالکوٹ، گوجرانوالہ',
       routeCoverageEn: 'Faisalabad, Lahore, Karachi Port, Sialkot, Gujranwala',
       image: './images/cargo-textile-industrial-supplies.webp'
@@ -91,8 +91,8 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
         'Direct highway travel with no unnecessary stops',
         'Recommended trucks: Sample Truck and Bedford Heavy Duty'
       ],
-      recommendedTruck: 'بیڈفورڈ ہیوی ڈیوٹی (15 تا 28+ ٹن) یا سیمپل ٹرک',
-      recommendedTruckEn: 'Bedford Heavy Duty (15 to 28+ Tons) or Sample Truck',
+      recommendedTruck: 'بیڈفورڈ ہیوی ڈیوٹی یا سیمپل ٹرک',
+      recommendedTruckEn: 'Bedford Heavy Duty or Sample Truck',
       routeCoverage: 'پورے پاکستان کے تمام انڈسٹریل زونز و پورٹس',
       routeCoverageEn: 'All Industrial Zones, Mills, and Ports Nationwide',
       image: './images/cargo-industrial-machinery-supplies.webp'
@@ -117,8 +117,8 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
         'Direct unloading at project sites and depots',
         'Recommended trucks: Bedford 10-wheeler, Sample, and Mazda'
       ],
-      recommendedTruck: 'بیڈفورڈ ہیوی ٹرک (20 تا 28+ ٹن فل لوڈ)',
-      recommendedTruckEn: 'Bedford Heavy Truck (20 to 28+ Tons Full Load)',
+      recommendedTruck: 'بیڈفورڈ ہیوی ٹرک (فل لوڈ)',
+      recommendedTruckEn: 'Bedford Heavy Truck (Full Load)',
       routeCoverage: 'پنجاب، خیبرپختونخوا، سندھ، بلوچستان پراجیکٹس',
       routeCoverageEn: 'Punjab, KPK, Sindh, and Balochistan Projects',
       image: './images/cargo-construction-materials-steel.webp'
@@ -141,10 +141,10 @@ export const CargoCategoriesSection: React.FC<CargoCategoriesSectionProps> = ({ 
         'Only your household belongings ride in the truck',
         'Careful strapping and padding to prevent scratches',
         'Direct door-to-door delivery from your old home to your new one',
-        'Recommended trucks: Shahzore pickup and Mazda closed body'
+        'Recommended trucks: Shahzor pickup and Mazda (12–20 ft)'
       ],
-      recommendedTruck: 'شہزور (1 تا 3.5 ٹن) یا مزدا 6 وہیلر (فل گاڑی)',
-      recommendedTruckEn: 'Shahzore (1 to 3.5 Tons) or Mazda 6-Wheeler (FTL)',
+      recommendedTruck: 'شہزور یا مزدا (12 تا 20 فٹ فل گاڑی)',
+      recommendedTruckEn: 'Shahzor or Mazda (12–20 ft FTL)',
       routeCoverage: 'لوکل اور تمام بین الصوبائی و انٹرسٹی روٹس',
       routeCoverageEn: 'Local and All Intercity Routes Nationwide',
       image: './images/cargo-home-shifting-relocation.webp'

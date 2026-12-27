@@ -244,7 +244,7 @@ export const BusinessIntroCard: React.FC<BusinessIntroCardProps> = ({ headingAs 
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0" />
-                      <span>{isUrdu ? 'شہزور، مزدا 6 وہیلر، سیمپل اور بیڈفورڈ ٹرک' : 'Shahzore, Mazda, Sample & Bedford trucks'}</span>
+                      <span>{isUrdu ? 'شہزور، مزدا (12–20 فٹ)، سیمپل اور بیڈفورڈ ٹرک' : 'Shahzor, Mazda (12–20 ft), Sample & Bedford trucks'}</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0" />

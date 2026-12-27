@@ -212,9 +212,11 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     publisher: { '@id': orgId },
     about: { '@id': businessId },
     sameAs: [
-      COMPANY_INFO.youtubeUrl,
       COMPANY_INFO.facebookUrl,
-      COMPANY_INFO.linkedinUrl,
+      COMPANY_INFO.instagramUrl,
+      COMPANY_INFO.threadsUrl,
+      COMPANY_INFO.youtubeUrl,
+      COMPANY_INFO.xUrl,
       COMPANY_INFO.trustpilotUrl,
     ],
     inLanguage: ['en', 'ur'],
@@ -246,7 +248,11 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
       name: 'Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, District Faisalabad, Punjab, Pakistan',
     },
     knowsLanguage: ['Urdu', 'Punjabi', 'English'],
-    sameAs: [COMPANY_INFO.youtubeUrl, COMPANY_INFO.facebookUrl],
+    sameAs: [
+      COMPANY_INFO.facebookUrl,
+      COMPANY_INFO.instagramUrl,
+      COMPANY_INFO.youtubeUrl,
+    ],
   };
 
   const organizationNode = {
@@ -429,46 +435,60 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
             },
           },
         },
-        ...FLEET_DATA.map((truck) => ({
-          '@type': 'Offer',
-          url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
-          availability: 'https://schema.org/InStock',
-          eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
-          seller: { '@id': businessId },
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${BASE_SITE_URL}/fleet/#service-${truck.id}`,
-            name: isUr
-              ? `${truck.nameUrdu} (${truck.capacityUrdu})`
-              : `${truck.nameEnglish} (${truck.capacity})`,
-            serviceType: 'Full Truckload (FTL) Commercial Vehicle Hire',
-            category: 'Commercial Freight Truck',
-            description: `${isUr ? truck.subtitleUrdu : truck.subtitleEnglish}. ${
-              isUr ? 'موزوں کارگو: ' : 'Ideal for: '
-            }${(isUr ? truck.idealForUrdu : truck.idealForEnglish).join(', ')}.`,
+        ...FLEET_DATA.map((truck) => {
+          const specs: Record<string, string>[] = [];
+          if (truck.capacity && truck.capacity !== '—') {
+            specs.push({
+              '@type': 'PropertyValue',
+              name: 'Load Capacity',
+              value: isUr ? truck.capacityUrdu : truck.capacity,
+            });
+          }
+          if (truck.bodySizeEn && truck.bodySizeEn !== '—') {
+            specs.push({
+              '@type': 'PropertyValue',
+              name: 'Body Size',
+              value: isUr ? truck.bodySizeUr : truck.bodySizeEn,
+            });
+          }
+          if (truck.widthEn && truck.widthEn !== '—') {
+            specs.push({
+              '@type': 'PropertyValue',
+              name: 'Width',
+              value: isUr ? truck.widthUr : truck.widthEn,
+            });
+          }
+          return {
+            '@type': 'Offer',
             url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
-            image: `${BASE_SITE_URL}/${truck.image.replace(/^\.\//, '')}`,
-            provider: { '@id': businessId },
-            areaServed: 'Pakistan',
-            availableChannel: {
-              '@type': 'ServiceChannel',
-              serviceUrl: `${BASE_SITE_URL}/booking/`,
-              servicePhone: '+92-300-5370443',
+            availability:
+              truck.availability === 'on-requirement'
+                ? 'https://schema.org/PreOrder'
+                : 'https://schema.org/InStock',
+            eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+            seller: { '@id': businessId },
+            itemOffered: {
+              '@type': 'Service',
+              '@id': `${BASE_SITE_URL}/fleet/#service-${truck.id}`,
+              name: isUr ? truck.nameUrdu : truck.nameEnglish,
+              serviceType: 'Full Truckload (FTL) Commercial Vehicle Hire',
+              category: isUr ? truck.categoryLabelUr : truck.categoryLabelEn,
+              description: `${isUr ? truck.subtitleUrdu : truck.subtitleEnglish} ${
+                isUr ? truck.bestForLineUr : truck.bestForLineEn
+              }`,
+              url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
+              image: `${BASE_SITE_URL}/${truck.image.replace(/^\.\//, '')}`,
+              provider: { '@id': businessId },
+              areaServed: 'Pakistan',
+              availableChannel: {
+                '@type': 'ServiceChannel',
+                serviceUrl: `${BASE_SITE_URL}/booking/`,
+                servicePhone: '+92-300-5370443',
+              },
+              ...(specs.length > 0 ? { additionalProperty: specs } : {}),
             },
-            additionalProperty: [
-              {
-                '@type': 'PropertyValue',
-                name: 'Load Capacity',
-                value: isUr ? truck.capacityUrdu : truck.capacity,
-              },
-              {
-                '@type': 'PropertyValue',
-                name: 'Body Dimensions',
-                value: truck.dimensions,
-              },
-            ],
-          },
-        })),
+          };
+        }),
         {
           '@type': 'Offer',
           url: `${BASE_SITE_URL}/services/`,
@@ -682,41 +702,50 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
       '@id': fleetListId,
       name: isUr ? 'وڑائچ گڈز کمرشل فلیٹ' : 'Warraich Goods Commercial Truck Fleet',
       numberOfItems: FLEET_DATA.length,
-      itemListElement: FLEET_DATA.map((truck, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        item: {
-          '@type': 'Service',
-          '@id': `${BASE_SITE_URL}/fleet/#service-${truck.id}`,
-          name: isUr ? truck.nameUrdu : truck.nameEnglish,
-          serviceType: 'Full Truckload (FTL) Commercial Vehicle Hire',
-          description: `${isUr ? truck.subtitleUrdu : truck.subtitleEnglish} (${
-            isUr ? truck.capacityUrdu : truck.capacity
-          }, ${truck.dimensions})`,
-          url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
-          image: `${BASE_SITE_URL}/${truck.image.replace(/^\.\//, '')}`,
-          provider: { '@id': businessId },
-          areaServed: 'Pakistan',
-          offers: {
-            '@type': 'Offer',
-            url: `${BASE_SITE_URL}/booking/`,
-            availability: 'https://schema.org/InStock',
-            eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+      itemListElement: FLEET_DATA.map((truck, idx) => {
+        const specs: Record<string, string>[] = [];
+        if (truck.capacity && truck.capacity !== '—') {
+          specs.push({
+            '@type': 'PropertyValue',
+            name: 'Load Capacity',
+            value: isUr ? truck.capacityUrdu : truck.capacity,
+          });
+        }
+        if (truck.bodySizeEn && truck.bodySizeEn !== '—') {
+          specs.push({
+            '@type': 'PropertyValue',
+            name: 'Body Size',
+            value: isUr ? truck.bodySizeUr : truck.bodySizeEn,
+          });
+        }
+        return {
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Service',
+            '@id': `${BASE_SITE_URL}/fleet/#service-${truck.id}`,
+            name: isUr ? truck.nameUrdu : truck.nameEnglish,
+            serviceType: 'Full Truckload (FTL) Commercial Vehicle Hire',
+            description: `${isUr ? truck.subtitleUrdu : truck.subtitleEnglish} ${
+              isUr ? truck.bestForLineUr : truck.bestForLineEn
+            }`,
+            url: `${BASE_SITE_URL}/fleet/#fleet-card-${truck.id}`,
+            image: `${BASE_SITE_URL}/${truck.image.replace(/^\.\//, '')}`,
+            provider: { '@id': businessId },
+            areaServed: 'Pakistan',
+            offers: {
+              '@type': 'Offer',
+              url: `${BASE_SITE_URL}/booking/`,
+              availability:
+                truck.availability === 'on-requirement'
+                  ? 'https://schema.org/PreOrder'
+                  : 'https://schema.org/InStock',
+              eligibleRegion: { '@type': 'Country', name: 'Pakistan' },
+            },
+            ...(specs.length > 0 ? { additionalProperty: specs } : {}),
           },
-          additionalProperty: [
-            {
-              '@type': 'PropertyValue',
-              name: 'Load Capacity',
-              value: isUr ? truck.capacityUrdu : truck.capacity,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Body Dimensions',
-              value: truck.dimensions,
-            },
-          ],
-        },
-      })),
+        };
+      }),
     });
   }
 

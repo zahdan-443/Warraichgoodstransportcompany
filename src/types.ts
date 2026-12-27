@@ -1,21 +1,40 @@
+export type FleetCategoryId = 'small-pickup' | 'mazda' | 'bedford' | 'sample';
+
 export interface VehicleInfo {
   id: string;
+  category: FleetCategoryId;
+  categoryLabelEn: string;
+  categoryLabelUr: string;
   nameUrdu: string;
   nameEnglish: string;
   subtitleUrdu: string;
-  subtitleEnglish?: string;
+  subtitleEnglish: string;
+  sizeBadgeEn: string;
+  sizeBadgeUr: string;
+  bodySizeEn: string;
+  bodySizeUr: string;
+  widthEn: string;
+  widthUr: string;
   capacity: string;
   capacityUrdu: string;
   dimensions: string;
+  dimensionsUrdu: string;
+  availability: 'main' | 'on-requirement';
+  availabilityNoteEn?: string;
+  availabilityNoteUr?: string;
+  bestForLineEn: string;
+  bestForLineUr: string;
   idealForUrdu: string[];
   idealForEnglish: string[];
   image: string;
   fallbackImage?: string;
   badgeUrdu: string;
-  badgeEnglish?: string;
+  badgeEnglish: string;
   tagColor: string;
-  altUrdu?: string;
-  altEnglish?: string;
+  altUrdu: string;
+  altEnglish: string;
+  /** Keep legacy grouping flag for compact overview references */
+  isPrimaryPreview?: boolean;
 }
 
 export interface ServiceAreaCity {
@@ -32,9 +51,15 @@ export interface ServiceAreaCity {
 export interface BookingFormData {
   originCity: string;
   destinationCity: string;
+  pickupAddress: string;
+  dropAddress: string;
   vehicleType: string;
   goodsType: string;
   weight: string;
+  goodsDimensions: string;
+  shiftingFloorAccess: string;
+  labourNeeded: 'no' | 'loading' | 'unloading' | 'both' | 'ask';
+  isBackhaul: boolean;
   loadingDate: string;
   customerName: string;
   customerPhone: string;

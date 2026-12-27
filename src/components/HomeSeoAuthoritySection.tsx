@@ -51,11 +51,11 @@ export const HomeSeoAuthoritySection: React.FC = () => {
             <p className="text-sm text-slate-700 leading-relaxed">
               {isUrdu
                 ? 'فیکٹریوں، ٹیکسٹائل ملز، غلہ منڈی کے آڑھتیوں اور گھریلو صارفین کے لیے ہم صرف مکمل گاڑی (Full Truckload) فراہم کرتے ہیں۔ کسی بھی روٹ پر روانگی سے پہلے پروپرائٹر زاہدان نصر وڑائچ کی نگرانی میں گاڑی، ٹائرز اور ڈبل واٹر پروف ترپال کا معائنہ کیا جاتا ہے تاکہ آپ کا مال بارش، دھوپ اور گرد و غبار سے محفوظ رہے۔'
-                : 'Whether you are moving factory raw materials from Faisalabad textile corridors, agricultural produce from Samundri and Tandlianwala grain mandis, or household furniture to another province, every Shahzore pickup, Mazda 6-wheeler, Sample truck, and Bedford hauler is reserved exclusively for one customer with zero parcel mixing.'}
+                : 'Whether you are moving factory raw materials from Faisalabad textile corridors, agricultural produce from Samundri and Tandlianwala grain mandis, or household furniture to another province, every Shahzor, JAC, Mazda (12–20 ft), Sample truck, and Bedford truck is reserved exclusively for one customer with zero parcel mixing.'}
             </p>
             <p className="text-sm text-slate-700 leading-relaxed">
               {isUrdu
-                ? 'شہزور پک اپ (1 تا 3.5 ٹن)، مزدا 6 وہیلر (4 تا 10 ٹن)، سیمپل ایکسٹینڈڈ (8 تا 16 ٹن) اور بیڈفورڈ ہیوی ٹرک (15 تا 28+ ٹن) ہر وقت دستیاب ہیں۔ ڈرائیور کا براہِ راست موبائل نمبر اور تحریری بلٹی ہر ٹرپ میں شامل ہوتی ہے۔'
+                ? 'ہمارے فلیٹ میں شہزور، جیک (JAC)، مزدا 12 تا 20 فٹ، بیڈفورڈ اور سیمپل ٹرک شامل ہیں۔ ڈرائیور کا براہِ راست موبائل نمبر اور تحریری بلٹی ہر ٹرپ میں شامل ہوتی ہے۔'
                 : 'Under proprietor Zahdan Nasar Warraich, every dispatch includes pre-trip inspection, direct driver mobile contact, written official bilty documentation, computerized weighbridge scale slips, and transparent PKR freight pricing with no hidden charges.'}
             </p>
           </article>

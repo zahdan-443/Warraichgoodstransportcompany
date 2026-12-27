@@ -6,6 +6,9 @@ import {
   Globe,
   Menu,
   X,
+  Phone,
+  Calculator,
+  MessageCircle,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
@@ -62,6 +65,23 @@ export const Navbar: React.FC<NavbarProps> = ({
     if (onCloseMenu) onCloseMenu();
     setInternalIsOpen(false);
   };
+
+  const handleLanguageSwitch = (closeDrawer = false) => {
+    toggleLanguage();
+    if (closeDrawer) {
+      handleClose();
+    }
+  };
+
+  // Lock background scroll while mobile drawer is open
+  useEffect(() => {
+    if (!isMenuVisible) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMenuVisible]);
 
   useEffect(() => {
     const updateScrollState = () => {
@@ -122,18 +142,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const allNavLinks = isUrdu ? [
     { label: 'مرکزی صفحہ', to: '/' },
-    { label: 'ہماری گاڑیاں (فلیٹ)', to: '/fleet/' },
-    { label: 'سروسز و حفاظتی ضمانتیں', to: '/services/' },
-    { label: 'آن لائن کرایہ و بکنگ', to: '/booking/' },
-    { label: 'عام سوالات و جائزے', to: '/faq/' },
-    { label: 'کاروباری تعارف و کوائف', to: '/about/' },
+    { label: 'ہماری گاڑیاں', to: '/fleet/' },
+    { label: 'سروسز', to: '/services/' },
+    { label: 'کرایہ و بکنگ', to: '/booking/' },
+    { label: 'سروس ایریاز', to: '/service-areas/' },
+    { label: 'عام سوالات', to: '/faq/' },
+    { label: 'کاروباری تعارف', to: '/about/' },
   ] : [
     { label: 'Home', to: '/' },
-    { label: 'Commercial Fleet', to: '/fleet/' },
-    { label: 'Services & Guarantees', to: '/services/' },
-    { label: 'Rate Calculator & Booking', to: '/booking/' },
-    { label: 'FAQs & Reviews', to: '/faq/' },
-    { label: 'Business Profile & Credentials', to: '/about/' },
+    { label: 'Fleet', to: '/fleet/' },
+    { label: 'Services', to: '/services/' },
+    { label: 'Rates & Booking', to: '/booking/' },
+    { label: 'Service Areas', to: '/service-areas/' },
+    { label: 'FAQs', to: '/faq/' },
+    { label: 'About Us', to: '/about/' },
   ];
 
   const normalizeRoute = (p: string) => p.replace(/\/+$/, '') || '/';
@@ -199,13 +221,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
 
             {/* Business Name: Two Lines */}
-            <div className="min-w-0 flex flex-col justify-center">
+            <div className="min-w-0 flex flex-col justify-center py-0.5">
               {isUrdu ? (
                 <>
-                  <span className="text-base sm:text-xl font-bold font-urdu text-slate-950 leading-snug">
+                  <span className="text-base sm:text-xl font-bold font-urdu text-slate-950 leading-normal pb-0.5">
                     وڑائچ گڈز
                   </span>
-                  <span className="text-[11px] sm:text-xs font-semibold font-urdu text-amber-700 leading-snug">
+                  <span className="text-[11px] sm:text-xs font-semibold font-urdu text-amber-700 leading-normal">
                     ٹرانسپورٹ کمپنی
                   </span>
                 </>
@@ -335,14 +357,46 @@ export const Navbar: React.FC<NavbarProps> = ({
               </span>
               <button
                 id="lang-toggle-btn-mobile"
-                onClick={toggleLanguage}
-                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold transition cursor-pointer btn-animated"
+                onClick={() => handleLanguageSwitch(true)}
+                className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold transition cursor-pointer btn-animated min-h-[40px]"
               >
                 <Globe className="w-3.5 h-3.5 text-blue-600" />
                 <span className={isUrdu ? 'font-sans' : 'font-urdu'}>
                   {isUrdu ? 'Switch to English' : 'اردو میں دیکھیں'}
                 </span>
               </button>
+            </div>
+
+            {/* Customer Priority Actions FIRST */}
+            <div className="grid grid-cols-1 gap-2 mb-4 pb-4 border-b border-slate-200">
+              <Link
+                to="/booking/"
+                onClick={handleClose}
+                className={`w-full min-h-[44px] flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition ${isUrdu ? 'font-urdu' : ''}`}
+              >
+                <Calculator className="w-4 h-4 flex-shrink-0" />
+                <span>{isUrdu ? 'کوٹ لیں / گاڑی بک کریں' : 'Get Quote'}</span>
+              </Link>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href={`tel:${COMPANY_INFO.phoneRaw1}`}
+                  onClick={handleClose}
+                  className={`min-h-[44px] flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition ${isUrdu ? 'font-urdu' : ''}`}
+                >
+                  <Phone className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                  <span>{isUrdu ? 'کال کریں' : 'Call Now'}</span>
+                </a>
+                <a
+                  href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(isUrdu ? 'السلام علیکم! مجھے گاڑی بکنگ اور کرایہ معلوم کرنا ہے۔' : 'Hello Warraich Goods! I would like a truck quote.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleClose}
+                  className={`min-h-[44px] flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-slate-950 font-extrabold py-2.5 rounded-xl text-xs transition ${isUrdu ? 'font-urdu' : ''}`}
+                >
+                  <MessageCircle className="w-4 h-4 flex-shrink-0" />
+                  <span>{isUrdu ? 'واٹس ایپ' : 'WhatsApp'}</span>
+                </a>
+              </div>
             </div>
 
             {/* Navigation Links */}
@@ -368,13 +422,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
             </div>
 
-            {/* Bottom Actions inside Mobile Drawer */}
-            <div className="pt-3 border-t border-slate-200 flex flex-col gap-2.5">
+            {/* Secondary Staff Action BELOW Customer Actions */}
+            <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
               <a
                 href={COMPANY_INFO.webAppUrl}
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-semibold py-2.5 rounded-lg text-center text-xs transition"
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold py-2.5 rounded-lg text-center text-xs transition"
                 aria-label="Open Driver Web App Portal"
               >
                 <span>{isUrdu ? 'ڈرائیور ویب پورٹل' : 'Driver Web Portal'}</span>

@@ -8,8 +8,14 @@ import { useInView, useParallax } from '../hooks/useMotion';
 import { MOTION_CONFIG } from '../config/motionConfig';
 import { CountUp } from './MotionPrimitives';
 
-const ROUTE_CITIES_EN = ['Samundri', 'Faisalabad', 'Lahore', 'Multan', 'Islamabad', 'Karachi'];
-const ROUTE_CITIES_UR = ['سمندری', 'فیصل آباد', 'لاہور', 'ملتان', 'اسلام آباد', 'کراچی'];
+const ROUTE_CITY_LINKS = [
+  { en: 'Samundri', ur: 'سمندری', to: '/goods-transport-faisalabad-samundri/' },
+  { en: 'Faisalabad', ur: 'فیصل آباد', to: '/goods-transport-faisalabad-samundri/' },
+  { en: 'Lahore', ur: 'لاہور', to: '/samundri-to-lahore-goods-transport/' },
+  { en: 'Multan', ur: 'ملتان', to: '/samundri-to-multan-goods-transport/' },
+  { en: 'Islamabad', ur: 'اسلام آباد', to: '/samundri-to-islamabad-rawalpindi-shifting/' },
+  { en: 'Karachi', ur: 'کراچی', to: '/samundri-to-karachi-goods-transport/' },
+];
 
 export const HeroSection: React.FC = () => {
   const { language } = useLanguage();
@@ -34,7 +40,7 @@ export const HeroSection: React.FC = () => {
       : 'Hello Warraich Goods, I need a truck booking/quote.'
   )}`;
 
-  const cities = isUrdu ? ROUTE_CITIES_UR : ROUTE_CITIES_EN;
+  const cityLinks = ROUTE_CITY_LINKS;
 
   return (
     <section ref={heroRef} id="hero" className={`relative overflow-hidden bg-[#070b14] text-white ${isHeroInView ? '' : 'anim-paused'}`}>
@@ -113,8 +119,8 @@ export const HeroSection: React.FC = () => {
               <div className="hero-stagger-2 mt-5 sm:mt-6 max-w-xl">
                 <p className={`text-base sm:text-lg text-slate-200/90 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
                   {isUrdu
-                    ? 'سمندری و فیصل آباد سے کراچی، لاہور، اسلام آباد اور پورے پاکستان تک — صرف آپ کے لیے مکمل فل ٹرک لوڈ (FTL)۔'
-                    : 'Dedicated full-truck loads from Samundri & Faisalabad to Karachi, Lahore, Islamabad and beyond.'}
+                    ? 'سمندری میں گڈز ٹرانسپورٹ، ٹرک رینٹل، ہوم شفٹنگ، کمرشل گڈز ٹرانسپورٹ اور واپسی لوڈ — فیصل آباد، لاہور، اسلام آباد، ملتان اور کراچی کے لیے مکمل گاڑی (FTL)۔'
+                    : 'Goods Transport in Samundri, Truck Rental, Home Shifting, Commercial Goods Transport, and Return Load to Samundri — dedicated full trucks to Faisalabad, Lahore, Islamabad, Multan & Karachi.'}
                 </p>
               </div>
 
@@ -189,22 +195,36 @@ export const HeroSection: React.FC = () => {
                     )}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {cities.map((c, i) => (
-                      <span key={c} className={`px-2 py-1 rounded-md text-[10px] font-semibold border ${i === 0 ? 'bg-amber-400/15 text-amber-100 border-amber-300/20' : 'bg-white/5 text-slate-300 border-white/10'} ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{c}</span>
+                    {cityLinks.map((c, i) => (
+                      <Link
+                        key={c.en}
+                        to={c.to}
+                        className={`px-2 py-1 rounded-md text-[10px] font-semibold border transition-colors ${
+                          i === 0
+                            ? 'bg-amber-400/15 text-amber-100 border-amber-300/20 hover:bg-amber-400/25'
+                            : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/15 hover:text-white'
+                        } ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+                      >
+                        {isUrdu ? c.ur : c.en}
+                      </Link>
                     ))}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mb-4">
                   {[
-                    { label: isUrdu ? 'شہزور' : 'Shahzore', cap: isUrdu ? '1-3 ٹن' : '1-3T' },
-                    { label: isUrdu ? 'مزدا' : 'Mazda', cap: isUrdu ? '8-10 ٹن' : '8-10T' },
-                    { label: isUrdu ? 'بیڈفورڈ' : 'Bedford', cap: isUrdu ? '15-25 ٹن' : '15-25T' },
+                    { label: isUrdu ? 'شہزور' : 'Shahzor', cap: isUrdu ? '9 فٹ × 5.5 فٹ' : '9 ft × 5.5 ft', to: '/fleet/#fleet-card-shahzor' },
+                    { label: isUrdu ? 'مزدا' : 'Mazda', cap: isUrdu ? '12 تا 20 فٹ' : '12–20 ft body', to: '/fleet/#fleet-card-mazda-16ft' },
+                    { label: isUrdu ? 'بیڈفورڈ / سیمپل' : 'Bedford / Sample', cap: isUrdu ? 'ہیوی / طویل باڈی' : 'Heavy & Extended', to: '/fleet/#fleet-card-bedford' },
                   ].map((t) => (
-                    <div key={t.label} className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-center">
+                    <Link
+                      key={t.label}
+                      to={t.to}
+                      className="rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.10] px-2.5 py-2.5 text-center transition-colors"
+                    >
                       <div className={`text-xs font-bold text-white ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{t.label}</div>
                       <div className="text-[10px] font-mono text-[#f3d38a] mt-0.5">{t.cap}</div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
 
@@ -234,9 +254,9 @@ export const HeroSection: React.FC = () => {
             </div>
             <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-4 backdrop-blur-sm">
               <div className="text-2xl sm:text-3xl font-black text-emerald-300 font-mono tabular-nums">
-                <CountUp end={4} start={1} duration={500} />
+                <CountUp end={9} />
               </div>
-              <p className={`mt-1 text-[11px] sm:text-xs font-semibold text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{isUrdu ? 'ٹرک سائز آپشنز' : 'Truck size options'}</p>
+              <p className={`mt-1 text-[11px] sm:text-xs font-semibold text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>{isUrdu ? 'گاڑیوں کے آپشنز' : 'Truck options'}</p>
             </div>
             <div className="rounded-2xl border border-white/8 bg-white/[0.03] px-4 py-4 backdrop-blur-sm">
               <div className="text-2xl sm:text-3xl font-black text-white font-mono tabular-nums">100%</div>

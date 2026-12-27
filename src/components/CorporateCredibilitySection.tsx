@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { 
   Building2, 
@@ -85,6 +86,20 @@ export const CorporateCredibilitySection: React.FC = () => {
   const isUrdu = language === 'ur';
   const [showProfileModal, setShowProfileModal] = useState(false);
 
+  useEffect(() => {
+    if (!showProfileModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowProfileModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showProfileModal]);
+
   const handlePrint = () => {
     window.print();
   };
@@ -107,13 +122,29 @@ export const CorporateCredibilitySection: React.FC = () => {
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 font-urdu leading-relaxed">
-            {isUrdu ? 'کارپوریٹ اعتبار، قانونی ساکھ اور B2B خدمات' : 'Company Registration & Business Contracts'}
+            {isUrdu ? 'گڈز ٹرانسپورٹ سروسز — سمندری اور پاکستان' : 'Transport Services in Samundri & Nationwide'}
           </h1>
           <p className="text-slate-600 mt-2.5 text-sm sm:text-base lg:text-lg font-urdu leading-relaxed">
-            {isUrdu 
-              ? 'ٹیکسٹائل ملز، فلور ملز، زرعی آڑھتیوں اور ملٹی نیشنل تجارتی اداروں کے لیے 100% قابلِ اعتماد اور قانونی طور پر تصدیق شدہ FTL ٹرانسپورٹ۔' 
-              : 'Registered transport service for textile mills, flour mills, grain traders, and businesses across Pakistan.'}
+            {isUrdu
+              ? 'مکمل گاڑی (FTL) بکنگ: گڈز ٹرانسپورٹ، ہوم شفٹنگ، آفس شفٹنگ، کمرشل و فیکٹری لوڈ اور سمندری واپسی لوڈ۔ ٹیکسٹائل ملز، فلور ملز، زرعی آڑھتیوں اور کاروباری اداروں کے لیے رجسٹرڈ سروس۔'
+              : 'Dedicated full-truck transport for Goods Transport in Samundri, Home Shifting, Office Relocation, Commercial & Factory Load, and Backhaul / Return Load to Samundri.'}
           </p>
+
+          {/* Core Services Strip */}
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-start font-urdu">
+            {[
+              { titleEn: 'Goods Transport', titleUr: 'گڈز ٹرانسپورٹ', descEn: 'Dedicated FTL loads', descUr: 'مکمل گاڑی FTL لوڈ' },
+              { titleEn: 'Home Shifting', titleUr: 'ہوم شفٹنگ', descEn: 'Household moves nationwide', descUr: 'گھریلو سامان کی شفٹنگ' },
+              { titleEn: 'Office Relocation', titleUr: 'آفس ری لوکیشن', descEn: 'Furniture & equipment', descUr: 'دفتر کا سامان و فرنیچر' },
+              { titleEn: 'Factory & Commercial', titleUr: 'فیکٹری و کمرشل لوڈ', descEn: 'Mills, textiles & agri', descUr: 'ملز، ٹیکسٹائل اور غلہ' },
+              { titleEn: 'Return Load', titleUr: 'واپسی لوڈ', descEn: 'Backhaul to Samundri', descUr: 'سمندری واپسی لوڈ' },
+            ].map((svc) => (
+              <div key={svc.titleEn} className="bg-white border border-slate-200 rounded-lg px-3 py-2.5 shadow-xs">
+                <p className="text-xs font-bold text-slate-900 leading-snug">{isUrdu ? svc.titleUr : svc.titleEn}</p>
+                <p className="text-[11px] text-slate-600 leading-snug mt-0.5">{isUrdu ? svc.descUr : svc.descEn}</p>
+              </div>
+            ))}
+          </div>
 
           {/* Quick Actions (View Profile Deck & Corporate Inquiry) */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-urdu">
@@ -434,36 +465,46 @@ export const CorporateCredibilitySection: React.FC = () => {
       {/* ======================================================== */}
       {/* CORPORATE PROFILE & VENDOR CREDENTIALS MODAL (Printable) */}
       {/* ======================================================== */}
-      {showProfileModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white text-slate-900 rounded-lg max-w-4xl w-full p-6 sm:p-10 shadow-2xl border border-slate-200 relative my-8 max-h-[90vh] overflow-y-auto">
+      {showProfileModal && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isUrdu ? 'آفیشل کارپوریٹ پروفائل' : 'Official Corporate Profile'}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowProfileModal(false);
+          }}
+        >
+          <div className="bg-white text-slate-900 rounded-xl max-w-4xl w-full p-5 sm:p-8 shadow-2xl border border-slate-200 relative my-6 max-h-[90vh] overflow-y-auto">
             
             {/* Modal Header Controls */}
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs flex-shrink-0">
                   WG
                 </div>
-                <div>
-                  <p className="text-base sm:text-lg font-bold text-slate-950 font-urdu">
+                <div className="min-w-0">
+                  <p className="text-base sm:text-lg font-bold text-slate-950 font-urdu truncate">
                     {isUrdu ? 'آفیشل کارپوریٹ پروفائل و وینڈر کارڈ' : 'Official Corporate Profile & Vendor Credibility Deck'}
                   </p>
-                  <span className="text-xs text-slate-500 font-mono">NTN: {COMPANY_INFO.ntn}</span>
+                  <span className="text-xs text-slate-600 font-mono">NTN: {COMPANY_INFO.ntn}</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-shrink-0">
                 <button
+                  type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 py-1.5 rounded-lg text-xs transition cursor-pointer font-urdu"
+                  className="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 min-h-[44px] rounded-lg text-xs transition cursor-pointer font-urdu"
                   title="Print / Save PDF"
                 >
                   <Printer className="w-4 h-4" />
                   <span className="hidden sm:inline">{isUrdu ? 'پرنٹ / PDF' : 'Print / PDF'}</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => setShowProfileModal(false)}
-                  className="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition cursor-pointer"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-slate-600 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
@@ -641,7 +682,8 @@ export const CorporateCredibilitySection: React.FC = () => {
             </div>
 
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
     </section>

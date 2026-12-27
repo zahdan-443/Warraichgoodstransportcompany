@@ -17,9 +17,13 @@ import { TrustCarousel } from './MotionPrimitives';
 
 interface FaqAndReviewsSectionProps {
   headingAs?: 'h1' | 'h2';
+  isHomePreview?: boolean;
 }
 
-export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ headingAs = 'h1' }) => {
+export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({
+  headingAs = 'h1',
+  isHomePreview = false,
+}) => {
   const HeadingTag = headingAs;
   const SubHeadingTag = headingAs === 'h1' ? 'h2' : 'h3';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -27,7 +31,8 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
   const isUrdu = language === 'ur';
   const tFaq = TRANSLATIONS[language].reviews;
 
-  const currentFaqs = MAIN_FAQS.map((item) => ({
+  const faqsSource = isHomePreview ? MAIN_FAQS.slice(0, 5) : MAIN_FAQS;
+  const currentFaqs = faqsSource.map((item) => ({
     q: isUrdu ? item.questionUr : item.questionEn,
     a: isUrdu ? item.answerUr : item.answerEn,
   }));
@@ -84,6 +89,17 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
             })}
           </div>
 
+          {isHomePreview && (
+            <div className="mt-6 text-center">
+              <Link
+                to="/faq/"
+                className={`btn-animated inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 hover:bg-amber-500 text-white hover:text-slate-950 font-bold px-6 py-3 text-xs sm:text-sm transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+              >
+                <span>{isUrdu ? 'تمام عام سوالات دیکھیں' : 'View all FAQs'}</span>
+              </Link>
+            </div>
+          )}
+
           {/* Auto-Sliding Verified Trust & Service Standards Carousel (pauses on hover) */}
           <div data-reveal="">
             <TrustCarousel headingAs={SubHeadingTag} />
@@ -136,12 +152,19 @@ export const FaqAndReviewsSection: React.FC<FaqAndReviewsSectionProps> = ({ head
                     <span>{isUrdu ? 'تصدیق شدہ گوگل بزنس پروفائل' : 'Verified Google Business Profile'}</span>
                   </div>
                   {VERIFIED_BUSINESS_RATING && VERIFIED_BUSINESS_RATING.reviewCount > 0 && (
-                    <div className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-mono font-bold">
-                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                    <a
+                      href={GOOGLE_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors"
+                    >
+                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400 flex-shrink-0" />
                       <span>
-                        {VERIFIED_BUSINESS_RATING.ratingValue.toFixed(1)} / 5 ({VERIFIED_BUSINESS_RATING.reviewCount})
+                        {isUrdu
+                          ? `گوگل پر ${VERIFIED_BUSINESS_RATING.ratingValue.toFixed(1)} ★ • ${VERIFIED_BUSINESS_RATING.reviewCount} ریویوز`
+                          : `${VERIFIED_BUSINESS_RATING.ratingValue.toFixed(1)} ★ on Google • ${VERIFIED_BUSINESS_RATING.reviewCount} reviews`}
                       </span>
-                    </div>
+                    </a>
                   )}
                 </div>
 

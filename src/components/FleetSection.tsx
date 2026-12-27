@@ -1,19 +1,23 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  Truck, 
-  Weight, 
-  Ruler, 
-  CheckCircle2, 
-  ImageIcon,
-  ArrowRight
+import {
+  Truck,
+  Ruler,
+  Weight,
+  CheckCircle2,
+  ArrowRight,
+  MessageCircle,
+  Info,
 } from 'lucide-react';
-import { FLEET_DATA } from '../data/companyData';
-import { VehicleInfo } from '../types';
+import {
+  COMPANY_INFO,
+  FLEET_CATEGORIES,
+  FLEET_DATA,
+} from '../data/companyData';
+import { FleetCategoryId, VehicleInfo } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 import { getAssetUrl } from '../utils/assetPath';
-import { TiltCard } from './MotionPrimitives';
 import { Vehicle360Viewer } from './Vehicle360Viewer';
 
 interface FleetSectionProps {
@@ -21,15 +25,20 @@ interface FleetSectionProps {
   preview?: boolean;
 }
 
-export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBooking, preview = false }) => {
-  const [imageErrorMap, setImageErrorMap] = useState<Record<string, boolean>>({});
+export const FleetSection: React.FC<FleetSectionProps> = ({
+  onSelectVehicleForBooking,
+}) => {
+  const [activeCategory, setActiveCategory] = useState<'all' | FleetCategoryId>('all');
   const { language } = useLanguage();
+  const isUrdu = language === 'ur';
   const navigate = useNavigate();
   const tFleet = TRANSLATIONS[language].fleet;
+  const fontClass = isUrdu ? 'font-urdu' : 'font-sans';
 
-  const handleImageError = (id: string) => {
-    setImageErrorMap(prev => ({ ...prev, [id]: true }));
-  };
+  const visibleVehicles = useMemo(() => {
+    if (activeCategory === 'all') return FLEET_DATA;
+    return FLEET_DATA.filter((v) => v.category === activeCategory);
+  }, [activeCategory]);
 
   const handleBook = (vehicleId: string) => {
     if (onSelectVehicleForBooking) {
@@ -38,186 +47,294 @@ export const FleetSection: React.FC<FleetSectionProps> = ({ onSelectVehicleForBo
     navigate('/booking/', { state: { vehicleId } });
   };
 
-  const fontClass = language === 'ur' ? 'font-urdu' : 'font-sans';
+  const getCategoryCount = (catId: 'all' | FleetCategoryId) =>
+    catId === 'all'
+      ? FLEET_DATA.length
+      : FLEET_DATA.filter((v) => v.category === catId).length;
 
   return (
-    <section id="fleet" className="py-10 sm:py-16 md:py-24 bg-white text-slate-900 relative border-b border-slate-200">
+    <section
+      id="fleet"
+      className="py-10 sm:py-14 md:py-20 bg-white text-slate-900 border-b border-slate-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div data-reveal="" className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-          <div className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 mb-2 ${fontClass}`}>
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div
+            className={`inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-700 mb-2 ${fontClass}`}
+          >
             <Truck className="w-4 h-4 text-amber-600 flex-shrink-0" />
             <span>{tFleet.badge}</span>
           </div>
 
-          <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 ${fontClass} tracking-tight`}>
-            {tFleet.title}
+          <h1
+            className={`text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight ${fontClass}`}
+          >
+            {isUrdu
+              ? '9 مخصوص کمرشل گاڑیاں — 4 کیٹگریز میں دستیاب'
+              : '9 Dedicated Commercial Vehicles Across 4 Categories'}
           </h1>
-          <p className={`text-slate-600 mt-2 text-sm sm:text-base ${fontClass} max-w-2xl mx-auto`}>
+          <p
+            className={`text-slate-600 mt-3 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto ${fontClass}`}
+          >
             {tFleet.subtitle}
           </p>
         </div>
 
-        {/* Fleet Cards Grid (4 Distinct Trucks: Shahzore, Mazda, Sample, Bedford) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {FLEET_DATA.map((truck: VehicleInfo, idx) => {
-            const hasError = imageErrorMap[truck.id];
-            const truckName = language === 'ur' ? truck.nameUrdu : truck.nameEnglish;
-            const truckSubtitle = language === 'ur' ? truck.subtitleUrdu : (truck.subtitleEnglish || truck.subtitleUrdu);
-            const truckCapacity = language === 'ur' ? truck.capacityUrdu : truck.capacity;
-            const truckBadge = language === 'ur' ? truck.badgeUrdu : (truck.badgeEnglish || truck.badgeUrdu);
-            const idealList = language === 'ur' ? truck.idealForUrdu : truck.idealForEnglish;
-            const altText = language === 'ur' ? (truck.altUrdu || truck.nameUrdu) : (truck.altEnglish || truck.nameEnglish);
-            const rawSrc = truck.image;
-            const imgSrc = getAssetUrl(rawSrc);
-
+        {/* Category Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label={isUrdu ? 'گاڑیوں کی کیٹگریز' : 'Fleet categories'}
+          className="flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-10"
+        >
+          {FLEET_CATEGORIES.map((cat) => {
+            const isSelected = activeCategory === cat.id;
+            const count = getCategoryCount(cat.id);
             return (
-              <TiltCard
-                key={truck.id}
-                id={`fleet-card-${truck.id}`}
-                data-reveal=""
-                data-reveal-variant="zoom-in"
-                style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
-                className="bg-white border border-slate-200/90 rounded-xl overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 flex flex-col group card-interactive"
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`min-h-[44px] px-4 py-2 rounded-lg text-xs sm:text-sm font-bold border transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap ${fontClass} ${
+                  isSelected
+                    ? 'bg-slate-950 text-white border-slate-950 shadow-xs'
+                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:border-slate-400'
+                }`}
               >
-                {/* Truck Photo / Interactive 360 View */}
-                <div className="relative h-52 sm:h-56 fleet-full-image-frame overflow-hidden border-b border-slate-100">
-                  {!hasError ? (
-                    <Vehicle360Viewer
-                      src={imgSrc}
-                      alt={altText}
-                      contain
-                      className="absolute inset-0 p-2 sm:p-3"
-                      imageClassName="card-hover-zoom"
-                      enlargeLabel={language === 'ur' ? 'بڑا دیکھنے کے لیے کلک کریں' : 'Click to enlarge'}
-                      showBadge={false}
-                      showHint={false}
-                      onError={() => handleImageError(truck.id)}
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-slate-50 p-4 flex flex-col items-center justify-center text-center relative">
-                      <div className="w-12 h-12 rounded-lg bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center mb-2">
-                        <Truck className="w-6 h-6" />
-                      </div>
-                      <span className="text-sm font-bold text-slate-800 font-urdu">{truckName}</span>
-                      <span className="text-[10px] text-slate-500 font-mono mt-1 flex items-center gap-1">
-                        <ImageIcon className="w-3 h-3 text-blue-500" />
-                        {rawSrc.replace('./images/', '')}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Card Body */}
-                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className={`inline-flex mb-2 bg-slate-900 text-white text-[11px] font-bold px-2.5 py-0.5 rounded leading-snug ${fontClass}`}>
-                      {truckBadge}
-                    </span>
-                    {/* Title & Subtitle */}
-                    <h2 className={`text-lg sm:text-xl font-bold text-slate-900 ${fontClass}`}>
-                      {truckName}
-                    </h2>
-                    <p className={`text-xs text-slate-600 mt-0.5 mb-3 ${fontClass}`}>
-                      {truckSubtitle}
-                    </p>
-
-                    {/* Specs Cards */}
-                    <div className="grid grid-cols-2 gap-2 mb-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
-                      <div>
-                        <div className={`flex items-center gap-1.5 text-slate-600 text-xs mb-0.5 ${fontClass}`}>
-                          <Weight className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
-                          <span>{tFleet.capacityLabel}</span>
-                        </div>
-                        <span className={`text-xs sm:text-sm font-bold text-slate-900 block tabular-nums ${fontClass}`}>
-                          {truckCapacity}
-                        </span>
-                      </div>
-
-                      <div className="border-s border-slate-200 ps-2">
-                        <div className={`flex items-center gap-1.5 text-slate-600 text-xs mb-0.5 ${fontClass}`}>
-                          <Ruler className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
-                          <span>{tFleet.dimensionsLabel}</span>
-                        </div>
-                        <span className={`text-xs sm:text-sm font-bold text-slate-900 block tabular-nums ${fontClass}`}>
-                          {truck.dimensions}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Ideal Cargo List */}
-                    <div className="space-y-1 mb-4">
-                      <p className={`text-xs font-semibold text-slate-700 tracking-wide ${fontClass}`}>
-                        {tFleet.idealForLabel}
-                      </p>
-                      <ul className="space-y-1">
-                        {idealList.map((item, idx) => (
-                          <li key={idx} className={`flex items-start gap-1.5 text-xs text-slate-600 ${fontClass}`}>
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                  </div>
-
-                  {/* Card Action Button (Single Clean Selection) */}
-                  <div className="pt-3 border-t border-slate-100">
-                    <button
-                      id={`book-vehicle-${truck.id}-btn`}
-                      onClick={() => handleBook(truck.id)}
-                      className={`btn-animated w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg transition-colors shadow-xs text-xs sm:text-sm cursor-pointer min-h-[40px] ${fontClass}`}
-                    >
-                      <Truck className="w-4 h-4 text-amber-400" />
-                      <span>{language === 'ur' ? 'کرایہ معلوم کریں و بکنگ' : 'Calculate Freight & Book'}</span>
-                      <ArrowRight className={`btn-arrow-icon w-3.5 h-3.5 ${language === 'ur' ? 'rotate-180' : ''}`} />
-                    </button>
-                  </div>
-
-                </div>
-              </TiltCard>
+                <span>{isUrdu ? cat.labelUr : cat.labelEn}</span>
+                <span
+                  className={`text-[11px] font-mono tabular-nums ${
+                    isSelected ? 'text-amber-400' : 'text-slate-500'
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
             );
           })}
         </div>
 
-        {/* If in Preview Mode on Home Page, show CTA to full Fleet page */}
-        {preview ? (
-          <div data-reveal="" className="mt-8 text-center">
-            <Link
-              to="/fleet/"
-              className={`btn-animated inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-7 py-3.5 rounded-lg text-sm transition-colors shadow-sm ${fontClass}`}
-            >
-              <span>{language === 'ur' ? 'تمام گاڑیوں کی تفصیلات اور کارگو کیٹیگریز دیکھیں' : 'View Full Fleet Specifications & Cargo Types'}</span>
-              <ArrowRight className={`btn-arrow-icon w-4 h-4 ${language === 'ur' ? 'rotate-180' : ''}`} />
-            </Link>
-          </div>
-        ) : (
-          /* Special Services Note on Full Fleet Page */
-          <div data-reveal="" data-reveal-variant="zoom-in" className={`mt-8 sm:mt-12 bg-slate-900 text-white rounded-lg p-5 sm:p-7 shadow-sm border border-slate-800 max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 ${fontClass}`}>
+        {/* 9-Vehicle Catalog Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {visibleVehicles.map((truck: VehicleInfo) => {
+            const truckName = isUrdu ? truck.nameUrdu : truck.nameEnglish;
+            const truckSubtitle = isUrdu ? truck.subtitleUrdu : truck.subtitleEnglish;
+            const truckSize = isUrdu ? truck.sizeBadgeUr : truck.sizeBadgeEn;
+            const truckBodySize = isUrdu ? truck.bodySizeUr : truck.bodySizeEn;
+            const truckWidth = isUrdu ? truck.widthUr : truck.widthEn;
+            const truckCapacity = isUrdu ? truck.capacityUrdu : truck.capacity;
+            const availabilityLabel =
+              truck.availability === 'on-requirement'
+                ? isUrdu
+                  ? 'ضرورت پر دستیاب'
+                  : 'Available on requirement'
+                : isUrdu
+                  ? 'بنیادی گاڑی'
+                  : 'Main Offered';
+            const altText = isUrdu ? truck.altUrdu : truck.altEnglish;
+            const bestForLine = isUrdu ? truck.bestForLineUr : truck.bestForLineEn;
+            const idealList = isUrdu ? truck.idealForUrdu : truck.idealForEnglish;
+            const whatsappMsg = encodeURIComponent(
+              isUrdu
+                ? `السلام علیکم وڑائچ گڈز، مجھے ${truckName} (${truckSize}) کی بکنگ اور کرایہ درکار ہے۔`
+                : `Assalam-o-Alaikum Warraich Goods, I need a quote for ${truckName} (${truckSize}).`
+            );
+
+            return (
+              <article
+                key={truck.id}
+                id={`fleet-card-${truck.id}`}
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col group"
+              >
+                {/* Clean Photo Frame — No overlays, no grey letterbox bars */}
+                <div className="relative h-56 sm:h-60 bg-white border-b border-slate-100 overflow-hidden p-3 flex items-center justify-center">
+                  <Vehicle360Viewer
+                    src={getAssetUrl(truck.image)}
+                    alt={altText}
+                    width={840}
+                    height={560}
+                    contain
+                    enlargeLabel={isUrdu ? 'تصویر کا بڑا منظر' : 'Photo Preview'}
+                  />
+                </div>
+
+                {/* Card Content */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    {/* Plain inline metadata (zero stacked decorative pills) */}
+                    <div
+                      className={`flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold mb-2 ${fontClass}`}
+                    >
+                      <span className="text-amber-700 uppercase tracking-wider">
+                        {isUrdu ? truck.categoryLabelUr : truck.categoryLabelEn}
+                        <span className="mx-1.5 text-slate-300">·</span>
+                        <span
+                          className={
+                            truck.availability === 'on-requirement'
+                              ? 'text-slate-600'
+                              : 'text-emerald-700'
+                          }
+                        >
+                          {availabilityLabel}
+                        </span>
+                      </span>
+                      <span className="text-slate-900 font-mono tabular-nums font-bold">
+                        {truckSize}
+                      </span>
+                    </div>
+
+                    <h2 className={`text-lg sm:text-xl font-black text-slate-950 ${fontClass}`}>
+                      {truckName}
+                    </h2>
+                    <p
+                      className={`text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed ${fontClass}`}
+                    >
+                      {truckSubtitle}
+                    </p>
+
+                    {/* Specs Strip — only show width/capacity when specified */}
+                    <dl className="grid grid-cols-2 gap-x-3 gap-y-2 mt-4 pt-3 border-t border-slate-100 text-xs">
+                      {truckBodySize !== '—' && (
+                        <div>
+                          <dt
+                            className={`flex items-center gap-1 text-slate-500 font-medium ${fontClass}`}
+                          >
+                            <Ruler className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                            <span>{isUrdu ? 'باڈی سائز' : 'Body Size'}</span>
+                          </dt>
+                          <dd
+                            className={`font-bold text-slate-900 mt-0.5 tabular-nums ${fontClass}`}
+                          >
+                            {truckBodySize}
+                          </dd>
+                        </div>
+                      )}
+                      {truckWidth !== '—' && (
+                        <div>
+                          <dt
+                            className={`flex items-center gap-1 text-slate-500 font-medium ${fontClass}`}
+                          >
+                            <Ruler className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                            <span>{isUrdu ? 'چوڑائی' : 'Width'}</span>
+                          </dt>
+                          <dd
+                            className={`font-bold text-slate-900 mt-0.5 tabular-nums ${fontClass}`}
+                          >
+                            {truckWidth}
+                          </dd>
+                        </div>
+                      )}
+                      {truckCapacity !== '—' && (
+                        <div>
+                          <dt
+                            className={`flex items-center gap-1 text-slate-500 font-medium ${fontClass}`}
+                          >
+                            <Weight className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                            <span>{isUrdu ? 'گنجائش' : 'Capacity'}</span>
+                          </dt>
+                          <dd
+                            className={`font-bold text-slate-900 mt-0.5 tabular-nums ${fontClass}`}
+                          >
+                            {truckCapacity}
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+
+                    {/* Best For Line & Checklist */}
+                    <p
+                      className={`mt-3 text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2 ${fontClass}`}
+                    >
+                      {bestForLine}
+                    </p>
+                    <ul className="mt-3 space-y-1.5">
+                      {idealList.map((item, i) => (
+                        <li
+                          key={i}
+                          className={`flex items-start gap-2 text-xs text-slate-600 ${fontClass}`}
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Actions: Pre-filled WhatsApp + Get Quote pre-selecting exact vehicle */}
+                  <div className="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${whatsappMsg}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg transition-colors text-xs whitespace-nowrap ${fontClass}`}
+                    >
+                      <MessageCircle className="w-4 h-4 flex-shrink-0" />
+                      <span>{isUrdu ? 'واٹس ایپ بکنگ' : 'Book on WhatsApp'}</span>
+                    </a>
+                    <button
+                      type="button"
+                      id={`book-vehicle-${truck.id}-btn`}
+                      onClick={() => handleBook(truck.id)}
+                      className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-white font-bold py-2.5 px-3 rounded-lg transition-colors text-xs cursor-pointer whitespace-nowrap ${fontClass}`}
+                    >
+                      <span>{isUrdu ? 'کوٹ فارم' : 'Get Quote'}</span>
+                      <ArrowRight
+                        className={`w-3.5 h-3.5 flex-shrink-0 ${isUrdu ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Simple plain-language Sample Truck explainer */}
+        {(activeCategory === 'all' || activeCategory === 'sample') && (
+          <div className="mt-8 bg-amber-50/70 border border-amber-200 rounded-xl p-5 flex items-start gap-3.5 max-w-4xl mx-auto">
+            <Info className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-base sm:text-lg font-bold text-white">
-                {language === 'ur' ? 'کیا آپ کو مخصوص سائز یا لانگ ٹرم فیکٹری کنٹریکٹ چاہیے؟' : 'Need custom truck dimensions or monthly factory logistics contracts?'}
-              </p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                {language === 'ur' ? 'ہم فیکٹریوں، ملز اور زرعی غلہ تاجروں کے ساتھ باقاعدہ ماہانہ FTL کنٹریکٹ بھی کرتے ہیں۔' : 'We offer regular contract haulage and corporate billing accounts for industrial clients nationwide.'}
+              <h3 className={`text-sm font-bold text-slate-950 ${fontClass}`}>
+                {isUrdu
+                  ? 'سیمپل ٹرک (Sample Truck) کیا ہوتا ہے؟'
+                  : 'What is a Sample Truck?'}
+              </h3>
+              <p className={`text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed ${fontClass}`}>
+                {isUrdu
+                  ? 'پاکستان میں سیمپل ٹرک ایک مقبول درمیانے سے بھاری کمرشل کارگو ٹرک ہے جس کی گنجائش 18 ٹن ہوتی ہے۔ یہ مزدا اور 22 ٹن بیڈفورڈ کے درمیان کے سائز کا ٹرک ہے اور فیکٹری مال، غلہ بوریوں، کیمیکل ڈرمز اور انٹرسٹی لوڈ کے لیے استعمال ہوتا ہے۔'
+                  : 'In Pakistan, a Sample Truck is a popular medium-to-heavy cargo truck rated at 18 Ton — sized between a Mazda truck and a 22-Ton Bedford heavy truck. It is widely used for factory cargo, grain sacks, chemical drums, and inter-city commercial full loads.'}
               </p>
             </div>
-            <Link
-              to="/about/"
-              className={`btn-animated flex-shrink-0 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-lg text-xs sm:text-sm transition-colors min-h-[44px] shadow-sm cursor-pointer ${fontClass}`}
-              aria-label="View Corporate Business Profile"
-            >
-              <span>
-                {language === 'ur' ? 'کاروباری تعارف و مکمل پروفائل دیکھیں' : 'View Corporate Profile'}
-              </span>
-            </Link>
           </div>
         )}
 
+        {/* Corporate Inquiry Strip */}
+        <div
+          className={`mt-8 sm:mt-10 bg-slate-950 text-white rounded-2xl p-6 sm:p-7 border border-slate-800 max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 ${fontClass}`}
+        >
+          <div>
+            <p className="text-base sm:text-lg font-bold text-white">
+              {isUrdu
+                ? 'فیکٹری یا باقاعدہ کمرشل کنٹریکٹ چاہیے؟'
+                : 'Need regular factory or commercial truck contracts?'}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              {isUrdu
+                ? 'ہم ماہانہ FTL کنٹریکٹ اور FBR NTN (7779394-1) ٹیکس انوائسنگ کی سہولت فراہم کرتے ہیں۔'
+                : 'We offer dedicated monthly FTL dispatch and FBR-registered NTN (7779394-1) invoicing across Pakistan.'}
+            </p>
+          </div>
+          <Link
+            to="/services/"
+            className={`min-h-[44px] flex-shrink-0 inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap ${fontClass}`}
+          >
+            <span>{isUrdu ? 'ہماری سروسز دیکھیں' : 'View Our Services'}</span>
+            <ArrowRight className={`w-4 h-4 ${isUrdu ? 'rotate-180' : ''}`} />
+          </Link>
+        </div>
       </div>
     </section>
   );
 };
-

@@ -13,65 +13,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { COMPANY_INFO, FLEET_DATA } from '../data/companyData';
 import { FLEET_FAQS } from '../data/faqData';
 
-interface TruckMatrixMeta {
-  id: string;
-  bodyStyleEn: string;
-  bodyStyleUr: string;
-  loadingAccessEn: string;
-  loadingAccessUr: string;
-  idealDistanceEn: string;
-  idealDistanceUr: string;
-  bestCargoEn: string;
-  bestCargoUr: string;
-}
-
-const TRUCK_MATRIX_DETAILS: Record<string, TruckMatrixMeta> = {
-  shehzore: {
-    id: 'shehzore',
-    bodyStyleEn: 'Open or Mesh Body + Tarpaulin',
-    bodyStyleUr: 'اوپن یا جالی باڈی + واٹر پروف ترپال',
-    loadingAccessEn: 'Manual / Street & Narrow Gate Access',
-    loadingAccessUr: 'گلی محلے اور چھوٹی دکان/گھر تک رسائی',
-    idealDistanceEn: 'Local Samundri, District Faisalabad & Punjab',
-    idealDistanceUr: 'لوکل سمندری، ضلع فیصل آباد اور پنجاب روٹس',
-    bestCargoEn: '1–2 room house moves, shop stock, 15–35 grain sacks',
-    bestCargoUr: '1–2 کمروں کا سامان، دکان اسٹاک، 15 تا 35 بوریاں',
-  },
-  mazda: {
-    id: 'mazda',
-    bodyStyleEn: 'Open, Mesh, or Closed Container',
-    bodyStyleUr: 'اوپن، جالی باڈی یا کلوزڈ کنٹینر',
-    loadingAccessEn: 'Manual, Forklift & Mandi Platform',
-    loadingAccessUr: 'مینول، فورک لفٹ اور غلہ منڈی لوڈنگ',
-    idealDistanceEn: 'Regional & Inter-Provincial Highway Runs',
-    idealDistanceUr: 'علاقائی اور بین الصوبائی شاہراہیں',
-    bestCargoEn: '3–4 bed shifting, yarn & fabric, 40–100 sacks',
-    bestCargoUr: 'مکمل گھر شفٹنگ، ٹیکسٹائل دھاگہ و کپڑا، 40 تا 100 بوریاں',
-  },
-  sample: {
-    id: 'sample',
-    bodyStyleEn: 'Extended Chassis High-Volume Body',
-    bodyStyleUr: 'ایکسٹینڈڈ چیسز ہائی والیم باڈی',
-    loadingAccessEn: 'Forklift, Warehouse Dock & Side/Rear',
-    loadingAccessUr: 'فورک لفٹ، گودام ڈاک اور بڑی لوڈنگ',
-    idealDistanceEn: 'Inter-City Industrial & Long-Distance FTL',
-    idealDistanceUr: 'انٹرسٹی فیکٹری سپلائی اور طویل روٹس',
-    bestCargoEn: 'Factory cartons, cotton bales, feed & chemical drums',
-    bestCargoUr: 'فیکٹری کارٹن، کاٹن بیلز، پولٹری فیڈ اور ڈرمز',
-  },
-  bedford: {
-    id: 'bedford',
-    bodyStyleEn: 'Heavy-Duty Reinforced Frame (10-Wheeler)',
-    bodyStyleUr: 'ہیوی ڈیوٹی مضبوط فریم (10 وہیلر)',
-    loadingAccessEn: 'Crane, Forklift & Heavy Site Offloading',
-    loadingAccessUr: 'کرین، فورک لفٹ اور پراجیکٹ سائیٹ ان لوڈنگ',
-    idealDistanceEn: 'Nationwide Long-Haul & Karachi Port Corridors',
-    idealDistanceUr: 'ملک گیر لانگ ہال اور کراچی پورٹ روٹس',
-    bestCargoEn: 'Plant machinery, steel girders, marble & cement',
-    bestCargoUr: 'ہیوی مشینری، لوہا و سریا، ماربل اور سیمنٹ',
-  },
-};
-
 export const FleetSpecificationsSection: React.FC = () => {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
@@ -84,7 +25,7 @@ export const FleetSpecificationsSection: React.FC = () => {
       titleEn: 'Vehicle & Tire Inspection',
       titleUr: 'گاڑی اور ٹائرز کا روانگی سے قبل معائنہ',
       descEn:
-        'Each Shahzore, Mazda, Sample, or Bedford is checked for brakes, tires, floor planks, and highway readiness before reaching your loading gate.',
+        'Each Shahzor, JAC, Mazda, Bedford, or Sample truck is checked for brakes, tires, floor planks, and highway readiness before reaching your loading gate.',
       descUr:
         'روانگی سے پہلے ہر گاڑی کے ٹائرز، بریکس، باڈی فرش اور ہائی وے فٹنس کا باقاعدہ معائنہ کیا جاتا ہے۔',
     },
@@ -93,25 +34,25 @@ export const FleetSpecificationsSection: React.FC = () => {
       titleEn: 'Waterproof Tarpaulins & Ropes',
       titleUr: 'ڈبل واٹر پروف ترپال اور مضبوط رسیاں',
       descEn:
-        'Heavy PVC tarpaulin covers and strong tie-down ropes or ratchet straps shield grains, textiles, and furniture against rain and dust.',
+        'Heavy PVC tarpaulin covers and strong tie-down ropes shield grains, textiles, and furniture against rain and dust.',
       descUr:
         'بارش، نمی اور گرد و غبار سے تحفظ کے لیے موٹی واٹر پروف ترپال اور مضبوط رسیاں ہر ٹرک کے ساتھ ہوتی ہیں۔',
     },
     {
       num: '03',
-      titleEn: 'Computerized Weighbridge & Axle Check',
-      titleUr: 'کمپیوٹرائزڈ کانٹا پرچی اور ایکسل لوڈ چیک',
+      titleEn: 'Computerized Weighbridge Slip',
+      titleUr: 'کمپیوٹرائزڈ کانٹا پرچی',
       descEn:
-        'Loads are weighed immediately at loading to follow National Highway axle limits, with the printed scale slip shared alongside your dispatch.',
+        'Commercial loads are weighed at loading to follow National Highway limits, with the printed scale slip shared alongside your dispatch.',
       descUr:
-        'قومی شاہراہوں کے ایکسل لوڈ قوانین کے مطابق لوڈنگ کے فوراً بعد کمپیوٹرائزڈ وزن کی پرچی جاری کی جاتی ہے۔',
+        'قومی شاہراہوں کے وزن قوانین کے مطابق لوڈنگ کے بعد کمپیوٹرائزڈ کانٹا پرچی جاری کی جاتی ہے۔',
     },
     {
       num: '04',
       titleEn: 'Written Bilty & Direct Driver Link',
       titleUr: 'تحریری بلٹی اور ڈرائیور کا براہِ راست نمبر',
       descEn:
-        'Every single-party FTL trip includes a numbered bilty receipt, FBR-registered NTN billing (7779394-1) on request, and the assigned driver’s mobile number.',
+        'Every dedicated full-load trip includes a numbered bilty receipt, FBR-registered NTN billing (7779394-1) on request, and the assigned driver’s mobile number.',
       descUr:
         'ہر ٹرپ میں تحریری بلٹی رسید، ضرورت پر FBR رجسٹرڈ NTN بلنگ (7779394-1) اور ڈرائیور کا ذاتی موبائل نمبر دیا جاتا ہے۔',
     },
@@ -125,113 +66,191 @@ export const FleetSpecificationsSection: React.FC = () => {
 
   return (
     <div dir={isUrdu ? 'rtl' : 'ltr'} className="bg-white">
-      {/* 1. Side-by-Side Commercial Truck Comparison Matrix */}
+      {/* 1. 9-Vehicle Comparison Table (Desktop table + Mobile stacked cards, zero horizontal scroll) */}
       <section
         id="fleet-specifications"
         className="py-12 sm:py-16 bg-white border-b border-slate-200"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-            <div className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 mb-2 ${fontClass}`}>
+            <div
+              className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 mb-2 ${fontClass}`}
+            >
               <Scale className="w-4 h-4 text-amber-600" />
-              <span>{isUrdu ? 'تکنیکی موازنہ' : 'Truck Size & Body Comparison'}</span>
+              <span>{isUrdu ? 'تکنیکی موازنہ' : '9-Vehicle Comparison'}</span>
             </div>
-            <h2 className={`text-2xl sm:text-3xl font-black text-slate-950 tracking-tight ${fontClass}`}>
+            <h2
+              className={`text-2xl sm:text-3xl font-black text-slate-950 tracking-tight ${fontClass}`}
+            >
               {isUrdu
-                ? 'شہزور، مزدا، سیمپل اور بیڈفورڈ کا تفصیلی موازنہ'
-                : 'Compare Payload, Body Size & Loading Access'}
+                ? 'تمام 9 گاڑیوں کا سائز، چوڑائی، گنجائش اور دستیابی'
+                : 'Compare Body Size, Width, Capacity & Availability'}
             </h2>
             <p className={`mt-2 text-sm text-slate-600 leading-relaxed ${fontClass}`}>
               {isUrdu
-                ? 'اپنے مال کے وزن، حجم اور لوڈنگ مقام کے مطابق ایک نظر میں درست گاڑی منتخب کریں۔'
-                : 'Use this side-by-side specification guide to pick the right dedicated vehicle class before requesting a freight quote.'}
+                ? 'اپنے مال کے سائز اور وزن کے مطابق ایک نظر میں درست گاڑی منتخب کریں۔ جہاں تفصیل درج نہیں وہاں “—” دکھایا گیا ہے۔'
+                : 'Use this exact catalog comparison to pick the right dedicated vehicle before requesting a quote on WhatsApp.'}
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
-            <table className="w-full min-w-[760px] border-collapse text-start bg-white">
+          {/* Desktop Table (md and up) */}
+          <div className="hidden md:block rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            <table className="w-full border-collapse text-start bg-white">
               <thead>
                 <tr className="bg-slate-950 text-white">
                   <th className={`px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-start ${fontClass}`}>
-                    {isUrdu ? 'گاڑی کی قسم' : 'Truck Class'}
+                    {isUrdu ? 'گاڑی' : 'Vehicle'}
                   </th>
                   <th className={`px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-start ${fontClass}`}>
-                    {isUrdu ? 'وزن گنجائش' : 'Payload Capacity'}
+                    {isUrdu ? 'باڈی سائز' : 'Body Size'}
                   </th>
                   <th className={`px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-start ${fontClass}`}>
-                    {isUrdu ? 'باڈی سائز' : 'Body Dimensions'}
+                    {isUrdu ? 'چوڑائی' : 'Width'}
                   </th>
                   <th className={`px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-start ${fontClass}`}>
-                    {isUrdu ? 'باڈی اور ترپال' : 'Body & Weather Cover'}
+                    {isUrdu ? 'گنجائش' : 'Capacity'}
                   </th>
                   <th className={`px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-start ${fontClass}`}>
-                    {isUrdu ? 'لوڈنگ سہولت' : 'Loading Access'}
+                    {isUrdu ? 'موزوں استعمال' : 'Best Use'}
                   </th>
                   <th className={`px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-start ${fontClass}`}>
-                    {isUrdu ? 'موزوں سامان و روٹ' : 'Best Cargo & Routes'}
+                    {isUrdu ? 'دستیابی' : 'Availability'}
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {FLEET_DATA.map((truck, idx) => {
-                  const meta = TRUCK_MATRIX_DETAILS[truck.id];
-                  return (
-                    <tr
-                      key={truck.id}
-                      className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
-                    >
-                      <td className="px-4 py-4 align-top">
-                        <div className="flex items-center gap-2">
-                          <Truck className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                          <span className={`font-bold text-sm text-slate-950 ${fontClass}`}>
-                            {isUrdu ? truck.nameUrdu : truck.nameEnglish}
-                          </span>
-                        </div>
-                        <span className={`block text-[11px] text-slate-500 mt-1 ${fontClass}`}>
-                          {isUrdu ? meta.idealDistanceUr : meta.idealDistanceEn}
+                {FLEET_DATA.map((truck, idx) => (
+                  <tr
+                    key={truck.id}
+                    className={idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70'}
+                  >
+                    <td className="px-4 py-3.5 align-top">
+                      <a
+                        href={`#fleet-card-${truck.id}`}
+                        className={`inline-flex items-center gap-2 font-bold text-sm text-slate-950 hover:text-amber-700 ${fontClass}`}
+                      >
+                        <Truck className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                        <span>{isUrdu ? truck.nameUrdu : truck.nameEnglish}</span>
+                      </a>
+                      <span className={`block text-[11px] text-slate-500 mt-0.5 ${fontClass}`}>
+                        {isUrdu ? truck.categoryLabelUr : truck.categoryLabelEn}
+                      </span>
+                    </td>
+                    <td className={`px-4 py-3.5 align-top text-xs sm:text-sm font-medium text-slate-900 tabular-nums ${fontClass}`}>
+                      {isUrdu ? truck.bodySizeUr : truck.bodySizeEn}
+                    </td>
+                    <td className={`px-4 py-3.5 align-top text-xs sm:text-sm text-slate-700 tabular-nums ${fontClass}`}>
+                      {isUrdu ? truck.widthUr : truck.widthEn}
+                    </td>
+                    <td className={`px-4 py-3.5 align-top text-xs sm:text-sm font-bold text-slate-900 tabular-nums whitespace-nowrap ${fontClass}`}>
+                      {isUrdu ? truck.capacityUrdu : truck.capacity}
+                    </td>
+                    <td className={`px-4 py-3.5 align-top text-xs text-slate-700 leading-relaxed max-w-xs ${fontClass}`}>
+                      {isUrdu ? truck.bestForLineUr : truck.bestForLineEn}
+                    </td>
+                    <td className={`px-4 py-3.5 align-top text-xs font-bold whitespace-nowrap ${fontClass}`}>
+                      {truck.availability === 'on-requirement' ? (
+                        <span className="text-slate-600">
+                          {isUrdu ? 'ضرورت پر دستیاب' : 'Available on requirement'}
                         </span>
-                      </td>
-                      <td className={`px-4 py-4 align-top text-xs sm:text-sm font-bold text-slate-900 tabular-nums whitespace-nowrap ${fontClass}`}>
-                        {isUrdu ? truck.capacityUrdu : truck.capacity}
-                      </td>
-                      <td className="px-4 py-4 align-top text-xs text-slate-700 font-urdu">
-                        {truck.dimensions}
-                      </td>
-                      <td className={`px-4 py-4 align-top text-xs text-slate-700 ${fontClass}`}>
-                        {isUrdu ? meta.bodyStyleUr : meta.bodyStyleEn}
-                      </td>
-                      <td className={`px-4 py-4 align-top text-xs text-slate-700 ${fontClass}`}>
-                        {isUrdu ? meta.loadingAccessUr : meta.loadingAccessEn}
-                      </td>
-                      <td className={`px-4 py-4 align-top text-xs text-slate-700 leading-relaxed ${fontClass}`}>
-                        {isUrdu ? meta.bestCargoUr : meta.bestCargoEn}
-                      </td>
-                    </tr>
-                  );
-                })}
+                      ) : (
+                        <span className="text-emerald-700">
+                          {isUrdu ? 'بنیادی گاڑی' : 'Main Offered'}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl bg-amber-50/70 border border-amber-200 px-5 py-4">
+          {/* Mobile Stacked Cards (zero horizontal scrolling) */}
+          <div className="md:hidden space-y-3">
+            {FLEET_DATA.map((truck) => (
+              <div
+                key={truck.id}
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className={`text-[11px] font-bold text-amber-700 ${fontClass}`}>
+                      {isUrdu ? truck.categoryLabelUr : truck.categoryLabelEn}
+                    </p>
+                    <h3 className={`text-base font-black text-slate-950 ${fontClass}`}>
+                      {isUrdu ? truck.nameUrdu : truck.nameEnglish}
+                    </h3>
+                  </div>
+                  <span
+                    className={`text-[11px] font-bold shrink-0 ${
+                      truck.availability === 'on-requirement'
+                        ? 'text-slate-600'
+                        : 'text-emerald-700'
+                    } ${fontClass}`}
+                  >
+                    {truck.availability === 'on-requirement'
+                      ? isUrdu
+                        ? 'ضرورت پر دستیاب'
+                        : 'On requirement'
+                      : isUrdu
+                        ? 'بنیادی گاڑی'
+                        : 'Main Offered'}
+                  </span>
+                </div>
+
+                <dl className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100 text-xs">
+                  <div>
+                    <dt className={`text-slate-500 ${fontClass}`}>
+                      {isUrdu ? 'باڈی سائز' : 'Body Size'}
+                    </dt>
+                    <dd className={`font-bold text-slate-900 tabular-nums mt-0.5 ${fontClass}`}>
+                      {isUrdu ? truck.bodySizeUr : truck.bodySizeEn}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className={`text-slate-500 ${fontClass}`}>
+                      {isUrdu ? 'چوڑائی' : 'Width'}
+                    </dt>
+                    <dd className={`font-semibold text-slate-800 tabular-nums mt-0.5 ${fontClass}`}>
+                      {isUrdu ? truck.widthUr : truck.widthEn}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className={`text-slate-500 ${fontClass}`}>
+                      {isUrdu ? 'گنجائش' : 'Capacity'}
+                    </dt>
+                    <dd className={`font-bold text-slate-900 tabular-nums mt-0.5 ${fontClass}`}>
+                      {isUrdu ? truck.capacityUrdu : truck.capacity}
+                    </dd>
+                  </div>
+                </dl>
+
+                <p className={`mt-2.5 text-xs text-slate-600 leading-relaxed ${fontClass}`}>
+                  {isUrdu ? truck.bestForLineUr : truck.bestForLineEn}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl bg-amber-50/70 border border-amber-200 px-5 py-4">
             <p className={`text-xs sm:text-sm text-slate-800 ${fontClass}`}>
               {isUrdu
-                ? 'کرایہ کن عوامل (ڈیزل، فاصلہ، ٹول ٹیکس اور بیک ہال) پر طے ہوتا ہے؟ مکمل گائیڈ اور فوری کوٹیشن بکنگ صفحے پر دیکھیں۔'
-                : 'Looking for how truck rates are calculated from Samundri & Faisalabad or ready to book your vehicle?'}
+                ? 'کرایہ لوڈ کی تفصیلات دیکھنے کے بعد ہماری ٹیم کی جانب سے کنفرم کیا جاتا ہے۔'
+                : 'Rate is confirmed by our team after load details. Ready to book one of these 9 vehicles?'}
             </p>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                to="/booking/#truck-cost-guide"
-                className={`inline-flex items-center gap-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white font-bold px-4 py-2.5 text-xs transition-colors whitespace-nowrap ${fontClass}`}
+                to="/booking/"
+                className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white font-bold px-4 py-2.5 text-xs transition-colors whitespace-nowrap ${fontClass}`}
               >
-                <span>{isUrdu ? 'کرایہ گائیڈ اور بکنگ' : 'Rate Guide & Booking'}</span>
+                <span>{isUrdu ? 'کوٹ حاصل کریں' : 'Get Quote on WhatsApp'}</span>
                 <ArrowRight className={`w-3.5 h-3.5 ${isUrdu ? 'rotate-180' : ''}`} />
               </Link>
               <Link
                 to="/goods-transport-faisalabad-samundri/"
-                className={`inline-flex items-center gap-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold px-4 py-2.5 text-xs transition-colors whitespace-nowrap ${fontClass}`}
+                className={`min-h-[44px] inline-flex items-center gap-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold px-4 py-2.5 text-xs transition-colors whitespace-nowrap ${fontClass}`}
               >
-                <span>{isUrdu ? 'فیصل آباد و سمندری روٹ' : 'Faisalabad Dispatch'}</span>
+                <span>{isUrdu ? 'سمندری و فیصل آباد روٹ' : 'Samundri & Faisalabad'}</span>
               </Link>
             </div>
           </div>
@@ -245,11 +264,15 @@ export const FleetSpecificationsSection: React.FC = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-8">
-            <div className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 mb-2 ${fontClass}`}>
+            <div
+              className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700 mb-2 ${fontClass}`}
+            >
               <ClipboardCheck className="w-4 h-4 text-blue-600" />
               <span>{isUrdu ? 'روانگی سے قبل حفاظتی معیار' : 'Pre-Dispatch Checklist'}</span>
             </div>
-            <h2 className={`text-2xl sm:text-3xl font-black text-slate-950 tracking-tight ${fontClass}`}>
+            <h2
+              className={`text-2xl sm:text-3xl font-black text-slate-950 tracking-tight ${fontClass}`}
+            >
               {isUrdu
                 ? 'ہر گاڑی کی روانگی سے پہلے ہمارے 4 بنیادی حفاظتی مراحل'
                 : 'Four Readiness Checks Before Every Truck Leaves Samundri'}
@@ -292,14 +315,18 @@ export const FleetSpecificationsSection: React.FC = () => {
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10">
-            <div className={`inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-900 mb-3 ${fontClass}`}>
+            <div
+              className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 mb-2 ${fontClass}`}
+            >
               <HelpCircle className="w-4 h-4 text-amber-700 flex-shrink-0" />
               <span>{isUrdu ? 'گاڑیوں سے متعلق سوالات' : 'Fleet Selection FAQs'}</span>
             </div>
-            <h2 className={`text-2xl sm:text-3xl font-black text-slate-950 tracking-tight ${fontClass}`}>
+            <h2
+              className={`text-2xl sm:text-3xl font-black text-slate-950 tracking-tight ${fontClass}`}
+            >
               {isUrdu
                 ? 'صحیح ٹرک سائز اور باڈی کے انتخاب سے متعلق عام سوالات'
-                : 'Common Questions About Our Trucks & Body Options'}
+                : 'Common Questions About Our 9 Vehicles'}
             </h2>
           </div>
 
@@ -317,7 +344,7 @@ export const FleetSpecificationsSection: React.FC = () => {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full py-4 px-5 flex items-center justify-between gap-4 text-start hover:bg-slate-50 transition-colors cursor-pointer"
+                    className="w-full min-h-[52px] py-4 px-5 flex items-center justify-between gap-4 text-start hover:bg-slate-50 transition-colors cursor-pointer"
                   >
                     <span className={`font-bold text-sm sm:text-base text-slate-900 leading-relaxed ${fontClass}`}>
                       {faq.q}
@@ -337,7 +364,9 @@ export const FleetSpecificationsSection: React.FC = () => {
                     aria-hidden={!isOpen}
                   >
                     <div className="faq-accordion-inner">
-                      <div className={`px-5 pb-4 pt-2 text-slate-700 text-sm leading-relaxed border-t border-slate-100 bg-amber-50/20 ${fontClass}`}>
+                      <div
+                        className={`px-5 pb-4 pt-2 text-slate-700 text-sm leading-relaxed border-t border-slate-100 bg-amber-50/20 ${fontClass}`}
+                      >
                         {faq.a}
                       </div>
                     </div>

@@ -89,13 +89,13 @@ const CORE_ROUTES: RouteConfig[] = [
   {
     path: '/',
     outputFile: 'index.html',
-    title: 'Warraich Goods | Samundri & Faisalabad Truck Transport',
+    title: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     description:
-      'Reliable Goods Transport Company in Samundri (50 km radius) & Faisalabad. Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
+      'Trusted Goods Transport in Samundri (50 km radius) & Faisalabad. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     canonicalUrl: `${BASE_SITE_URL}/`,
-    ogTitle: 'Warraich Goods | Samundri & Faisalabad Truck Transport',
+    ogTitle: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     ogDescription:
-      'Reliable Goods Transport Company in Samundri (50 km radius) & Faisalabad. Shahzore, Mazda, Sample & Bedford trucks across Pakistan. Call 0300-5370443.',
+      'Trusted Goods Transport in Samundri (50 km radius) & Faisalabad. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 1120,
@@ -110,13 +110,13 @@ const CORE_ROUTES: RouteConfig[] = [
   {
     path: '/fleet',
     outputFile: 'fleet/index.html',
-    title: 'Mazda, Shahzore & Bedford Truck Booking | Warraich Goods',
+    title: 'Truck Rental in Samundri | Shahzor, Mazda & Bedford',
     description:
-      'Shahzore pickups, Mazda trucks, Sample and Bedford heavy haulers for home shifting and commercial transport across Pakistan. Call 0300-5370443.',
+      '9 dedicated vehicles: Shahzor, JAC, 12–20 ft Mazda, Bedford (22 Ton) & Sample (18 Ton) trucks for shifting & commercial cargo. Call 0300-5370443.',
     canonicalUrl: `${BASE_SITE_URL}/fleet/`,
-    ogTitle: 'Mazda, Shahzore & Bedford Truck Booking | Warraich Goods',
+    ogTitle: 'Truck Rental in Samundri | Shahzor, Mazda & Bedford',
     ogDescription:
-      'Shahzore pickups, Mazda trucks, Sample and Bedford heavy haulers for home shifting and commercial transport across Pakistan. Call 0300-5370443.',
+      '9 dedicated vehicles: Shahzor, JAC, 12–20 ft Mazda, Bedford (22 Ton) & Sample (18 Ton) trucks for shifting & commercial cargo. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/fleet-mazda-6-wheeler.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 840,
@@ -127,7 +127,7 @@ const CORE_ROUTES: RouteConfig[] = [
       { name: 'Our Trucks', item: `${BASE_SITE_URL}/fleet/` },
     ],
     faqs: FLEET_FAQS,
-    expectedText: 'Shahzore',
+    expectedText: 'Shahzor',
   },
   {
     path: '/services',
@@ -155,11 +155,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'booking/index.html',
     title: 'Goods Transport Rate & Booking | Warraich Goods',
     description:
-      'Check goods transport rate factors in Pakistan & book Shahzore, Mazda, Sample or Bedford trucks from Samundri & Faisalabad. Call 0300-5370443.',
+      'Get a WhatsApp quote for Shahzor, JAC, Mazda, Bedford or Sample trucks. Home shifting, commercial cargo & return loads to Samundri. Call 0300-5370443.',
     canonicalUrl: `${BASE_SITE_URL}/booking/`,
     ogTitle: 'Goods Transport Rate & Booking | Warraich Goods',
     ogDescription:
-      'Check goods transport rate factors in Pakistan & book Shahzore, Mazda, Sample or Bedford trucks from Samundri & Faisalabad. Call 0300-5370443.',
+      'Get a WhatsApp quote for Shahzor, JAC, Mazda, Bedford or Sample trucks. Home shifting, commercial cargo & return loads to Samundri. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/workflow-motorway-corridor.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 720,

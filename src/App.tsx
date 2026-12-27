@@ -4,6 +4,7 @@ import { RefreshCw } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
+import { MobileStickyBottomBar } from './components/MobileStickyBottomBar';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ScrollToTop } from './components/ScrollToTop';
 import { useScrollReveal, useScrollPause } from './hooks/useMotion';
@@ -170,7 +171,7 @@ export default function App({ ssrPages }: AppProps) {
   const CorridorComp = ssrPages?.corridor ?? LazyCorridorSeoPage.Component;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-amber-400 selection:text-slate-950 w-full pb-24 sm:pb-12 relative overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-amber-400 selection:text-slate-950 w-full pb-28 lg:pb-0 relative overflow-x-hidden">
       <div aria-hidden="true" className="page-shell-ambient" />
       {/* Scroll restoration on route transition */}
       <ScrollToTop />
@@ -219,7 +220,10 @@ export default function App({ ssrPages }: AppProps) {
       {/* 4. Shared Floating Quick Actions */}
       <FloatingActions />
 
-      {/* 5. Cookie Consent Preferences Banner */}
+      {/* 5. Mobile Sticky Bottom Action Bar */}
+      <MobileStickyBottomBar />
+
+      {/* 6. Cookie Consent Preferences Banner */}
       <CookieConsentBanner />
     </div>
   );
