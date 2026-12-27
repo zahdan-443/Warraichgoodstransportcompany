@@ -163,8 +163,8 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       'Physical office hours: Mon–Sun 9:00 AM – 6:00 PM · WhatsApp dispatch inquiries accepted 24/7 on 0300-5370443.',
     specLabelUr:
       'دفتری اوقات: پیر تا اتوار صبح 9:00 تا شام 6:00 بجے · 0300-5370443 پر واٹس ایپ انکوائری 24/7 دستیاب ہے۔',
-    fleetHeadingEn: 'Samundri & Faisalabad Commercial Truck Lineup',
-    fleetHeadingUr: 'سمندری اور فیصل آباد کے لیے ہماری 4 کمرشل گاڑیاں',
+    fleetHeadingEn: 'Samundri & Faisalabad Recommended Trucks',
+    fleetHeadingUr: 'سمندری اور فیصل آباد کے لیے موزوں گاڑیاں',
     sections: [
       {
         headingEn: '01. Walk-In Dispatch Desk at 466 Chowk & 50 km Samundri Belt',
@@ -240,9 +240,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Which truck sizes are available for Samundri goods transport?',
         questionUr: 'سمندری گڈز ٹرانسپورٹ کے لیے کون کون سی گاڑیاں دستیاب ہیں؟',
         answerEn:
-          'We operate 4 truck categories: Shahzor Pickup (9 ft × 5.5 ft), Mazda 6-Wheeler (12–20 ft, up to 12+ Ton), Sample Extended (18 Ton), and Bedford Heavy (22 Ton).',
+          'We operate 9 dedicated vehicles across 4 categories: Small Pickups (Shahzor & JAC), Mazda Medium Trucks (12, 14, 16, 18 & 20 ft), Sample Truck (18 Ton), and Bedford Heavy Truck (22 Ton).',
         answerUr:
-          'ہمارے پاس 4 گاڑیاں دستیاب ہیں: شہزور پک اپ (9 فٹ)، مزدا 6 وہیلر (10 تا 12+ ٹن)، سیمپل ٹرک (18 ٹن) اور بیڈفورڈ ہیوی (22 ٹن)۔',
+          'ہمارے پاس 4 کیٹگریز میں 9 مخصوص گاڑیاں دستیاب ہیں: شہزور اور جیک پک اپ، 12 تا 20 فٹ مزدا ٹرکس، سیمپل ٹرک (18 ٹن) اور بیڈفورڈ ہیوی ٹرک (22 ٹن)۔',
       },
     ],
     relatedSlugs: [
@@ -342,8 +342,8 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       'Written bilty under NTN 7779394-1 and pre-dispatch driver verification included on every route.',
     specLabelUr:
       'ہر روٹ پر NTN 7779394-1 تحریری بلٹی اور روانگی سے قبل ڈرائیور کی مکمل تصدیق شامل ہے۔',
-    fleetHeadingEn: 'Compare Capacity Across All 4 Dedicated Truck Types',
-    fleetHeadingUr: 'وزن اور حجم کے مطابق 4 کمرشل گاڑیوں کا موازنہ',
+    fleetHeadingEn: 'Recommended Trucks From Our 9-Vehicle Fleet',
+    fleetHeadingUr: 'ہمارے 9 گاڑیوں کے فلیٹ سے موزوں ٹرکس',
     sections: [
       {
         headingEn: '01. Why Full Truckload Beats Mixed Adda Parcel Shipping',

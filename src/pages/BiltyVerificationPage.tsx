@@ -10,6 +10,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { BiltyTrackingSection } from '../components/BiltyTrackingSection';
 import { COMPANY_INFO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
@@ -117,6 +118,12 @@ export const BiltyVerificationPage: React.FC = () => {
 
   return (
     <div data-reveal="fade-up" className="min-h-[70vh] bg-slate-50 motion-page">
+      <Breadcrumbs
+        items={[
+          { labelEn: 'Home', labelUr: 'مرکزی صفحہ', to: '/' },
+          { labelEn: 'Verify Bilty', labelUr: 'بلٹی تصدیق' },
+        ]}
+      />
       <div className="py-6 sm:py-10">
         <BiltyTrackingSection condensed={false} headingAs="h1" />
       </div>

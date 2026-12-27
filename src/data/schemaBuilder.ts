@@ -45,11 +45,11 @@ export function getDefaultBreadcrumbs(
   if (normalizedPath === '/') {
     return [
       homeCrumb,
-      { name: isUr ? 'ہماری گاڑیاں' : 'Our Trucks', item: `${BASE_SITE_URL}/fleet/` },
+      { name: isUr ? 'ہماری گاڑیاں' : 'Fleet', item: `${BASE_SITE_URL}/fleet/` },
       { name: isUr ? 'سروسز' : 'Services', item: `${BASE_SITE_URL}/services/` },
-      { name: isUr ? 'کرایہ و بکنگ' : 'Rates & Booking', item: `${BASE_SITE_URL}/booking/` },
       { name: isUr ? 'سروس کے علاقے' : 'Service Areas', item: `${BASE_SITE_URL}/service-areas/` },
-      { name: isUr ? 'عام سوالات' : 'FAQs', item: `${BASE_SITE_URL}/faq/` },
+      { name: isUr ? 'کرایہ و بکنگ' : 'Booking', item: `${BASE_SITE_URL}/booking/` },
+      { name: isUr ? 'عام سوالات' : 'FAQ', item: `${BASE_SITE_URL}/faq/` },
       { name: isUr ? 'کاروباری تعارف' : 'About Us', item: `${BASE_SITE_URL}/about/` },
     ];
   }
@@ -67,15 +67,13 @@ export function getDefaultBreadcrumbs(
   }
 
   const labelMap: Record<string, { en: string; ur: string }> = {
-    '/fleet': { en: 'Our Trucks', ur: 'ہماری گاڑیاں' },
+    '/fleet': { en: 'Fleet', ur: 'ہماری گاڑیاں' },
     '/services': { en: 'Services', ur: 'سروسز' },
-    '/guarantees': { en: 'Guarantees & Cargo', ur: 'ضمانتیں و کارگو' },
-    '/booking': { en: 'Rates & Booking', ur: 'کرایہ و بکنگ' },
+    '/booking': { en: 'Booking', ur: 'کرایہ و بکنگ' },
     '/service-areas': { en: 'Service Areas', ur: 'سروس کے علاقے' },
-    '/faq': { en: 'FAQs', ur: 'عام سوالات' },
+    '/faq': { en: 'FAQ', ur: 'عام سوالات' },
     '/about': { en: 'About Us', ur: 'کاروباری تعارف' },
-    '/verify': { en: 'Bilty Verification', ur: 'بلٹی تصدیق' },
-    '/driver-dost': { en: 'Driver Dost App', ur: 'ڈرائیور دوست ایپ' },
+    '/verify': { en: 'Verify Bilty', ur: 'بلٹی تصدیق' },
     '/privacy-policy': { en: 'Privacy Policy', ur: 'پرائیویسی پالیسی' },
     '/terms': { en: 'Terms & Conditions', ur: 'شرائط و ضوابط' },
   };
@@ -97,7 +95,14 @@ export function getRouteFaqs(
   language: 'en' | 'ur' = 'en'
 ): SchemaFaqInput[] {
   const isUr = language === 'ur';
-  if (normalizedPath === '/' || normalizedPath === '/faq') {
+  if (normalizedPath === '/') {
+    return MAIN_FAQS.slice(0, 4).map((f) => ({
+      q: isUr ? f.questionUr : f.questionEn,
+      a: isUr ? f.answerUr : f.answerEn,
+    }));
+  }
+
+  if (normalizedPath === '/faq') {
     return MAIN_FAQS.map((f) => ({
       q: isUr ? f.questionUr : f.questionEn,
       a: isUr ? f.answerUr : f.answerEn,

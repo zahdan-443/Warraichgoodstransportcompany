@@ -78,12 +78,6 @@ export const LazyPrivacyPolicyPage = lazyWithPreload(() =>
 export const LazyTermsPage = lazyWithPreload(() =>
   import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
 );
-export const LazyDriverDostPage = lazyWithPreload(() =>
-  import('./pages/DriverDostPage').then((m) => ({ default: m.DriverDostPage }))
-);
-export const LazyGuaranteesPage = lazyWithPreload(() =>
-  import('./pages/GuaranteesPage').then((m) => ({ default: m.GuaranteesPage }))
-);
 export const LazyNotFoundPage = lazyWithPreload(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
@@ -132,12 +126,6 @@ export async function preloadRouteForLocation(pathname: string, search = ''): Pr
       case '/terms':
         await LazyTermsPage.preload();
         break;
-      case '/driver-dost':
-        await LazyDriverDostPage.preload();
-        break;
-      case '/guarantees':
-        await LazyGuaranteesPage.preload();
-        break;
       default:
         break;
     }
@@ -163,8 +151,6 @@ export async function preloadAllRoutes(): Promise<void> {
     LazyCorridorSeoPage,
     LazyPrivacyPolicyPage,
     LazyTermsPage,
-    LazyDriverDostPage,
-    LazyGuaranteesPage,
   ];
 
   try {

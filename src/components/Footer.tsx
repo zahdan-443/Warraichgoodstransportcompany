@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ExternalLink, 
+import {
   ArrowUp,
   Youtube,
   Facebook,
@@ -13,10 +12,18 @@ import {
   AtSign,
   MapPin,
   MessageCircle,
-  Linkedin
+  Linkedin,
+  Phone,
+  Mail,
+  Clock,
 } from 'lucide-react';
-import { COMPANY_INFO, GOOGLE_MAPS_URL, GOOGLE_REVIEW_URL, SITE_URL } from '../data/companyData';
-import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
+import {
+  COMPANY_INFO,
+  FOUNDED_YEAR,
+  GOOGLE_MAPS_URL,
+  GOOGLE_REVIEW_URL,
+  SITE_URL,
+} from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { openCookieSettingsModal } from '../utils/analytics';
 
@@ -32,6 +39,31 @@ const TikTokIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' })
   </svg>
 );
 
+const FOOTER_COMPANY_LINKS = [
+  { to: '/', en: 'Home', ur: 'مرکزی صفحہ' },
+  { to: '/about/', en: 'About Us', ur: 'کاروباری تعارف' },
+  { to: '/faq/', en: 'FAQs', ur: 'عام سوالات' },
+  { to: '/verify/', en: 'Verify Bilty', ur: 'بلٹی تصدیق' },
+];
+
+const FOOTER_SERVICE_LINKS = [
+  { to: '/fleet/', en: 'Fleet (9 Vehicles)', ur: 'فلیٹ (9 گاڑیاں)' },
+  { to: '/services/', en: 'Services', ur: 'سروسز' },
+  { to: '/booking/', en: 'Booking & Quote', ur: 'کرایہ و بکنگ' },
+  { to: '/service-areas/', en: 'Service Areas', ur: 'سروس ایریاز' },
+];
+
+const FOOTER_ROUTE_LINKS = [
+  { to: '/goods-transport-faisalabad-samundri/', en: 'Faisalabad – Samundri', ur: 'فیصل آباد – سمندری' },
+  { to: '/full-truckload-services-pakistan/', en: 'Full Truckload Pakistan', ur: 'فل ٹرک لوڈ پاکستان' },
+  { to: '/lahore-to-samundri/', en: 'Lahore to Samundri', ur: 'لاہور سے سمندری' },
+  { to: '/karachi-to-samundri/', en: 'Karachi to Samundri', ur: 'کراچی سے سمندری' },
+  { to: '/islamabad-to-samundri/', en: 'Islamabad to Samundri', ur: 'اسلام آباد سے سمندری' },
+  { to: '/multan-to-samundri/', en: 'Multan to Samundri', ur: 'ملتان سے سمندری' },
+  { to: '/rawalpindi-to-samundri/', en: 'Rawalpindi to Samundri', ur: 'راولپنڈی سے سمندری' },
+  { to: '/peshawar-to-samundri/', en: 'Peshawar to Samundri', ur: 'پشاور سے سمندری' },
+];
+
 export const Footer: React.FC = () => {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
@@ -42,169 +74,286 @@ export const Footer: React.FC = () => {
   };
 
   const shareUrl = SITE_URL;
-  const shareTitle = isUrdu 
+  const shareTitle = isUrdu
     ? 'وڑائچ گڈز ٹرانسپورٹ کمپنی - پورے پاکستان کے لیے محفوظ اور بروقت مال برداری اور شفٹنگ'
     : 'Warraich Goods Transport Company - Nationwide Goods Transport, Shifting & Truck Booking';
 
   const handleCopyLink = () => {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 2500);
-        }).catch(() => {
-          // Fallback or ignore in restrictive iframe environments
-        });
+        navigator.clipboard
+          .writeText(shareUrl)
+          .then(() => {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2500);
+          })
+          .catch(() => {});
       }
     } catch {
-      // Ignore if clipboard API is disallowed in sandbox
+      // Ignore if clipboard API is restricted
     }
   };
 
   return (
-    <footer id="footer" className="bg-slate-950 text-slate-300 text-sm border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        
-        {/* 1. Official Social Media & Verified Profiles Strip */}
-        <div data-reveal="" className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800/80">
-          <div className="text-center sm:text-start">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
-              {isUrdu ? 'آفیشل سوشل میڈیا و نیٹ ورک' : 'Official Social Media & Channels'}
+    <footer
+      id="footer"
+      dir={isUrdu ? 'rtl' : 'ltr'}
+      className="bg-slate-950 text-slate-300 text-sm border-t border-slate-800"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        {/* Top Directory: Contact Info + Exact 16 Grouped Links (Company 4 / Services 4 / Routes 8) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-slate-800/80">
+          {/* Contact & Credentials Block */}
+          <div className={`lg:col-span-4 space-y-4 ${isUrdu ? 'font-urdu text-right' : 'font-sans text-left'}`}>
+            <div>
+              <p className="text-base sm:text-lg font-black text-white tracking-tight">
+                {isUrdu ? COMPANY_INFO.nameUrdu : COMPANY_INFO.nameEnglish}
+              </p>
+              <p className="text-xs text-amber-400 mt-0.5 tabular-nums">
+                {isUrdu
+                  ? `${FOUNDED_YEAR} سے خدمت میں · FBR NTN ${COMPANY_INFO.ntn}`
+                  : `Serving since ${FOUNDED_YEAR} · FBR NTN ${COMPANY_INFO.ntn}`}
+              </p>
+            </div>
+
+            <div className="space-y-2.5 text-xs text-slate-300">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                <a
+                  href={GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-amber-300 transition-colors leading-relaxed"
+                >
+                  {isUrdu ? COMPANY_INFO.addressUrdu : COMPANY_INFO.addressEnglish}
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <a
+                  href={`tel:${COMPANY_INFO.phoneRaw1}`}
+                  dir="ltr"
+                  className="font-mono font-bold text-white hover:text-amber-300 transition-colors tabular-nums"
+                >
+                  {COMPANY_INFO.phone1}
+                </a>
+                <span className="text-slate-600" aria-hidden="true">·</span>
+                <a
+                  href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="font-mono text-slate-200 hover:text-amber-300 transition-colors break-all"
+                >
+                  {COMPANY_INFO.email}
+                </a>
+              </div>
+
+              <div className="flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                <span className="tabular-nums">
+                  {isUrdu
+                    ? `${COMPANY_INFO.officeHoursUrdu} (${COMPANY_INFO.whatsappHoursUrdu})`
+                    : `${COMPANY_INFO.officeHoursEnglish} (WhatsApp 24/7)`}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Exact 16 Grouped Links Across 3 Columns: Company (4) · Services (4) · Routes (8) */}
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            {/* Column 1: Company (4 links) */}
+            <div className={isUrdu ? 'font-urdu text-right' : 'font-sans text-left'}>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+                {isUrdu ? 'کمپنی' : 'Company'}
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                {FOOTER_COMPANY_LINKS.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-slate-300 hover:text-amber-300 transition-colors"
+                    >
+                      {isUrdu ? link.ur : link.en}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 2: Services (4 links) */}
+            <div className={isUrdu ? 'font-urdu text-right' : 'font-sans text-left'}>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+                {isUrdu ? 'سروسز' : 'Services'}
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                {FOOTER_SERVICE_LINKS.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-slate-300 hover:text-amber-300 transition-colors"
+                    >
+                      {isUrdu ? link.ur : link.en}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Routes (8 links, split nicely on sm+) */}
+            <div className={`col-span-2 ${isUrdu ? 'font-urdu text-right' : 'font-sans text-left'}`}>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+                {isUrdu ? 'اہم روٹس' : 'Routes'}
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
+                {FOOTER_ROUTE_LINKS.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-slate-300 hover:text-amber-300 transition-colors"
+                    >
+                      {isUrdu ? link.ur : link.en}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Verified Social Media Profiles & Review Links */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 py-6 border-b border-slate-800/80">
+          <div className="text-center md:text-start">
+            <span className={`text-[11px] uppercase tracking-widest text-amber-400 font-bold block ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
+              {isUrdu ? 'آفیشل سوشل میڈیا و نیٹ ورک' : 'Official Social Profiles & Reviews'}
             </span>
             <p className={`text-xs text-slate-300 mt-0.5 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-              {isUrdu 
-                ? 'تازہ ترین فلیٹ ویڈیوز، لوڈنگ اپڈیٹس اور کسٹمر ریویوز کے لیے ہمارے ساتھ جڑیں' 
-                : 'Follow our pages for loading videos, truck updates, and customer reviews'}
+              {isUrdu
+                ? 'تازہ ترین فلیٹ ویڈیوز، لوڈنگ اپڈیٹس اور تصدیق شدہ ریویوز'
+                : 'Follow verified updates, truck videos, and customer reviews'}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5">
-            {/* WhatsApp Direct */}
-            <a
-              href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
-              aria-label="Warraich Goods WhatsApp Contact"
-            >
-              <MessageCircle className="w-4 h-4 flex-shrink-0" />
-              <span>WhatsApp</span>
-            </a>
-
-            {/* Facebook Page */}
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2">
             <a
               href={COMPANY_INFO.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods Facebook Page"
             >
-              <Facebook className="w-4 h-4 fill-current" />
+              <Facebook className="w-3.5 h-3.5 fill-current" />
               <span>Facebook</span>
             </a>
 
-            {/* Instagram Profile */}
             <a
               href={COMPANY_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-90 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-90 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods Instagram Profile"
             >
-              <Instagram className="w-4 h-4" />
+              <Instagram className="w-3.5 h-3.5" />
               <span>Instagram</span>
             </a>
 
-            {/* Threads Profile */}
             <a
               href={COMPANY_INFO.threadsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods Threads Profile"
             >
-              <AtSign className="w-4 h-4 text-white" />
+              <AtSign className="w-3.5 h-3.5 text-white" />
               <span>Threads</span>
             </a>
 
-            {/* YouTube Channel */}
             <a
               href={COMPANY_INFO.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-800 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods YouTube Channel"
             >
-              <Youtube className="w-4 h-4 fill-current text-red-500" />
+              <Youtube className="w-3.5 h-3.5 fill-current text-red-500" />
               <span>YouTube</span>
             </a>
 
-            {/* X (Twitter) Profile */}
             <a
               href={COMPANY_INFO.xUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-black hover:bg-slate-800 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-black hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods X Profile"
             >
-              <Twitter className="w-4 h-4 fill-current" />
+              <Twitter className="w-3.5 h-3.5 fill-current" />
               <span>X</span>
             </a>
 
-            {/* LinkedIn Company Page */}
             <a
               href={COMPANY_INFO.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-[#0A66C2] hover:bg-[#0958a8] text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-[#0A66C2] hover:bg-[#0958a8] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods LinkedIn Company Page"
             >
-              <Linkedin className="w-4 h-4 fill-current" />
+              <Linkedin className="w-3.5 h-3.5 fill-current" />
               <span>LinkedIn</span>
             </a>
 
-            {/* TikTok Profile */}
             <a
               href={COMPANY_INFO.tiktokUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods TikTok Profile"
             >
-              <TikTokIcon className="w-4 h-4 flex-shrink-0" />
+              <TikTokIcon className="w-3.5 h-3.5 flex-shrink-0" />
               <span>TikTok</span>
             </a>
 
-            {/* Google Maps Office Location */}
             <a
               href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs ${
+                isUrdu ? 'font-urdu' : 'font-sans'
+              }`}
               aria-label="Warraich Goods Google Maps Location"
             >
               <MapPin className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
               <span>{isUrdu ? 'گوگل میپس' : 'Google Maps'}</span>
             </a>
 
-            {/* Review us on Google */}
             <a
               href={GOOGLE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-400/50 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-400/50 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs ${
+                isUrdu ? 'font-urdu' : 'font-sans'
+              }`}
               aria-label="Review Warraich Goods Transport Company on Google"
             >
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400 flex-shrink-0" />
               <span>{isUrdu ? 'گوگل پر ریویو دیں' : 'Review on Google'}</span>
             </a>
 
-            {/* Review on Trustpilot */}
             <a
               href={COMPANY_INFO.trustpilotUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 hover:border-emerald-400/50 px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 hover:border-emerald-400/50 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Review Warraich Goods Transport Company on Trustpilot"
             >
               <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400 flex-shrink-0" />
@@ -213,183 +362,30 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* 2. Social Media Sharing Bar */}
-        <div data-reveal="" style={{ '--reveal-delay': '70ms' } as React.CSSProperties} className="bg-slate-800/60 border border-slate-700/80 rounded-lg p-4 sm:p-5 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-center sm:text-start">
-            <div className="w-10 h-10 rounded-lg bg-amber-400/10 border border-amber-400/30 flex items-center justify-center flex-shrink-0">
-              <Share2 className="w-5 h-5 text-amber-400" />
-            </div>
-            <div>
-              <span className={`font-bold text-white text-xs sm:text-sm block ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                {isUrdu ? 'ہماری سروس اپنے دوستوں اور کاروباری احباب کے ساتھ شیئر کریں:' : 'Share Warraich Goods with your business network:'}
-              </span>
-              <p className={`text-[11px] text-slate-300 mt-0.5 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-                {isUrdu 
-                  ? 'فیس بک، لنکڈ ان یا ایکس پر شیئر کریں تاکہ دیگر تاجر بھی معیاری FTL ٹرانسپورٹ سے فائدہ اٹھا سکیں' 
-                  : 'Spread the word across Facebook, LinkedIn & X'}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {/* Share on Facebook */}
-            <a
-              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm"
-              aria-label="Share on Facebook"
-            >
-              <Facebook className="w-3.5 h-3.5 fill-current" />
-              <span>{isUrdu ? 'فیس بک پر شیئر' : 'Share Facebook'}</span>
-            </a>
-
-            {/* Share on WhatsApp */}
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(`${shareTitle} ${shareUrl}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm"
-              aria-label="Share on WhatsApp"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
-            </a>
-
-            {/* Share on Twitter / X */}
-            <a
-              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-black hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-sm"
-              aria-label="Share on X Twitter"
-            >
-              <Twitter className="w-3.5 h-3.5 fill-current" />
-              <span>X (Twitter)</span>
-            </a>
-
-            {/* Copy Link Button */}
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className={`inline-flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${isUrdu ? 'font-urdu' : 'font-sans'}`}
-              aria-label="Copy website link"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-blue-400" />
-                  <span className="text-blue-400">{isUrdu ? 'لنک کاپی ہو گیا!' : 'Copied!'}</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{isUrdu ? 'لنک کاپی کریں' : 'Copy Link'}</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* 3. Quick Navigation Links Bar (Distinct Internal Page Links) */}
-        <div data-reveal="" style={{ '--reveal-delay': '130ms' } as React.CSSProperties} className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs sm:text-sm text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-          <Link to="/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'مرکزی صفحہ' : 'Home'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/fleet/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'ہماری گاڑیاں' : 'Our Trucks'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/services/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'سروسز و حفاظت' : 'Services'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/guarantees/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'ضمانتیں و کارگو' : 'Guarantees'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/booking/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'کرایہ و بکنگ' : 'Rates & Booking'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/service-areas/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'سروس کے علاقے' : 'Service Areas'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/faq/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'عام سوالات' : 'FAQs'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/about/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'کاروباری تعارف' : 'About Us'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/verify/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'بلٹی تصدیق' : 'Verify Bilty'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <Link to="/driver-dost/" className="hover:text-amber-400 transition-colors py-1">
-            {isUrdu ? 'ڈرائیور دوست ایپ' : 'Driver Dost App'}
-          </Link>
-          <span className="text-slate-700 hidden sm:inline">•</span>
-          <a 
-            href={COMPANY_INFO.webAppUrl}
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-amber-400 font-bold inline-flex items-center gap-1 hover:underline py-1"
-          >
-            <span>{isUrdu ? 'ڈرائیور پورٹل' : 'Driver Portal'}</span>
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        </div>
-
-        {/* 4. Popular Routes & Backhaul Corridors */}
-        <div className="mt-6 pt-5 border-t border-slate-800/70 text-center">
-          <span className={`text-[11px] font-mono uppercase tracking-wider text-amber-400/90 font-bold block mb-2.5 ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
-            {isUrdu ? 'اہم روٹس اور واپسی لوڈ سروسز' : 'Popular Routes & Backhaul Guides'}
-          </span>
-          <div className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-            {CORRIDOR_SEO_PAGES.map((corridor) => (
-              <Link
-                key={corridor.slug}
-                to={`/${corridor.slug}/`}
-                className="hover:text-amber-300 transition-colors py-0.5 px-1.5 rounded bg-slate-900/70 border border-slate-800/90 hover:border-amber-400/40"
-              >
-                {isUrdu ? corridor.shortLinkLabelUr : corridor.shortLinkLabelEn}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Bar: Copyright, Legal Links, Office Hours and Back to Top */}
-        <div className={`mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+        {/* Bottom Legal, Share & Back to Top Bar */}
+        <div
+          className={`pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300 ${
+            isUrdu ? 'font-urdu' : 'font-sans'
+          }`}
+        >
           <div className="text-center sm:text-start space-y-1.5">
             <p>
-              {isUrdu 
-                ? `© ${new Date().getFullYear()} ${COMPANY_INFO.nameUrdu} — جملہ حقوق بحقِ ادارہ محفوظ ہیں۔` 
+              {isUrdu
+                ? `© ${new Date().getFullYear()} ${COMPANY_INFO.nameUrdu} — جملہ حقوق بحقِ ادارہ محفوظ ہیں۔`
                 : `© ${new Date().getFullYear()} ${COMPANY_INFO.nameEnglish}. All rights reserved.`}
             </p>
-            <p className="text-[11px] text-slate-300 tabular-nums">
-              {isUrdu
-                ? `${COMPANY_INFO.addressUrdu} · دفتری اوقات: ${COMPANY_INFO.officeHoursUrdu} (واٹس ایپ 24/7) · فون: ${COMPANY_INFO.phone1}`
-                : `${COMPANY_INFO.addressEnglish} · Office Hours: ${COMPANY_INFO.officeHoursEnglish} (WhatsApp 24/7) · Tel: ${COMPANY_INFO.phone1}`}
-            </p>
-            <p className="text-[11px] text-slate-300">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-[11px]">
               <Link
-                to="/service-areas/#samundri-50km-radius"
-                className="text-amber-300 hover:text-amber-200 underline-offset-4 hover:underline transition-colors"
+                to="/privacy-policy/"
+                className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
               >
-                {isUrdu
-                  ? 'بنیادی ڈسپیچ دائرہ: سمندری (31.0638° N, 72.9522° E) کے گرد 50 کلومیٹر — ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ و تاندلیانوالہ'
-                  : 'Primary Dispatch Area: 50 km radius of Samundri (31.0638° N, 72.9522° E) — Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra & Tandlianwala'}
-              </Link>
-            </p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 pt-0.5 text-[11px]">
-              <Link to="/privacy-policy/" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
                 {isUrdu ? 'پرائیویسی پالیسی' : 'Privacy Policy'}
               </Link>
               <span className="text-slate-600" aria-hidden="true">·</span>
-              <Link to="/terms/" className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors">
+              <Link
+                to="/terms/"
+                className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
+              >
                 {isUrdu ? 'شرائط و ضوابط' : 'Terms & Conditions'}
               </Link>
               <span className="text-slate-600" aria-hidden="true">·</span>
@@ -400,19 +396,39 @@ export const Footer: React.FC = () => {
               >
                 {isUrdu ? 'کوکی سیٹنگز' : 'Cookie Preferences'}
               </button>
+              <span className="text-slate-600 hidden sm:inline" aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors cursor-pointer"
+                aria-label="Copy website link"
+                title={shareTitle}
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-400" />
+                    <span className="text-emerald-400">{isUrdu ? 'کاپی ہو گیا' : 'Copied'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-3 h-3 text-amber-400" />
+                    <span>{isUrdu ? 'لنک کاپی' : 'Copy Link'}</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={scrollToTop}
-            className="btn-animated inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white px-3.5 py-1.5 rounded-lg border border-slate-700 cursor-pointer min-h-[38px] whitespace-nowrap shrink-0"
+            className="btn-animated inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white px-3.5 py-2 rounded-lg border border-slate-700 cursor-pointer min-h-[38px] whitespace-nowrap shrink-0"
             aria-label="Back to top of page"
           >
             <span>{isUrdu ? 'اوپر جائیں' : 'Back to Top'}</span>
-            <ArrowUp className="w-3.5 h-3.5 flex-shrink-0 transition-transform group-hover:-translate-y-0.5" />
+            <ArrowUp className="w-3.5 h-3.5 flex-shrink-0" />
           </button>
         </div>
-
       </div>
     </footer>
   );

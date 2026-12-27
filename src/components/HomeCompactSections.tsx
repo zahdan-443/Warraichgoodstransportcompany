@@ -390,7 +390,7 @@ export const HomeExploreMoreContact: React.FC = () => {
       titleUr: 'ضمانتیں اور کارگو اقسام',
       descEn: 'Waterproof tarpaulins, weighbridge slips & cargo types.',
       descUr: 'واٹر پروف ترپال، کانٹا پرچی اور لوڈ کی تفصیلات۔',
-      to: '/guarantees/',
+      to: '/about/#guarantees',
     },
     {
       icon: FileCheck2,
@@ -406,7 +406,7 @@ export const HomeExploreMoreContact: React.FC = () => {
       titleUr: 'ڈرائیور دوست ایپ',
       descEn: 'Download our Android app for trip logs & bilty records.',
       descUr: 'ٹرپ لاگز اور بلٹی ریکارڈ کے لیے اینڈرائیڈ ایپ ڈاؤن لوڈ کریں۔',
-      to: '/driver-dost/',
+      to: '/about/#driver-dost',
     },
   ];
 

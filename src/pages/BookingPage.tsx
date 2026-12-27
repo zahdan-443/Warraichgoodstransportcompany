@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ShieldCheck, ArrowRight, PhoneCall } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RateCalculatorSection } from '../components/RateCalculatorSection';
 import { BookingTrustGuides } from '../components/BookingTrustGuides';
 import { COMPANY_INFO } from '../data/companyData';
@@ -32,7 +33,13 @@ export const BookingPage: React.FC = () => {
 
   return (
     <div className="motion-page" data-reveal="fade-up">
-          {/* Full Rate Calculator Section with pre-selected route/vehicle/goods from route state */}
+      <Breadcrumbs
+        items={[
+          { labelEn: 'Home', labelUr: 'مرکزی صفحہ', to: '/' },
+          { labelEn: 'Booking', labelUr: 'کرایہ و بکنگ' },
+        ]}
+      />
+      {/* Full Rate Calculator Section with pre-selected route/vehicle/goods from route state */}
       <RateCalculatorSection 
         selectedOriginId={state?.originId}
         selectedDestinationId={state?.destinationId}

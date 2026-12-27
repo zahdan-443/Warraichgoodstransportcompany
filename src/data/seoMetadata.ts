@@ -180,36 +180,6 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     ogImageHeight: 496,
     ogImageAlt: 'Warraich Goods Transport Company Terms & Conditions',
   },
-  {
-    path: '/guarantees',
-    titleEn: 'FTL Guarantees & Cargo Types | Warraich Goods',
-    titleUr: 'فل ٹرک لوڈ ضمانتیں اور کارگو اقسام | وڑائچ گڈز',
-    descriptionEn:
-      'Dedicated full-truck guarantees: double waterproof tarpaulins, computerized weighbridge slips, written bilty receipts, and every cargo category carried nationwide.',
-    descriptionUr:
-      'صرف مکمل گاڑی (FTL)، ڈبل واٹر پروف ترپال، کمپیوٹرائزڈ کانٹا پرچی اور ملک بھر کے صنعتی، زرعی اور گھریلو کارگو کی مکمل تفصیلات۔',
-    canonicalUrl: `${BASE_SITE_URL}/guarantees/`,
-    ogImage: `${BASE_SITE_URL}/images/safety-waterproof-tarpaulin.webp`,
-    ogImageType: 'image/webp',
-    ogImageWidth: 720,
-    ogImageHeight: 402,
-    ogImageAlt: 'Waterproof Tarpaulin Cargo Protection & FTL Guarantees',
-  },
-  {
-    path: '/driver-dost',
-    titleEn: 'Driver Dost Android App | Warraich Goods',
-    titleUr: 'ڈرائیور دوست اینڈرائیڈ ایپ | وڑائچ گڈز',
-    descriptionEn:
-      'Download the official Driver Dost Android app by Warraich Goods Transport Company for trip logs, dispatch updates, and digital bilty records.',
-    descriptionUr:
-      'وڑائچ گڈز ٹرانسپورٹ کمپنی کی آفیشل ڈرائیور دوست اینڈرائیڈ ایپ ڈاؤن لوڈ کریں: ٹرپ لاگز، ڈسپیچ اپڈیٹس اور ڈیجیٹل بلٹی ریکارڈ۔',
-    canonicalUrl: `${BASE_SITE_URL}/driver-dost/`,
-    ogImage: `${BASE_SITE_URL}/images/trip-3-scale-slip-signed-bilty.webp`,
-    ogImageType: 'image/webp',
-    ogImageWidth: 600,
-    ogImageHeight: 450,
-    ogImageAlt: 'Driver Dost Android App & Digital Bilty Records - Warraich Goods',
-  },
 ];
 
 const CORRIDOR_SEO_ENTRIES: RouteSeoEntry[] = CORRIDOR_SEO_PAGES.map((c) => {

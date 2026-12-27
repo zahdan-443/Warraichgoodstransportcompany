@@ -12,6 +12,7 @@ import {
 import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
 import { useLanguage } from '../context/LanguageContext';
 import { CountUp } from '../components/MotionPrimitives';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { HomeSeoAuthoritySection } from '../components/HomeSeoAuthoritySection';
 
 const REGION_GROUPS: {
@@ -121,6 +122,16 @@ export const ServiceAreasPage: React.FC = () => {
       {/* Header Banner */}
       <section className="bg-slate-950 text-white py-10 sm:py-14 border-b border-slate-800">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+          <div className="flex justify-center">
+            <Breadcrumbs
+              variant="dark"
+              embedded
+              items={[
+                { labelEn: 'Home', labelUr: 'مرکزی صفحہ', to: '/' },
+                { labelEn: 'Service Areas', labelUr: 'سروس کے علاقے' },
+              ]}
+            />
+          </div>
           <div className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-400/30 text-amber-300 px-3 py-1 rounded-full text-xs font-bold mb-4">
             <MapPin className="w-3.5 h-3.5 text-amber-400" />
             <span className={isUrdu ? 'font-urdu' : 'font-sans'}>

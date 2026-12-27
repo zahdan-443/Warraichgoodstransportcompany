@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, Lock, Cookie, FileText, Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { COMPANY_INFO } from '../data/companyData';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { openCookieSettingsModal } from '../utils/analytics';
 
 export const PrivacyPolicyPage: React.FC = () => {
@@ -57,10 +58,17 @@ export const PrivacyPolicyPage: React.FC = () => {
       ];
 
   return (
-    <section data-reveal="fade-up"
-      dir={isUrdu ? 'rtl' : 'ltr'}
-      className="py-12 sm:py-16 md:py-20 bg-slate-50 text-slate-900 border-b border-slate-200"
-    >
+    <div className="bg-slate-50">
+      <Breadcrumbs
+        items={[
+          { labelEn: 'Home', labelUr: 'مرکزی صفحہ', to: '/' },
+          { labelEn: 'Privacy Policy', labelUr: 'پرائیویسی پالیسی' },
+        ]}
+      />
+      <section data-reveal="fade-up"
+        dir={isUrdu ? 'rtl' : 'ltr'}
+        className="py-12 sm:py-16 md:py-20 bg-slate-50 text-slate-900 border-b border-slate-200"
+      >
       <div data-reveal="fade-up" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <header className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
           <div className={`inline-flex items-center gap-2 bg-blue-50 text-blue-900 border border-blue-200 px-3 py-1 rounded-lg text-xs font-bold mb-3 ${fontClass}`}>
@@ -148,6 +156,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </div>
         </aside>
       </div>
-    </section>
+      </section>
+    </div>
   );
 };

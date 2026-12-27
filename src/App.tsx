@@ -24,8 +24,6 @@ import {
   LazyCorridorSeoPage,
   LazyPrivacyPolicyPage,
   LazyTermsPage,
-  LazyDriverDostPage,
-  LazyGuaranteesPage,
   LazyNotFoundPage,
 } from './routes';
 import { CORRIDOR_SEO_PAGES } from './data/corridorsData';
@@ -40,8 +38,6 @@ export interface SsrPagesMap {
   '/verify': React.ComponentType;
   '/privacy-policy'?: React.ComponentType;
   '/terms'?: React.ComponentType;
-  '/driver-dost'?: React.ComponentType;
-  '/guarantees'?: React.ComponentType;
   corridor?: React.ComponentType<{ corridorPath?: string }>;
 }
 
@@ -171,8 +167,6 @@ export default function App({ ssrPages }: AppProps) {
   const VerifyComp = ssrPages?.['/verify'] ?? LazyBiltyVerificationPage.Component;
   const PrivacyComp = ssrPages?.['/privacy-policy'] ?? LazyPrivacyPolicyPage.Component;
   const TermsComp = ssrPages?.['/terms'] ?? LazyTermsPage.Component;
-  const DriverDostComp = ssrPages?.['/driver-dost'] ?? LazyDriverDostPage.Component;
-  const GuaranteesComp = ssrPages?.['/guarantees'] ?? LazyGuaranteesPage.Component;
   const NotFoundComp = LazyNotFoundPage.Component;
   const CorridorComp = ssrPages?.corridor ?? LazyCorridorSeoPage.Component;
 
@@ -189,8 +183,8 @@ export default function App({ ssrPages }: AppProps) {
         onCloseMenu={handleCloseMenu} 
       />
 
-      {/* 2. Route-Driven Main Content Area (Offset for fixed header) */}
-      <main className="flex-1 pt-14 sm:pt-16">
+      {/* 2. Route-Driven Main Content Area (Offset for fixed header + slim desktop utility bar) */}
+      <main className={`flex-1 ${language === 'ur' ? 'pt-[76px] sm:pt-[84px] lg:pt-[108px]' : 'pt-[58px] sm:pt-[64px] lg:pt-[96px]'}`}>
         <div key={location.pathname} className={animateRoute && MOTION_CONFIG.pageTransitions ? 'route-transition' : undefined}>
           <RouteErrorBoundary resetKey={location.pathname} language={language}>
             <Suspense fallback={<div className="min-h-[60vh] bg-slate-50" />}>
@@ -205,8 +199,6 @@ export default function App({ ssrPages }: AppProps) {
                 <Route path="/verify" element={<VerifyComp />} />
                 <Route path="/privacy-policy" element={<PrivacyComp />} />
                 <Route path="/terms" element={<TermsComp />} />
-                <Route path="/driver-dost" element={<DriverDostComp />} />
-                <Route path="/guarantees" element={<GuaranteesComp />} />
                 {CORRIDOR_SEO_PAGES.map((corridor) => (
                   <React.Fragment key={corridor.path}>
                     <Route
