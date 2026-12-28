@@ -89,17 +89,17 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     h1En: 'Goods Transport in Samundri & Faisalabad',
     h1Ur: 'سمندری اور فیصل آباد میں بااعتماد گڈز ٹرانسپورٹ',
     heroSummaryEn:
-      'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated Shahzor, Mazda, Sample, and Bedford trucks across Samundri and its 50 km belt — Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Tandlianwala — plus District Faisalabad and 42+ Pakistani cities.',
+      'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated Shahzor, Mazda, Sample, and Bedford trucks with pickup from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, and delivery across Pakistan.',
     heroSummaryUr:
-      'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری اور اس کے 50 کلومیٹر کے قریبی علاقوں — ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور تاندلیانوالہ — سمیت ضلع فیصل آباد اور ملک کے 42+ شہروں کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ فل ٹرک لوڈ سروس دستیاب ہے۔',
+      'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ فل ٹرک لوڈ سروس دستیاب ہے۔',
     originId: 'samundri',
     destinationId: 'faisalabad',
-    highwayEn: 'Faisalabad-Samundri Road, Rajhana-Gojra Road, M-3 & M-4 Interchange',
+    highwayEn: 'Faisalabad-Samundri Road, Rajana-Gojra Road, M-3 & M-4 Interchange',
     highwayUr: 'فیصل آباد سمندری روڈ، رجانہ گوجرہ روڈ، M-3 اور M-4 انٹرچینج',
-    transitEn: '45 Mins – 1.5 Hrs (50 km Belt) / Same-Day Punjab',
-    transitUr: '45 منٹ تا 1.5 گھنٹہ (50 کلومیٹر سرکل) / سیم ڈے پنجاب',
-    distanceEn: '50 km Samundri–Faisalabad Belt',
-    distanceUr: '50 کلومیٹر سمندری تا فیصل آباد کوریڈور',
+    transitEn: 'Local pickup cities / Punjab routes',
+    transitUr: 'قریبی لوڈنگ شہر / پنجاب روٹس',
+    distanceEn: 'Samundri–Faisalabad pickup cities',
+    distanceUr: 'سمندری تا فیصل آباد لوڈنگ شہر',
     image: 'images/cargo-textile-industrial-supplies.webp',
     imageAltEn: 'Textile and industrial cargo loading in Samundri and Faisalabad by Warraich Goods',
     imageAltUr: 'سمندری اور فیصل آباد میں ٹیکسٹائل اور صنعتی کارگو لوڈنگ',
@@ -109,13 +109,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsTitleUr: 'سمندری ہیڈ آفس ڈسپیچ کی نمایاں خصوصیات',
     highlightsEn: [
       'Walk-in dispatch desk at Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 — direct vehicle inspection before departure',
-      'Fast 50 km truck positioning across Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra & Tandlianwala',
+      'Truck positioning for pickup from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا',
       'Direct factory loading in Khurrianwala, M-3 Industrial City, Sargodha Road, Small Industrial Estate & Ghalla Mandi',
       'Active FBR taxpayer (NTN 7779394-1) with numbered bilties, computer scale slips & zero parcel mixing',
     ],
     highlightsUr: [
       'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں باقاعدہ دفتر — روانگی سے قبل گاڑی کا خود معائنہ',
-      '50 کلومیٹر کے دائرے میں ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ و تاندلیانوالہ میں فوری پک اپ',
+      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ',
       'کھرڑیانوالہ، M-3 انڈسٹریل سٹی، سرگودھا روڈ، اسمال انڈسٹریل اسٹیٹ اور غلہ منڈی سے براہِ راست لوڈنگ',
       'ایف بی آر رجسٹرڈ کیریئر (NTN 7779394-1) مع تحریری بلٹی، کانٹا پرچی اور پارسل مکسنگ سے پاک سروس',
     ],
@@ -137,20 +137,20 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       'گھریلو و دفتری سامان شفٹنگ',
       'لوہا، پائپ اور ہارڈ ویئر',
     ],
-    checkpointsTitleEn: 'Samundri 50 km Radius & Faisalabad Loading Zones',
-    checkpointsTitleUr: 'سمندری 50 کلومیٹر سرکل و ضلع فیصل آباد کے لوڈنگ پوائنٹس',
+    checkpointsTitleEn: 'Pickup Cities & Faisalabad Loading Zones',
+    checkpointsTitleUr: 'لوڈنگ شہر و ضلع فیصل آباد کے لوڈنگ پوائنٹس',
     checkpointsEn: [
       'Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300',
       'Dijkot, Khiderwala & Tandlianwala Road Belt',
-      'Mureed Wala (Mureedwala), Rajana (Rajhana) & Mamun Kanjan (Manukanjam)',
+      'Mureed Wala, Rajana & Mamun Kanjan (Mamun Kanjan)',
       'Kanjwani, Samundri Ghalla Mandi & Gojra Agri Hub',
       'Khurrianwala & M-3 Industrial City (FIEDMC)',
       'Sargodha Road, Small Industrial Estate & Makkuana Bypass',
     ],
     checkpointsUr: [
       'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300',
-      'ڈجکوٹ، خدر والا اور تاندلیانوالہ روڈ بیلٹ',
-      'مریدوالا، رجانہ اور ماموں کانجن (Mamun Kanjan / Manukanjam)',
+      'ڈجکوٹ، کھدر والا اور تاندلیانوالہ روڈ بیلٹ',
+      'مرید والا، رجانہ اور ماموں کانجن (Mamun Kanjan / Mamun Kanjan)',
       'کنجوانی، سمندری غلہ منڈی اور گوجرہ زرعی مرکز',
       'کھرڑیانوالہ اور M-3 انڈسٹریل سٹی (FIEDMC)',
       'سرگودھا روڈ، اسمال انڈسٹریل اسٹیٹ اور مکوانہ بائی پاس',
@@ -158,7 +158,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     twoWayNoteEn:
       'Direct pickups across Samundri, Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani & Faisalabad plus nationwide dispatch and return backhauls into 466 Chowk.',
     twoWayNoteUr:
-      'سمندری، ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی اور فیصل آباد سے براہِ راست لوڈنگ کے ساتھ ملک بھر میں روانگی اور 466 چوک سمندری واپسی لوڈ کی مکمل سہولت۔',
+      'سمندری، ڈجکوٹ، مرید والا، کھدر والا، رجانہ، ماموں کانجن، کنجوانی اور فیصل آباد سے براہِ راست لوڈنگ کے ساتھ ملک بھر میں روانگی اور 466 چوک سمندری واپسی لوڈ کی مکمل سہولت۔',
     specLabelEn:
       'Physical office hours: Mon–Sun 9:00 AM – 6:00 PM · WhatsApp dispatch inquiries accepted 24/7 on 0300-5370443.',
     specLabelUr:
@@ -167,15 +167,15 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     fleetHeadingUr: 'سمندری اور فیصل آباد کے لیے موزوں گاڑیاں',
     sections: [
       {
-        headingEn: '01. Walk-In Dispatch Desk at 466 Chowk & 50 km Samundri Belt',
-        headingUr: '01. سمندری 466 چوک دفتر اور 50 کلومیٹر گردونواح کا ڈسپیچ نظام',
+        headingEn: '01. Walk-In Dispatch Desk at 466 Chowk & Pickup Cities',
+        headingUr: '01. سمندری 466 چوک دفتر اور لوڈنگ شہروں کا ڈسپیچ نظام',
         bodyEn: [
           'Since 2008, traders, textile factories, grain brokers, and families in Samundri and Faisalabad have relied on Warraich Goods Transport Company for straightforward, punctual truck booking. Unlike remote brokers who forward calls without seeing the vehicle, our team operates physically from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 — allowing us to inspect tires, tie-downs, and tarpaulins face-to-face before departure.',
-          'Directly connected within a 50 km radius to Dijkot, Mureed Wala (Mureedwala), Khiderwala, Rajana (Rajhana), Mamun Kanjan (Mamunkanjan / Manukanjam), Kanjwani, Gojra, and Tandlianwala—as well as Faisalabad’s industrial belt—our four dedicated truck classes cover short farm-to-factory runs and 1,200 km Karachi Port hauls with zero mixed parcels.',
+          'Pickup is available from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, with delivery across Pakistan and dedicated full vehicles only—no mixed parcels.',
         ],
         bodyUr: [
           '2008 سے سمندری اور فیصل آباد کے تاجر، ٹیکسٹائل ملز، غلہ منڈی کے آڑھتی اور گھریلو صارفین وڑائچ گڈز ٹرانسپورٹ کمپنی پر اعتماد کرتے ہیں۔ ہم اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں اپنے دفتر سے گاڑیاں خود چیک کر کے روانہ کرتے ہیں۔',
-          'سمندری سے 50 کلومیٹر کے اندر براہِ راست منسلک شہروں ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور تاندلیانوالہ سمیت ضلع فیصل آباد کے صنعتی مراکز کے لیے ہماری چاروں گاڑیاں لوکل فیکٹری ٹرپس اور کراچی پورٹ تک کے لانگ ہال روٹس پر روزانہ دستیاب رہتی ہیں۔',
+          'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے مکمل مخصوص گاڑیاں دستیاب ہیں۔',
         ],
       },
       {
@@ -187,7 +187,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         ],
         bodyUr: [
           'فیصل آباد کی ٹیکسٹائل انڈسٹری میں گیٹ پاس اور ٹائم کی پابندی نہایت اہم ہے۔ ہم کھرڑیانوالہ، M-3 انڈسٹریل سٹی، چک جھمرہ، سرگودھا روڈ، جھنگ روڈ اور مکوانہ بائی پاس سے بروقت لوڈنگ دیتے ہیں۔',
-          'سمندری، ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور تاندلیانوالہ کی غلہ منڈیوں اور فارمز سے گندم، مکئی، کپاس، کھاد اور فیڈ کی لوڈنگ کے فوراً بعد کمپیوٹرائزڈ کانٹا پرچی حاصل کی جاتی ہے۔',
+          'سمندری، ڈجکوٹ، مرید والا، کھدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور تاندلیانوالہ کی غلہ منڈیوں اور فارمز سے گندم، مکئی، کپاس، کھاد اور فیڈ کی لوڈنگ کے فوراً بعد کمپیوٹرائزڈ کانٹا پرچی حاصل کی جاتی ہے۔',
         ],
       },
       {
@@ -214,11 +214,11 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       },
       {
         questionEn: 'Do you pick up cargo and home shifting from Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, and Kanjwani?',
-        questionUr: 'کیا آپ ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن اور کنجوانی سے بھی ٹرک پک اپ دیتے ہیں؟',
+        questionUr: 'کیا آپ ڈجکوٹ، مرید والا، کھدر والا، رجانہ، ماموں کانجن اور کنجوانی سے بھی ٹرک پک اپ دیتے ہیں؟',
         answerEn:
-          'Yes. Because all of these towns lie within a 20 to 50 km radius of our 466 Chowk office, we dispatch dedicated Shahzor, Mazda, Sample, and Bedford trucks directly to Dijkot, Mureed Wala (Mureedwala), Khiderwala, Rajana (Rajhana), Mamun Kanjan (Mamunkanjan / Manukanjam), Kanjwani, Gojra, and Tandlianwala for grain loads, factory cargo, and house shifting.',
+          'Yes. Pickup is available from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا. We dispatch dedicated Shahzor, Mazda, Sample, and Bedford trucks for grain loads, factory cargo, and house shifting, with delivery across Pakistan.',
         answerUr:
-          'جی ہاں، ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور تاندلیانوالہ سمندری سے 20 تا 50 کلومیٹر کے اندر واقع ہیں، اس لیے ہم ان تمام قصبوں اور دیہات سے زرعی اجناس، تجارتی کارگو اور گھریلو شفٹنگ کے لیے براہِ راست مکمل گاڑی فراہم کرتے ہیں۔',
+          'جی ہاں، سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے زرعی اجناس، تجارتی کارگو اور گھریلو شفٹنگ کے لیے براہِ راست مکمل گاڑی فراہم کی جاتی ہے، اور ڈلیوری پورے پاکستان میں ہوتی ہے۔',
       },
       {
         questionEn: 'How quickly can a truck reach a Faisalabad factory or Samundri mandi?',
@@ -226,7 +226,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         answerEn:
           'For Samundri, Dijkot, Khiderwala, Mureed Wala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Faisalabad industrial zones, Shahzor pickups and Mazda trucks are typically positioned within 1 to 3 hours depending on schedule.',
         answerUr:
-          'سمندری، ڈجکوٹ، خدر والا، مریدوالا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور فیصل آباد کے صنعتی علاقوں میں شہزور اور مزدا گاڑیاں عموماً 1 سے 3 گھنٹوں میں لوڈنگ کے لیے پہنچ جاتی ہیں۔',
+          'سمندری، ڈجکوٹ، کھدر والا، مرید والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور فیصل آباد کے صنعتی علاقوں میں شہزور اور مزدا گاڑیاں عموماً 1 سے 3 گھنٹوں میں لوڈنگ کے لیے پہنچ جاتی ہیں۔',
       },
       {
         questionEn: 'Do you provide FBR NTN invoices and weighbridge slips?',
@@ -262,7 +262,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'فل ٹرک لوڈ اور واپسی لوڈ سروس پاکستان',
     metaTitle: 'Full Truckload & Backhaul Pakistan | Warraich Goods',
     metaDescription:
-      'Dedicated full truckload (FTL) & discounted backhaul trucks across Pakistan. Book Shahzor, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
+      'Dedicated full truckload (FTL) & return-load (backhaul) trucks across Pakistan. Book Shahzor, Mazda, Sample & Bedford trucks. Call 0300-5370443.',
     badgeEn: 'Nationwide FTL Network · 42+ Pakistani Cities',
     badgeUr: 'ملک گیر فل ٹرک لوڈ نیٹ ورک · 42+ بڑے شہر',
     h1En: 'Full Truckload (FTL) & Backhaul Services Across Pakistan',
@@ -289,13 +289,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsEn: [
       'Exclusive single-party truck charter — your cartons, grain, or furniture never touch unrelated cargo',
       'Scheduled backhaul availability from Karachi, Lahore, Multan, Islamabad, Rawalpindi & Peshawar',
-      'Four matched vehicle classes covering 1 ton up to 28+ tons without overloading fines',
+      'Four matched vehicle classes covering small loads up to 22 tons without overloading fines',
       'Non-stop gate-to-gate driving with direct driver mobile contact & digital scale slips',
     ],
     highlightsUr: [
       '100% سنگل پارٹی گاڑی — آپ کے مال کے ساتھ کسی اور کا سامان ہرگز لوڈ نہیں ہوتا',
       'کراچی، لاہور، ملتان، اسلام آباد، راولپنڈی اور پشاور سے مستقل واپسی لوڈ (بیک ہال)',
-      '1 ٹن سے 28+ ٹن تک چار موزوں گاڑیاں تاکہ اوور لوڈنگ جرمانے سے بچا جا سکے',
+      'چھوٹے لوڈ سے 22 ٹن تک چار موزوں گاڑیاں تاکہ اوور لوڈنگ جرمانے سے بچا جا سکے',
       'گیٹ تا گیٹ نان اسٹاپ سفر، ڈرائیور سے براہِ راست رابطہ اور کمپیوٹرائزڈ کانٹا پرچی',
     ],
     cargoTitleEn: 'Industries Served Nationwide',
@@ -335,7 +335,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       'بلوچستان کارگو روٹ: کوئٹہ اور سپلائی کوریڈورز',
     ],
     twoWayNoteEn:
-      'Outbound dedicated dispatches from Samundri & Punjab paired with discounted backhaul return trucks from every provincial capital.',
+      'Outbound dedicated dispatches from Samundri & Punjab paired with return-load (backhaul) trucks from every provincial capital.',
     twoWayNoteUr:
       'سمندری و پنجاب سے روانگی کے ساتھ ملک کے ہر صوبائی دارالحکومت سے واپسی لوڈ (بیک ہال) کے خصوصی ریٹس۔',
     specLabelEn:
@@ -370,8 +370,8 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         ],
       },
       {
-        headingEn: '03. Axle-Compliant Vehicle Matching (1 Ton to 28+ Tons)',
-        headingUr: '03. ایکسل لوڈ کے مطابق 1 ٹن تا 28+ ٹن گاڑیوں کا انتخاب',
+        headingEn: '03. Axle-Compliant Vehicle Matching (Small Loads to 22 Tons)',
+        headingUr: '03. ایکسل لوڈ کے مطابق چھوٹے لوڈ تا 22 ٹن گاڑیوں کا انتخاب',
         bodyEn: [
           'Hiring a truck that is too large wastes budget, while overloading a light pickup risks motorway scale penalties. Our dispatchers match your exact load and dimensions across Shahzor (9 ft × 5.5 ft) and JAC (9 ft × approx. 6 ft) pickups, 12–20 ft Mazda trucks (10–12+ Ton), Sample Truck (18 Ton), and Bedford Truck (14–16 ft, 22 Ton).',
           'Every dispatch includes transparent PKR rates agreed upfront, driver mobile access, computerized scale slips, and signed POD confirmation.',
@@ -392,7 +392,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
           'فل ٹرک لوڈ کا مطلب ہے کہ پوری شہزور، مزدا، سیمپل یا بیڈفورڈ گاڑی صرف آپ کے مال کے لیے بک کی جاتی ہے اور کسی اور کا سامان ساتھ نہیں رکھا جاتا۔',
       },
       {
-        questionEn: 'How can I book a discounted backhaul truck toward Samundri or Faisalabad?',
+        questionEn: 'How can I book a return-load (backhaul) truck toward Samundri or Faisalabad?',
         questionUr: 'سمندری یا فیصل آباد واپسی لوڈ کے لیے مناسب کرایہ کیسے حاصل کریں؟',
         answerEn:
           'Call or WhatsApp 0300-5370443 with your pickup city, cargo weight, and loading date so we can assign a returning truck along that corridor.',
@@ -582,9 +582,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How do I check today’s Lahore ↔ Samundri freight rate?',
         questionUr: 'لاہور اور سمندری روٹ کا آج کا کرایہ کیسے معلوم کریں؟',
         answerEn:
-          'Call or WhatsApp 0300-5370443 with your loading area and approximate tonnage for an instant firm quote.',
+          'Call or WhatsApp 0300-5370443 with your loading area and approximate tonnage so our team can confirm the rate after checking load details and vehicle availability.',
         answerUr:
-          'فوری کرایہ معلوم کرنے کے لیے لوڈنگ ایریا اور مال کا وزن 0300-5370443 پر کال یا واٹس ایپ کریں۔',
+          'لوڈ تفصیلات کے بعد کرایہ کنفرم کرنے کے لیے لوڈنگ ایریا اور مال کا وزن 0300-5370443 پر کال یا واٹس ایپ کریں۔',
       },
     ],
     relatedSlugs: [
@@ -604,15 +604,15 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     titleUr: 'کراچی تا سمندری و سمندری تا کراچی ہیوی کارگو',
     metaTitle: 'Karachi to Samundri Truck Transport | Warraich Goods',
     metaDescription:
-      'Long-haul trucks between Karachi KPT/Port Qasim & Samundri/Faisalabad. Book Bedford 28-ton, Sample & Mazda trucks at fair backhaul rates. Call 0300-5370443.',
+      'Long-haul trucks between Karachi KPT/Port Qasim & Samundri/Faisalabad. Book Bedford 22-ton, Sample & Mazda trucks at fair backhaul rates. Call 0300-5370443.',
     badgeEn: 'Long-Haul Port Corridor · 1,180 km Trunk Route',
     badgeUr: 'کراچی پورٹ لانگ ہال کوریڈور · 1,180 کلومیٹر',
     h1En: 'Karachi ↔ Samundri Heavy Freight & Port Backhaul',
     h1Ur: 'کراچی تا سمندری اور سمندری تا کراچی ہیوی ٹرک سروس',
     heroSummaryEn:
-      'Heavy-duty Bedford (28+ ton), Sample Extended, and Mazda 6-wheeler dispatch connecting Samundri & Faisalabad mills with Karachi Port (KPT), Port Qasim, Mauripur, SITE, and Jodia Bazar in both directions.',
+      'Heavy-duty Bedford (22-ton), Sample Extended, and Mazda 6-wheeler dispatch connecting Samundri & Faisalabad mills with Karachi Port (KPT), Port Qasim, Mauripur, SITE, and Jodia Bazar in both directions.',
     heroSummaryUr:
-      'سمندری و فیصل آباد کی ملز کو کراچی پورٹ (KPT)، پورٹ قاسم، ماڑی پور، سائٹ ایریا اور جوڑیا بازار سے ملانے والی دو طرفہ بیڈفورڈ (28+ ٹن)، سیمپل اور مزدا ہیوی کارگو سروس۔',
+      'سمندری و فیصل آباد کی ملز کو کراچی پورٹ (KPT)، پورٹ قاسم، ماڑی پور، سائٹ ایریا اور جوڑیا بازار سے ملانے والی دو طرفہ بیڈفورڈ (22 ٹن)، سیمپل اور مزدا ہیوی کارگو سروس۔',
     originId: 'karachi',
     destinationId: 'samundri',
     highwayEn: 'N-5 National Highway, M-5 Sukkur-Multan & M-4 Motorway',
@@ -753,7 +753,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'Which truck is best for 20+ tons of steel or machinery from Karachi?',
         questionUr: 'کراچی سے 20+ ٹن لوہے یا مشینری کے لیے کون سی گاڑی بہتر ہے؟',
         answerEn:
-          'Our Bedford Heavy Hauler (15 to 28+ tons) is built specifically for heavy steel coils, plant machinery, and bulk port freight.',
+          'Our Bedford Heavy Hauler (up to 22 tons) is built specifically for heavy steel coils, plant machinery, and bulk port freight.',
         answerUr:
           '20 ٹن یا اس سے زائد وزنی لوہے، گارڈرز اور مشینری کے لیے ہمارا بیڈفورڈ ہیوی ٹرک (22 ٹن) سب سے بہترین انتخاب ہے۔',
       },
@@ -1095,9 +1095,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How do I get a freight rate for Multan ↔ Samundri?',
         questionUr: 'ملتان تا سمندری کرایہ معلوم کرنے کا طریقہ کیا ہے؟',
         answerEn:
-          'Call or WhatsApp 0300-5370443 or select Multan and Samundri in our online rate inquiry form.',
+          'Call or WhatsApp 0300-5370443 or select Multan and Samundri in our online booking form (final rate confirmed after load details).',
         answerUr:
-          '0300-5370443 پر کال یا واٹس ایپ کریں یا ہمارے آن لائن بکنگ کیلکولیٹر میں ملتان اور سمندری منتخب کر کے کرایہ پوچھیں۔',
+          '0300-5370443 پر کال یا واٹس ایپ کریں یا ہمارے آن لائن بکنگ فارم میں ملتان اور سمندری منتخب کر کے کرایہ پوچھیں۔',
       },
     ],
     relatedSlugs: [
@@ -1266,9 +1266,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How can I book a Rawalpindi ↔ Samundri load today?',
         questionUr: 'راولپنڈی اور سمندری کا لوڈ آج بک کرنے کا طریقہ کیا ہے؟',
         answerEn:
-          'Call or WhatsApp 0300-5370443 with your loading location, estimated tonnage, and preferred timing for an immediate quote.',
+          'Call or WhatsApp 0300-5370443 with your loading location, estimated tonnage, and preferred timing so our team can confirm the rate after checking load details and vehicle availability.',
         answerUr:
-          'لوڈنگ لوکیشن، اندازاً وزن اور وقت 0300-5370443 پر کال یا واٹس ایپ کر کے فوری کرایہ اور گاڑی کنفرم کریں۔',
+          'لوڈنگ لوکیشن، اندازاً وزن اور وقت 0300-5370443 پر کال یا واٹس ایپ کر کے لوڈ تفصیلات کے بعد کرایہ اور گاڑی کنفرم کریں۔',
       },
     ],
     relatedSlugs: [
@@ -1532,7 +1532,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       'ماڈل ٹاؤن و رہائشی کالونیاں',
     ],
     twoWayNoteEn:
-      'Direct outbound full truckloads from Gojra across Pakistan and discounted return backhauls from Karachi, Lahore & Islamabad to Gojra.',
+      'Direct outbound full truckloads from Gojra across Pakistan and return-load backhauls from Karachi, Lahore & Islamabad to Gojra.',
     twoWayNoteUr:
       'گوجرہ سے پورے پاکستان کے لیے براہِ راست فل ٹرک لوڈ اور کراچی، لاہور و اسلام آباد سے گوجرہ واپسی بیک ہال کی سہولت۔',
     specLabelEn:
@@ -1763,9 +1763,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         questionEn: 'How do I confirm a truck rate from Toba Tek Singh?',
         questionUr: 'ٹوبہ ٹیک سنگھ سے ٹرک کا کرایہ کیسے معلوم اور کنفرم کیا جائے؟',
         answerEn:
-          'Use our online Rate Calculator or call/WhatsApp our Samundri central desk at 0300-5370443 with your destination city and truck size.',
+          'Use our online booking form or call/WhatsApp our Samundri central desk at 0300-5370443 with your destination city and truck size.',
         answerUr:
-          'آپ ہماری ویب سائٹ کے ریٹ کیلکولیٹر یا مرکزی نمبر 0300-5370443 پر کال یا واٹس ایپ کر کے فوری کرایہ معلوم کر سکتے ہیں۔',
+          'آپ ہماری ویب سائٹ کے بکنگ فارم یا مرکزی نمبر 0300-5370443 پر کال یا واٹس ایپ کر کے لوڈ تفصیلات کے بعد کرایہ معلوم کر سکتے ہیں۔',
       },
     ],
     relatedSlugs: [
@@ -1845,7 +1845,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       'Tandlianwala Ghalla Mandi',
       'Samundri–Tandlianwala Road',
       'Sugar Mills Industrial Belt',
-      'Kanjwani & Mamunkanjan Link',
+      'Kanjwani & Mamun Kanjan Link',
       'M-3 Tandlianwala / Samundri Link',
       'City Wards & Nearby Villages',
     ],
@@ -1888,7 +1888,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
           'We issue computerized weighbridge slips immediately after loading and protect bagged commodities with double waterproof tarpaulins.',
         ],
         bodyUr: [
-          'کھاد و بیج کی 3 ٹن شہزور لوڈنگ سے لے کر کے پی کے، سندھ اور پنجاب کے بڑے شہروں کے لیے 16 ٹن سیمپل اور 28 ٹن بیڈفورڈ چینی و اجناس کی ترسیل تک تمام کام سنگل پارٹی فل لوڈ اصول کے تحت ہوتا ہے۔',
+          'کھاد و بیج کی 3 ٹن شہزور لوڈنگ سے لے کر کے پی کے، سندھ اور پنجاب کے بڑے شہروں کے لیے 18 ٹن سیمپل اور 22 ٹن بیڈفورڈ چینی و اجناس کی ترسیل تک تمام کام سنگل پارٹی فل لوڈ اصول کے تحت ہوتا ہے۔',
           'لوڈنگ کے فوراً بعد کمپیوٹر کانٹا پرچی اور بارش سے بچاؤ کے لیے ڈبل واٹر پروف ترپال یقینی بنائی جاتی ہے۔',
         ],
       },
@@ -1921,10 +1921,10 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
           'جی ہاں، 18 ٹن سیمپل اور 22 ٹن بیڈفورڈ ٹرک NTN 7779394-1 بلٹی اور کانٹا پرچی کے ساتھ دستیاب ہیں۔',
       },
       {
-        questionEn: 'Do you also serve Kanjwani and Mamunkanjan near Tandlianwala?',
+        questionEn: 'Do you also serve Kanjwani and Mamun Kanjan near Tandlianwala?',
         questionUr: 'کیا کنجوانی اور ماموں کانجن سے بھی گاڑی بک کی جا سکتی ہے؟',
         answerEn:
-          'Yes, our trucks pick up commercial loads and household shifting consignments from Tandlianwala, Kanjwani, and Mamunkanjan for all Pakistani cities.',
+          'Yes, our trucks pick up commercial loads and household shifting consignments from Tandlianwala, Kanjwani, and Mamun Kanjan for all Pakistani cities.',
         answerUr:
           'جی ہاں، تاندلیانوالہ کے ساتھ کنجوانی اور ماموں کانجن سے بھی پورے پاکستان کے لیے کمرشل اور گھریلو لوڈنگ دستیاب ہے۔',
       },
@@ -2292,13 +2292,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsTitleUr: 'اوکاڑہ اور N-5 ٹرانسپورٹ کی خصوصیات',
     highlightsEn: [
       'Direct Samundri–Okara Bypass link (~63 km) for fast truck arrival at cold storages & mandis',
-      'High-volume Sample (16T) and Bedford (28T+) trucks for potato, maize, rice & feed bags',
+      'High-volume Sample (18T) and Bedford (22T) trucks for potato, maize, rice & feed bags',
       'N-5 GT Road & M-3/M-5 connectivity to Lahore, Karachi Sabzi Mandi, Islamabad & Peshawar',
       'Dedicated household and military/government transfer shifting with FBR NTN 7779394-1 bilty',
     ],
     highlightsUr: [
       'سمندری اوکاڑہ بائی پاس روڈ (63 کلومیٹر) کے ذریعے کولڈ اسٹوریجز اور منڈیوں تک فوری رسائی',
-      'آلو، مکئی، چاول اور فیڈ کی بوریاں لے جانے کے لیے سیمپل (16 ٹن) اور بیڈفورڈ (28+ ٹن) ٹرک',
+      'آلو، مکئی، چاول اور فیڈ کی بوریاں لے جانے کے لیے سیمپل (18 ٹن) اور بیڈفورڈ (22 ٹن) ٹرک',
       'لاہور، کراچی سبزی منڈی، اسلام آباد اور پشاور کے لیے N-5 اور موٹروے روٹس',
       'گھریلو اور ملازمتی تبادلہ شفٹنگ مع NTN 7779394-1 تحریری بلٹی اور کانٹا پرچی',
     ],
@@ -2610,13 +2610,13 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     highlightsTitleUr: 'جھنگ اور شورکوٹ ٹرانسپورٹ خصوصیات',
     highlightsEn: [
       'Fast routing via Gojra/Toba Tek Singh & M-4 Motorway Interchanges (Shorkot & Gojra)',
-      'Heavy-duty Bedford (28T+) and Sample (16T) trucks for cotton ginning, sugar & grain mills',
+      'Heavy-duty Bedford (22T) and Sample (18T) trucks for cotton ginning, sugar & grain mills',
       'Clean Shahzor and Mazda trucks for safe family home shifting & officer relocations',
       'Direct central dispatch at 0300-5370443 with NTN 7779394-1 bilty & double tarpaulins',
     ],
     highlightsUr: [
       'گوجرہ، ٹوبہ ٹیک سنگھ اور M-4 شورکوٹ انٹرچینج کے ذریعے تیز رفتار رسائی',
-      'کاٹن جننگ، شوگر اور غلہ ملز کے لیے بیڈفورڈ (28+ ٹن) اور سیمپل (16 ٹن) ہیوی ٹرکس',
+      'کاٹن جننگ، شوگر اور غلہ ملز کے لیے بیڈفورڈ (22 ٹن) اور سیمپل (18 ٹن) ہیوی ٹرکس',
       'خاندانوں اور سرکاری افسران کی گھریلو شفٹنگ کے لیے محفوظ شہزور و مزدا گاڑیاں',
       'مرکزی نمبر 0300-5370443 پر بکنگ مع NTN 7779394-1 تحریری بلٹی و ڈبل ترپال',
     ],
@@ -2723,7 +2723,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         answerEn:
           'Call or WhatsApp 0300-5370443 with your pickup neighborhood, destination city, and room count for an immediate transparent rate.',
         answerUr:
-          'اپنے علاقے، منزل کے شہر اور سامان کی تفصیل کے ساتھ 0300-5370443 پر کال یا واٹس ایپ کر کے فوری کرایہ اور بکنگ کنفرم کریں۔',
+          'اپنے علاقے، منزل کے شہر اور سامان کی تفصیل کے ساتھ 0300-5370443 پر کال یا واٹس ایپ کر کے لوڈ تفصیلات کے بعد کرایہ اور بکنگ کنفرم کریں۔',
       },
     ],
     relatedSlugs: [

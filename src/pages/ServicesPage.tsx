@@ -39,7 +39,7 @@ export const ServicesPage: React.FC = () => {
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 {isUrdu
-                  ? 'ہمارے 9 گاڑیوں کے فلیٹ کا موازنہ کریں یا واٹس ایپ کے ذریعے فوری کرایہ پوچھیں۔'
+                  ? 'ہمارے 9 گاڑیوں کے فلیٹ کا موازنہ کریں یا واٹس ایپ کے ذریعے لوڈ تفصیلات بھیج کر کرایہ پوچھیں۔'
                   : 'Compare our 9 dedicated vehicles, check covered routes, or send your load details on WhatsApp.'}
               </p>
             </div>

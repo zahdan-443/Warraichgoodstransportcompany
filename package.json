@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build && tsx scripts/prerender.tsx",
+    "build": "node scripts/check-banned.mjs && vite build && tsx scripts/prerender.tsx",
     "prerender": "tsx scripts/prerender.tsx",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "check:banned": "node scripts/check-banned.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

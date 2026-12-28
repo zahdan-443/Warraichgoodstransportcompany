@@ -61,10 +61,10 @@ export const MAIN_FAQS: BilingualFaqItem[] = [
     id: 'how-to-book',
     questionEn: 'How can I book a truck for home shifting or commercial goods transport in Samundri?',
     answerEn:
-      'Share your pickup area, drop city, cargo type, approximate weight or quantity, and preferred vehicle via Call or WhatsApp on 0300-5370443, or submit our 5-step Booking Form on the Rates & Booking page for a quick quote.',
+      'Share your pickup area, drop city, cargo type, approximate weight or quantity, and preferred vehicle via Call or WhatsApp on 0300-5370443, or submit our 5-step Booking Form on the Rates & Booking page so our team can confirm the rate after load details.',
     questionUr: 'سمندری میں گھریلو شفٹنگ یا کمرشل مال برداری کے لیے گاڑی کیسے بک کریں؟',
     answerUr:
-      'اپنا لوڈنگ علاقہ، منزل شہر، سامان کی قسم، اندازاً وزن اور مطلوبہ گاڑی 0300-5370443 پر کال یا واٹس ایپ کریں، یا کرایہ و بکنگ فارم کے ذریعے فوری کوٹ حاصل کریں۔',
+      'اپنا لوڈنگ علاقہ، منزل شہر، سامان کی قسم، اندازاً وزن اور مطلوبہ گاڑی 0300-5370443 پر کال یا واٹس ایپ کریں، یا کرایہ و بکنگ فارم کے ذریعے لوڈ تفصیلات کے بعد کنفرم کرایہ معلوم کریں۔',
   },
   {
     id: 'bilty-and-weighbridge',
@@ -84,12 +84,12 @@ export const MAIN_FAQS: BilingualFaqItem[] = [
   },
   {
     id: 'faisalabad-and-west-corridor-dispatch',
-    questionEn: 'Do you offer Goods Transport in Samundri (50 km radius) and Faisalabad?',
+    questionEn: 'Which cities do you pick up from?',
     answerEn:
-      'Yes. Dispatched directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, we serve Samundri and towns within 50 km including Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Tandlianwala, plus Faisalabad and deliveries across Pakistan via M-3 and M-4 motorway links.',
-    questionUr: 'کیا سمندری (50 کلومیٹر دائرہ) اور فیصل آباد میں گڈز ٹرانسپورٹ دستیاب ہے؟',
+      'Yes. Dispatched directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, we pick up from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, with delivery across Pakistan. Backhaul/return load is available from anywhere in Pakistan to Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities.',
+    questionUr: 'آپ کن شہروں سے لوڈنگ کرتے ہیں؟',
     answerUr:
-      'جی ہاں۔ اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ، تاندلیانوالہ اور فیصل آباد سمیت ملک بھر کے لیے مکمل گاڑیاں روانہ ہوتی ہیں۔',
+      'جی ہاں۔ اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے مکمل گاڑیاں روانہ ہوتی ہیں۔ پاکستان کے کسی بھی شہر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں کے لیے واپسی لوڈ بھی دستیاب ہے۔',
   },
   {
     id: 'return-backhaul-cost-savings',

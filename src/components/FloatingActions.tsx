@@ -4,6 +4,7 @@ import { COMPANY_INFO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { MOTION_CONFIG } from '../config/motionConfig';
 import { trackEvent } from '../utils/analytics';
+import { buildQuoteWhatsAppText } from '../utils/whatsapp';
 
 const WhatsAppBrandIcon: React.FC<{ className?: string }> = ({ className = 'w-7 h-7 sm:w-8 sm:h-8' }) => (
   <svg
@@ -37,9 +38,7 @@ export const FloatingActions: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const prefilledText = isUrdu
-    ? 'السلام علیکم! وڑائچ گڈز ٹرانسپورٹ کمپنی سے لوڈنگ، مکمل گاڑی (FTL) بکنگ اور کرایہ معلوم کرنا ہے۔'
-    : 'Hello Warraich Goods! I would like to inquire about FTL truck booking, rates, and dispatch.';
+  const prefilledText = buildQuoteWhatsAppText(isUrdu);
 
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(prefilledText)}`;
 

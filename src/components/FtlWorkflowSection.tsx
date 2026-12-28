@@ -223,11 +223,11 @@ export const FtlWorkflowSection: React.FC = () => {
             <Link
               to="/booking/"
               className={`btn-animated w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-blue-600 text-white font-bold px-5 py-3 rounded-lg transition-colors cursor-pointer text-xs sm:text-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} shadow-sm hover:shadow-md min-h-[44px]`}
-              aria-label="Calculate dedicated truckload freight rates"
+              aria-label="Get a dedicated truckload quote on WhatsApp after load details"
             >
               <Truck className="w-4 h-4 text-amber-400 flex-shrink-0" />
               <span className={`${language === 'ur' ? 'font-urdu' : 'font-sans'} font-bold`}>
-                {language === 'ur' ? 'گاڑی کا کرایہ تخمینہ لگائیں' : 'Calculate Freight Estimate'}
+                {language === 'ur' ? 'واٹس ایپ پر کوٹ لیں' : 'Get Quote on WhatsApp'}
               </span>
             </Link>
           </div>

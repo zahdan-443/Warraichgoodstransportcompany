@@ -17,6 +17,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
 import { MOTION_CONFIG } from '../config/motionConfig';
 import { preloadRouteForLocation } from '../routes';
+import { buildQuoteWhatsAppText } from '../utils/whatsapp';
 
 interface NavbarProps {
   onOpenBookingModal?: () => void;
@@ -432,11 +433,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span>{isUrdu ? 'کال کریں' : 'Call Now'}</span>
                 </a>
                 <a
-                  href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-                    isUrdu
-                      ? 'السلام علیکم! مجھے گاڑی بکنگ اور کرایہ معلوم کرنا ہے۔'
-                      : 'Hello Warraich Goods! I would like a truck quote.'
-                  )}`}
+                  href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(buildQuoteWhatsAppText(isUrdu))}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleClose}

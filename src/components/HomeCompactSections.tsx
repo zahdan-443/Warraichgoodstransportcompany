@@ -338,8 +338,8 @@ export const HomePopularRoutesCompact: React.FC = () => {
             </h2>
             <p className="text-sm text-slate-600 mt-1">
               {isUrdu
-                ? 'سمندری کے گرد 50 کلومیٹر اور پاکستان کے 42 سے زائد شہروں تک سروس۔'
-                : '50 km Samundri dispatch belt and 42+ cities nationwide.'}
+                ? 'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری۔'
+                : 'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, delivery across Pakistan.'}
             </p>
           </div>
           <Link

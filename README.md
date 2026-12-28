@@ -35,14 +35,21 @@
 
 ---
 
-## Truck Fleet
+## Truck Fleet (exact 9 vehicle options)
 
-| Truck Type | Load Capacity | Body Size | Common Uses |
-| :--- | :--- | :--- | :--- |
-| **Shahzore Commercial Pickup** | 1 - 3.5 Tons | 10 - 12 ft | Local & inter-city home shifting, farm produce, shop stock |
-| **Mazda 6-Wheeler Freight Truck** | 4 - 10 Tons | 14 - 18 ft | Factory goods, yarn, fabric, wheat, corn, household moves |
-| **Sample Extended Chassis Truck** | 8 - 16 Tons | 18 - 22 ft | High-volume industrial cargo, cotton bales, feed, cement |
-| **Bedford Heavy Long Haul Hauler** | 15 - 28+ Tons | 22 - 28+ ft | Heavy machinery, steel, construction materials, port runs |
+Pickup from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, with delivery across Pakistan. Backhaul/return load from anywhere in Pakistan to Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Dedicated full vehicle only — no part load. No price before load details; the final rate is confirmed on WhatsApp after load details.
+
+| Vehicle | Size / Capacity |
+| :--- | :--- |
+| **Shahzor** | 9 ft × 5.5 ft |
+| **JAC** | 9 ft × approx. 6 ft |
+| **12 ft Mazda/JAC/Adam** | 12 ft body |
+| **14 ft Mazda/Adam/Fuso** | 14 ft body |
+| **16 ft Mazda** | 16 ft, 82 in wide, 12+ tons |
+| **18 ft Mazda** | 18 ft, 78–82 in wide, 12+ tons (some units 7 ft wide for tractor/egg loads) |
+| **20 ft Mazda/JAC/Fuso** | 20 ft, 82 in wide, 10 tons |
+| **Sample Truck** | 18 tons |
+| **Bedford Truck** | 14–16 ft (14 ft Rakat Rocket, 16 ft Tralo), 22 tons maximum |
 
 ---
 

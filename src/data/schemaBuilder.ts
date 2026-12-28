@@ -4,8 +4,8 @@ import {
   GOOGLE_MAPS_URL,
   GOOGLE_REVIEW_URL,
   OFFICIAL_SAME_AS_URLS,
+  PICKUP_CITIES,
   SAMUNDRI_GEO_CENTER,
-  SAMUNDRI_SERVICE_RADIUS_METERS,
 } from './companyData';
 import { CORRIDOR_BY_PATH } from './corridorsData';
 import { FLEET_FAQS, MAIN_FAQS } from './faqData';
@@ -167,16 +167,7 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
     availableLanguage: ['Urdu', 'Punjabi', 'English'],
   };
 
-  const samundriGeoCircle = {
-    '@type': 'GeoCircle',
-    name: '50 km Primary Dispatch Radius Around Samundri',
-    geoMidpoint: {
-      '@type': 'GeoCoordinates',
-      latitude: SAMUNDRI_GEO_CENTER.latitude,
-      longitude: SAMUNDRI_GEO_CENTER.longitude,
-    },
-    geoRadius: SAMUNDRI_SERVICE_RADIUS_METERS,
-  };
+  const pickupCityAreas = PICKUP_CITIES.map((city) => ({ '@type': 'City', name: city.nameEnglish }));
 
   const graph: Record<string, unknown>[] = [];
 
@@ -261,9 +252,7 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
       paymentAccepted: 'Cash, Bank Transfer',
       openingHours: 'Mo-Su 09:00-18:00',
       areaServed: [
-        samundriGeoCircle,
-        { '@type': 'City', name: 'Samundri' },
-        { '@type': 'City', name: 'Faisalabad' },
+        ...pickupCityAreas,
         { '@type': 'Country', name: 'Pakistan' },
       ],
       sameAs: OFFICIAL_SAME_AS_URLS,
@@ -381,7 +370,7 @@ export function buildSchemaGraph(options: BuildSchemaOptions): Record<string, un
         telephone: '+92-300-5370443',
       },
       areaServed: [
-        samundriGeoCircle,
+        ...pickupCityAreas,
         { '@type': 'Country', name: 'Pakistan' },
       ],
       availableChannel: {

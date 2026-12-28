@@ -35,9 +35,9 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     directionLabelEn: 'Local HQ Belt & Two-Way',
     directionLabelUr: 'مرکزی دفتر بیلٹ و دو طرفہ',
     directionIntentEn:
-      'Direct dispatch from our 466 Chowk Samundri yard into District Faisalabad mills and the 50 km town ring, plus return pickups into Samundri.',
+      'Direct dispatch from our 466 Chowk Samundri yard into District Faisalabad mills and our named pickup cities (Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا), plus return pickups into Samundri.',
     directionIntentUr:
-      '466 چوک سمندری دفتر سے ضلع فیصل آباد کی فیکٹریوں اور 50 کلومیٹر کے قریبی قصبوں تک براہِ راست ترسیل اور سمندری واپسی لوڈنگ۔',
+      '466 چوک سمندری دفتر سے ضلع فیصل آباد کی فیکٹریوں اور قریبی لوڈنگ شہروں (سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا) تک براہِ راست ترسیل اور سمندری واپسی لوڈنگ۔',
     pickupAreasEn: [
       '466 Chowk & Ashrafabad, Samundri',
       'Samundri Ghalla Mandi & Dijkot Belt',
@@ -59,8 +59,8 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     dropAreasUr: [
       'جھنگ روڈ اور عبداللہ پور دھاگہ مارکیٹ',
       'مکوانہ بائی پاس اور چک جھمرہ ملز',
-      'مریدوالا، رجانہ اور ماموں کانجن',
-      'خدر والا، گوجرہ اور تاندلیانوالہ',
+      'مرید والا، رجانہ اور ماموں کانجن',
+      'کھدر والا، گوجرہ اور تاندلیانوالہ',
     ],
     corridorNoteTitleEn: 'Gate-Pass Timing & Scale Verification',
     corridorNoteTitleUr: 'گیٹ پاس ٹائمنگ اور کانٹا تصدیق',
@@ -77,17 +77,17 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     directionLabelEn: 'Nationwide FTL & Return Loads',
     directionLabelUr: 'ملک گیر فل ٹرک لوڈ و بیک ہال',
     directionIntentEn:
-      'Outbound full-vehicle dispatch from Samundri (50 km belt) to 42+ cities across Pakistan, plus dedicated backhaul returns to Samundri.',
+      'Outbound full-vehicle dispatch with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities to destinations across Pakistan, plus dedicated backhaul returns to Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities.',
     directionIntentUr:
-      'سمندری (50 کلومیٹر دائرے) سے پاکستان کے 42 سے زائد شہروں تک مکمل گاڑی روانگی اور ہر بڑے شہر سے سمندری واپسی لوڈ۔',
+      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری، اور پاکستان کے کسی بھی شہر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں کے لیے واپسی لوڈ۔',
     pickupAreasEn: [
-      'Samundri & 50 km Dispatch Towns',
+      'Pickup Cities: Samundri, Faisalabad, Gojra, Tandlianwala & Nearby',
       'Faisalabad Industrial Estates',
       'Lahore, Multan & Islamabad Hubs',
       'Karachi Port & Peshawar Terminals',
     ],
     pickupAreasUr: [
-      'سمندری اور 50 کلومیٹر گردونواح',
+      'لوڈنگ شہر: سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہر',
       'فیصل آباد انڈسٹریل اسٹیٹس',
       'لاہور، ملتان اور اسلام آباد حبز',
       'کراچی پورٹ اور پشاور ٹرمینلز',
@@ -142,7 +142,7 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     ],
     dropAreasUr: [
       '466 چوک اور سمندری مین بازار',
-      'ڈجکوٹ اور خدر والا ڈیلر شاپس',
+      'ڈجکوٹ اور کھدر والا ڈیلر شاپس',
       'گوجرہ اور تاندلیانوالہ منڈی یارڈز',
       'فیصل آباد روڈ گودام اور گھر',
     ],
@@ -368,8 +368,8 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
   'goods-transport-gojra': {
     leadVehicleId: 'mazda-16ft',
     supportingVehicleIds: ['shahzor', 'mazda-18ft', 'sample'],
-    directionLabelEn: '50 km Samundri Belt · Outbound & Return',
-    directionLabelUr: 'سمندری 50 کلومیٹر بیلٹ · دو طرفہ',
+    directionLabelEn: 'Pickup Cities · Outbound & Return',
+    directionLabelUr: 'لوڈنگ شہر · دو طرفہ',
     directionIntentEn:
       'Fast dispatch between Gojra and Samundri HQ (38 km) for M-4 nationwide freight outbound from Gojra and return loads arriving into Gojra mandis.',
     directionIntentUr:
@@ -452,10 +452,10 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
   'goods-transport-tandlianwala': {
     leadVehicleId: 'shahzor',
     supportingVehicleIds: ['jac', 'mazda-16ft', 'sample'],
-    directionLabelEn: '50 km Samundri Belt · Fast Dispatch',
-    directionLabelUr: 'سمندری 50 کلومیٹر بیلٹ · تیز ڈسپیچ',
+    directionLabelEn: 'Pickup Cities · Dispatch',
+    directionLabelUr: 'لوڈنگ شہر · ڈسپیچ',
     directionIntentEn:
-      'Immediate small-pickup and full-truck dispatch covering Tandlianwala, Kanjwani, and Mamun Kanjan both outbound nationwide and backhaul to the belt.',
+      'Immediate small-pickup and full-truck dispatch covering Tandlianwala, Kanjwani, and Mamun Kanjan both outbound nationwide and backhaul to Samundri and nearby cities.',
     directionIntentUr:
       'تاندلیانوالہ، کنجوانی اور ماموں کانجن کے لیے فوری چھوٹی پک اپ اور مکمل ٹرک سروس — ملک گیر روانگی اور واپسی لوڈ۔',
     pickupAreasEn: [

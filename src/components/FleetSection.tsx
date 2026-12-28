@@ -18,6 +18,8 @@ import { FleetCategoryId, VehicleInfo } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { TRANSLATIONS } from '../data/translations';
 import { getAssetUrl } from '../utils/assetPath';
+import { buildBookingUrl } from '../utils/bookingLink';
+import { buildQuoteWhatsAppText } from '../utils/whatsapp';
 import { Vehicle360Viewer } from './Vehicle360Viewer';
 
 interface FleetSectionProps {
@@ -44,7 +46,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
     if (onSelectVehicleForBooking) {
       onSelectVehicleForBooking(vehicleId);
     }
-    navigate('/booking/', { state: { vehicleId } });
+    navigate(buildBookingUrl({ vehicleId }), { state: { vehicleId } });
   };
 
   const getCategoryCount = (catId: 'all' | FleetCategoryId) =>
@@ -137,9 +139,7 @@ export const FleetSection: React.FC<FleetSectionProps> = ({
             const bestForLine = isUrdu ? truck.bestForLineUr : truck.bestForLineEn;
             const idealList = isUrdu ? truck.idealForUrdu : truck.idealForEnglish;
             const whatsappMsg = encodeURIComponent(
-              isUrdu
-                ? `السلام علیکم وڑائچ گڈز، مجھے ${truckName} (${truckSize}) کی بکنگ اور کرایہ درکار ہے۔`
-                : `Assalam-o-Alaikum Warraich Goods, I need a quote for ${truckName} (${truckSize}).`
+              buildQuoteWhatsAppText(isUrdu, { vehicle: `${truckName} (${truckSize})` })
             );
 
             return (

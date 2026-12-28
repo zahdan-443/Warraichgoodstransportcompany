@@ -7,14 +7,15 @@ import { getAssetUrl } from '../utils/assetPath';
 import { useInView, useParallax } from '../hooks/useMotion';
 import { MOTION_CONFIG } from '../config/motionConfig';
 import { CountUp } from './MotionPrimitives';
+import { buildQuoteWhatsAppText } from '../utils/whatsapp';
 
 const ROUTE_CITY_LINKS = [
   { en: 'Samundri', ur: 'سمندری', to: '/goods-transport-faisalabad-samundri/' },
   { en: 'Faisalabad', ur: 'فیصل آباد', to: '/goods-transport-faisalabad-samundri/' },
-  { en: 'Lahore', ur: 'لاہور', to: '/samundri-to-lahore-goods-transport/' },
-  { en: 'Multan', ur: 'ملتان', to: '/samundri-to-multan-goods-transport/' },
-  { en: 'Islamabad', ur: 'اسلام آباد', to: '/samundri-to-islamabad-rawalpindi-shifting/' },
-  { en: 'Karachi', ur: 'کراچی', to: '/samundri-to-karachi-goods-transport/' },
+  { en: 'Lahore', ur: 'لاہور', to: '/lahore-to-samundri/' },
+  { en: 'Multan', ur: 'ملتان', to: '/multan-to-samundri/' },
+  { en: 'Islamabad', ur: 'اسلام آباد', to: '/islamabad-to-samundri/' },
+  { en: 'Karachi', ur: 'کراچی', to: '/karachi-to-samundri/' },
 ];
 
 export const HeroSection: React.FC = () => {
@@ -34,11 +35,7 @@ export const HeroSection: React.FC = () => {
   );
   useParallax(heroRef, parallaxLayers, isHeroInView);
 
-  const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
-    isUrdu
-      ? 'السلام علیکم وڑائچ گڈز ٹرانسپورٹ! مجھے گاڑی بکنگ/کوٹیشن چاہیے۔'
-      : 'Hello Warraich Goods, I need a truck booking/quote.'
-  )}`;
+  const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(buildQuoteWhatsAppText(isUrdu))}`;
 
   const cityLinks = ROUTE_CITY_LINKS;
 

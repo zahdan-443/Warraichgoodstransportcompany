@@ -438,7 +438,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                       to="/booking/"
                       className={`btn-animated flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold p-4 rounded-lg shadow-sm text-sm sm:text-base transition-colors ${language === 'ur' ? 'font-urdu' : 'font-sans'}`}
                     >
-                      <span>{language === 'ur' ? 'نئی گاڑی کا کرایہ چیک کریں' : 'Check Rates & Book Truck'}</span>
+                      <span>{language === 'ur' ? 'گاڑی کوٹ اور بکنگ' : 'Get Quote & Book Truck'}</span>
                     </Link>
                   </div>
                 </div>
@@ -663,7 +663,7 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
                 to="/booking/"
                 className={`inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2.5 rounded-lg text-xs sm:text-sm ${language === 'ur' ? 'font-urdu' : 'font-sans'} transition-colors shadow-sm`}
               >
-                <span>{language === 'ur' ? 'مکمل کوریڈورز اور کرایہ کیلکولیٹر دیکھیں' : 'View Full Corridors & Rate Calculator'}</span>
+                <span>{language === 'ur' ? 'مکمل کوریڈورز اور بکنگ فارم دیکھیں' : 'View Full Corridors & Booking Form'}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

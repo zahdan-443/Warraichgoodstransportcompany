@@ -239,9 +239,9 @@ export const CORRIDOR_DEEP_GUIDES: Record<string, CorridorDeepGuide> = {
       'گنے کے سیزن میں شوگر مل گیٹ ٹوکن نمبر پہلے کنفرم کر لیں تاکہ اضافی انتظار نہ ہو۔',
     ],
     rateFactorsEn:
-      'Located squarely inside our primary 50 km Samundri belt, Tandlianwala rates stay competitive — shifting mainly with off-road farm pickup distance, crop tonnage, and final destination city.',
+      'Tandlianwala is one of our named pickup cities; the confirmed rate depends on pickup location, crop tonnage, vehicle and final destination city, and is confirmed after load details.',
     rateFactorsUr:
-      'ہمارے بنیادی 50 کلومیٹر سمندری دائرے میں شامل ہونے کی وجہ سے تاندلیانوالہ کے کرائے مناسب رہتے ہیں اور وزن و منزل کے مطابق طے ہوتے ہیں۔',
+      'تاندلیانوالہ ہمارے لوڈنگ شہروں میں شامل ہے؛ کرایہ لوڈنگ مقام، وزن، گاڑی اور منزل کے مطابق لوڈ تفصیلات کے بعد کنفرم کیا جاتا ہے۔',
   },
 
   'goods-transport-kamalia': {

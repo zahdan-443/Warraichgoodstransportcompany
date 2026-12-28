@@ -11,11 +11,24 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 
 const sitemapPath = path.resolve(__dirname, '../public/sitemap.txt');
-const urlList = fs
-  .readFileSync(sitemapPath, 'utf-8')
-  .split(/\r?\n/)
-  .map((u) => u.trim())
-  .filter((u) => u.startsWith(`https://${HOST}/`));
+const urlList = [
+  ...new Set(
+    fs
+      .readFileSync(sitemapPath, 'utf-8')
+      .split(/\r?\n/)
+      .map((u) => u.trim())
+      .filter((u) => u.startsWith(`https://${HOST}/`))
+  ),
+];
+
+// Sitemap is generated from ALL_SEO_ENTRIES at build time and must include
+// every indexable route; fail loudly instead of submitting a partial list.
+for (const required of ['/verify/', '/privacy-policy/', '/terms/']) {
+  if (!urlList.includes(`https://${HOST}${required}`)) {
+    console.error(`IndexNow: sitemap.txt is missing ${required}; regenerate sitemaps first`);
+    process.exit(1);
+  }
+}
 
 async function submit() {
   const payload = {

@@ -134,11 +134,11 @@ export const CorporateCredibilitySection: React.FC = () => {
           {/* Core Services Strip */}
           <div className={`mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-start ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
             {[
-              { titleEn: 'Goods Transport', titleUr: 'گڈز ٹرانسپورٹ', descEn: 'Dedicated FTL loads', descUr: 'مکمل گاڑی FTL لوڈ', ctaEn: 'Get Quote', ctaUr: 'کرایہ لیں', to: '/booking/?cargo=Industrial%20%2F%20Factory%20Load' },
-              { titleEn: 'Home Shifting', titleUr: 'ہوم شفٹنگ', descEn: 'Household moves nationwide', descUr: 'گھریلو سامان کی شفٹنگ', ctaEn: 'Book Shifting', ctaUr: 'شفٹنگ بک کریں', to: '/booking/?cargo=Home%20Shifting' },
-              { titleEn: 'Office Relocation', titleUr: 'آفس ری لوکیشن', descEn: 'Furniture & equipment', descUr: 'دفتر کا سامان و فرنیچر', ctaEn: 'Book Move', ctaUr: 'آفس شفٹ کریں', to: '/booking/?cargo=Office%20Relocation' },
-              { titleEn: 'Factory & Commercial', titleUr: 'فیکٹری و کمرشل لوڈ', descEn: 'Mills, textiles & agri', descUr: 'ملز، ٹیکسٹائل اور غلہ', ctaEn: 'Contract Inquiry', ctaUr: 'کنٹریکٹ رابطہ', to: '/booking/?cargo=Factory%20%2F%20Industrial' },
-              { titleEn: 'Return Load', titleUr: 'واپسی لوڈ', descEn: 'Backhaul to Samundri', descUr: 'سمندری واپسی لوڈ', ctaEn: 'Check Routes', ctaUr: 'روٹس دیکھیں', to: '/service-areas/' },
+              { titleEn: 'Goods Transport', titleUr: 'گڈز ٹرانسپورٹ', descEn: 'Dedicated FTL loads', descUr: 'مکمل گاڑی FTL لوڈ', ctaEn: 'Get Quote', ctaUr: 'کرایہ لیں', to: '/booking/?goods=industrial' },
+              { titleEn: 'Home Shifting', titleUr: 'ہوم شفٹنگ', descEn: 'Household moves nationwide', descUr: 'گھریلو سامان کی شفٹنگ', ctaEn: 'Book Shifting', ctaUr: 'شفٹنگ بک کریں', to: '/booking/?goods=household' },
+              { titleEn: 'Office Relocation', titleUr: 'آفس ری لوکیشن', descEn: 'Furniture & equipment', descUr: 'دفتر کا سامان و فرنیچر', ctaEn: 'Book Move', ctaUr: 'آفس شفٹ کریں', to: '/booking/?goods=office' },
+              { titleEn: 'Factory & Commercial', titleUr: 'فیکٹری و کمرشل لوڈ', descEn: 'Mills, textiles & agri', descUr: 'ملز، ٹیکسٹائل اور غلہ', ctaEn: 'Contract Inquiry', ctaUr: 'کنٹریکٹ رابطہ', to: '/booking/?goods=industrial' },
+              { titleEn: 'Return Load', titleUr: 'واپسی لوڈ', descEn: 'Backhaul to Samundri', descUr: 'سمندری واپسی لوڈ', ctaEn: 'Book Return Load', ctaUr: 'واپسی لوڈ بک کریں', to: '/booking/?backhaul=1&to=samundri' },
             ].map((svc) => (
               <Link
                 key={svc.titleEn}

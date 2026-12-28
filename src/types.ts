@@ -49,18 +49,24 @@ export interface ServiceAreaCity {
 }
 
 export interface BookingFormData {
-  originCity: string;
-  destinationCity: string;
+  /** City IDs (MASTER_CITIES id or 'other'), never localised labels. */
+  originCityId: string;
+  destinationCityId: string;
+  otherOriginCity: string;
+  otherDestinationCity: string;
   pickupAddress: string;
   dropAddress: string;
   vehicleType: string;
-  goodsType: string;
+  /** GOODS_TYPES id, never a localised label. */
+  goodsTypeId: string;
   weight: string;
   goodsDimensions: string;
   shiftingFloorAccess: string;
-  labourNeeded: 'no' | 'loading' | 'unloading' | 'both' | 'ask';
+  labourNeeded: boolean;
   isBackhaul: boolean;
   loadingDate: string;
+  /** Optional: '' | 'morning' | 'afternoon' | 'evening' */
+  preferredTime: string;
   customerName: string;
   customerPhone: string;
   specialInstructions: string;
