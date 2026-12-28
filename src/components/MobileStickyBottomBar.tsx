@@ -4,6 +4,7 @@ import { Phone, Calculator } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { trackEvent } from '../utils/analytics';
+import { buildQuoteWhatsAppText } from '../utils/whatsapp';
 
 const WhatsAppCompactIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg
@@ -27,9 +28,7 @@ export const MobileStickyBottomBar: React.FC = () => {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
 
-  const whatsappText = isUrdu
-    ? 'السلام علیکم! مجھے مکمل گاڑی (FTL) بکنگ اور کرایہ معلوم کرنا ہے۔'
-    : 'Hello Warraich Goods! I need an FTL truck quote and availability.';
+  const whatsappText = buildQuoteWhatsAppText(isUrdu);
 
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
 

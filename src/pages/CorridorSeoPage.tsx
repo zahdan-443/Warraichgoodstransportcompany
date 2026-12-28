@@ -26,6 +26,8 @@ import { CORRIDOR_DEEP_GUIDES } from '../data/corridorDeepGuides';
 import { COMPANY_INFO, FLEET_DATA } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
+import { buildBookingUrl } from '../utils/bookingLink';
+import { buildQuoteWhatsAppText } from '../utils/whatsapp';
 import { SamundriLocationPanel } from '../components/SamundriLocationPanel';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { TiltCard } from '../components/MotionPrimitives';
@@ -48,9 +50,9 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
   const enhancement = CORRIDOR_ENHANCEMENTS[corridor.slug];
   const deepGuide = CORRIDOR_DEEP_GUIDES[corridor.slug];
 
-  const whatsappText = isUrdu
-    ? `السلام علیکم وڑائچ گڈز ٹرانسپورٹ کمپنی! مجھے ${corridor.titleUr} کے لیے گاڑی اور کرایہ معلوم کرنا ہے۔`
-    : `Hello Warraich Goods Transport Company, I need a truck quote for ${corridor.titleEn}.`;
+  const whatsappText = buildQuoteWhatsAppText(isUrdu, {
+    route: isUrdu ? corridor.titleUr : corridor.titleEn,
+  });
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
     whatsappText
   )}`;
@@ -85,12 +87,17 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
         .filter((t): t is (typeof FLEET_DATA)[number] => Boolean(t) && t.id !== leadTruck.id)
     : FLEET_DATA.filter((t) => t.id !== leadTruck.id).slice(0, 3);
 
+  const isBackhaulRoute =
+    ['samundri', 'faisalabad', 'gojra', 'tandlianwala'].includes(corridor.destinationId) &&
+    !['samundri', 'faisalabad', 'gojra', 'tandlianwala'].includes(corridor.originId);
   const bookingState = {
     originId: corridor.originId,
     destinationId: corridor.destinationId,
     vehicleId: leadTruck.id,
-    goodsType: enhancement?.bookingGoodsType,
+    goodsTypeId: enhancement?.bookingGoodsType,
+    backhaul: isBackhaulRoute,
   };
+  const bookingUrl = buildBookingUrl(bookingState);
 
   return (
     <div dir={isUrdu ? 'rtl' : 'ltr'} className="bg-slate-50 text-slate-900">
@@ -211,7 +218,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
                 {/* Primary CTAs */}
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
-                    to="/booking/"
+                    to={bookingUrl}
                     state={bookingState}
                     className={`btn-animated inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-5 py-3 rounded-xl text-sm shadow-sm transition-colors whitespace-nowrap shrink-0 ${
                       isUrdu ? 'font-urdu' : 'font-sans'
@@ -595,13 +602,8 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
               </div>
               <div>
                 <Link
-                  to="/booking/"
-                  state={{
-                    originId: corridor.originId,
-                    destinationId: corridor.destinationId,
-                    vehicleId: leadTruck.id,
-                    goodsType: enhancement?.bookingGoodsType,
-                  }}
+                  to={bookingUrl}
+                  state={bookingState}
                   className={`btn-animated inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 ${
                     isUrdu ? 'font-urdu' : 'font-sans'
                   }`}
@@ -674,13 +676,8 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
 
                 <div className="px-5 pb-5">
                   <Link
-                    to="/booking/"
-                    state={{
-                      originId: corridor.originId,
-                      destinationId: corridor.destinationId,
-                      vehicleId: truck.id,
-                      goodsType: enhancement?.bookingGoodsType,
-                    }}
+                    to={buildBookingUrl({ ...bookingState, vehicleId: truck.id })}
+                    state={{ ...bookingState, vehicleId: truck.id }}
                     className={`btn-animated w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-amber-500 text-white hover:text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs transition-colors whitespace-nowrap shrink-0 ${
                       isUrdu ? 'font-urdu' : 'font-sans'
                     }`}

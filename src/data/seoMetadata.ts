@@ -35,9 +35,9 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     titleUr: 'وڑائچ گڈز ٹرانسپورٹ کمپنی | سمندری و فیصل آباد',
     descriptionEn:
-      'Trusted Goods Transport in Samundri (50 km radius) & Faisalabad. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
+      'Goods transport with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     descriptionUr:
-      'سمندری (50 کلومیٹر دائرہ) اور فیصل آباد سے پورے پاکستان کے لیے محفوظ مال برداری۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
+      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے پورے پاکستان کے لیے محفوظ مال برداری۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/`,
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
@@ -88,16 +88,16 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     ogImageType: 'image/webp',
     ogImageWidth: 720,
     ogImageHeight: 402,
-    ogImageAlt: 'Motorway Route Freight Booking & Rate Calculator',
+    ogImageAlt: 'Motorway Route Freight Booking & WhatsApp Quote',
   },
   {
     path: '/service-areas',
     titleEn: 'Service Areas Across Pakistan | Warraich Goods',
     titleUr: 'پاکستان بھر میں ٹرانسپورٹ سروس کے علاقے | وڑائچ گڈز',
     descriptionEn:
-      'Primary 50 km dispatch radius around Samundri plus dedicated FTL trucks to 42+ cities across Punjab and Pakistan, with return backhaul loads.',
+      'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
     descriptionUr:
-      'سمندری کے گرد 50 کلومیٹر پرائمری ڈسپیچ دائرہ اور پنجاب و پاکستان کے 42 سے زائد شہروں میں ٹرانسپورٹ سروس اور واپسی لوڈ (بیک ہال) کی سہولت۔',
+      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری اور واپسی لوڈ (بیک ہال) کی سہولت۔',
     canonicalUrl: `${BASE_SITE_URL}/service-areas/`,
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',

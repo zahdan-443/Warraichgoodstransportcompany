@@ -61,7 +61,7 @@ export const WhyUsSection: React.FC = () => {
             {isUrdu ? 'کارپوریٹ سطح کا اعتماد اور شفافیت' : 'Why Traders & Families Across Pakistan Choose Warraich Goods'}
           </h2>
           <p className={`mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
-            {isUrdu ? 'ہم عام پارسل یا لوز کارگو نہیں کرتے؛ ہماری تمام سروسز صرف سنگل پارٹی مال برداری کے لیے مخصوص ہیں۔' : 'We provide full dedicated trucks with clear rates, scale slips, and careful handling for every trip.'}
+            {isUrdu ? 'ہم عام پارسل یا لوز کارگو نہیں کرتے؛ ہماری تمام سروسز صرف سنگل پارٹی مال برداری کے لیے مخصوص ہیں۔' : 'We provide full dedicated trucks with rates confirmed after load details, scale slips, and careful handling for every trip.'}
           </p>
         </div>
 

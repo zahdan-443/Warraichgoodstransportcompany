@@ -1,30 +1,64 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ShieldCheck, ArrowRight, PhoneCall } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { RateCalculatorSection } from '../components/RateCalculatorSection';
 import { BookingTrustGuides } from '../components/BookingTrustGuides';
-import { COMPANY_INFO } from '../data/companyData';
+import { COMPANY_INFO, isValidCityId, isValidVehicleId } from '../data/companyData';
+import { parseBackhaulParam, resolveGoodsTypeId } from '../utils/bookingLink';
 import { useLanguage } from '../context/LanguageContext';
 
 export const BookingPage: React.FC = () => {
   const { language } = useLanguage();
   const isUrdu = language === 'ur';
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const state = location.state as {
     originId?: string;
     destinationId?: string;
     vehicleId?: string;
+    goodsTypeId?: string;
     goodsType?: string;
+    backhaul?: boolean;
   } | null;
 
-  const [vehicleOverride, setVehicleOverride] = useState<string | undefined>(state?.vehicleId);
+  // Query params are primary (shareable / new-tab safe), router state is the
+  // fallback. Every value is validated against the canonical ID lists;
+  // legacy ?cargo= labels resolve to goods IDs.
+  const queryOrigin = searchParams.get('from') || searchParams.get('origin');
+  const queryDestination = searchParams.get('to') || searchParams.get('destination');
+  const queryVehicle = searchParams.get('vehicle');
+  const queryGoods = searchParams.get('goods') || searchParams.get('cargo');
+  const queryBackhaul = parseBackhaulParam(searchParams.get('backhaul'));
+
+  const selectedOriginId = isValidCityId(queryOrigin)
+    ? queryOrigin
+    : isValidCityId(state?.originId)
+      ? state.originId
+      : undefined;
+  const selectedDestinationId = isValidCityId(queryDestination)
+    ? queryDestination
+    : isValidCityId(state?.destinationId)
+      ? state.destinationId
+      : undefined;
+  const preselectedVehicleId = isValidVehicleId(queryVehicle)
+    ? queryVehicle
+    : isValidVehicleId(state?.vehicleId)
+      ? state.vehicleId
+      : undefined;
+  const selectedGoodsTypeId =
+    resolveGoodsTypeId(queryGoods) ??
+    resolveGoodsTypeId(state?.goodsTypeId) ??
+    resolveGoodsTypeId(state?.goodsType);
+  const selectedBackhaul = queryBackhaul ?? state?.backhaul;
+
+  const [vehicleOverride, setVehicleOverride] = useState<string | undefined>(preselectedVehicleId);
 
   useEffect(() => {
-    if (state?.vehicleId) {
-      setVehicleOverride(state.vehicleId);
+    if (preselectedVehicleId) {
+      setVehicleOverride(preselectedVehicleId);
     }
-  }, [state?.vehicleId]);
+  }, [preselectedVehicleId]);
 
   const handleSelectVehicle = (vehicleId: string) => {
     setVehicleOverride(vehicleId);
@@ -39,12 +73,13 @@ export const BookingPage: React.FC = () => {
           { labelEn: 'Booking', labelUr: 'کرایہ و بکنگ' },
         ]}
       />
-      {/* Full Rate Calculator Section with pre-selected route/vehicle/goods from route state */}
-      <RateCalculatorSection 
-        selectedOriginId={state?.originId}
-        selectedDestinationId={state?.destinationId}
+      {/* Booking form with validated query-param preselection (router-state fallback) */}
+      <RateCalculatorSection
+        selectedOriginId={selectedOriginId}
+        selectedDestinationId={selectedDestinationId}
         selectedVehicleId={vehicleOverride}
-        selectedGoodsType={state?.goodsType}
+        selectedGoodsTypeId={selectedGoodsTypeId}
+        selectedBackhaul={selectedBackhaul}
       />
 
       {/* Load Fit Selector & Toll/Labor/Payment Transparency */}

@@ -11,31 +11,48 @@ export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/etdF6JWELNgFgLaN8';
 export const FOUNDED_YEAR = 2008;
 export const YEARS_IN_SERVICE = 18;
 
-// Canonical Samundri head-office coordinates & 50 km primary dispatch radius (single source of truth)
+// Canonical Samundri head-office coordinates (single source of truth)
 export const SAMUNDRI_GEO_CENTER = {
   latitude: 31.0638,
   longitude: 72.9522,
 } as const;
 
-export const SAMUNDRI_SERVICE_RADIUS_METERS = 50000;
-
-export const SAMUNDRI_50KM_CITY_IDS: string[] = [
+// Approved pickup cities (single source of truth). Public copy names these
+// cities/towns; delivery is across Pakistan and backhaul/return load is
+// available from anywhere in Pakistan to Samundri, Faisalabad, Gojra,
+// Tandlianwala and nearby cities.
+export const PICKUP_CITY_IDS: string[] = [
   'samundri',
-  'dijkot',
-  'mureed-wala',
-  'khiderwala',
-  'rajana',
-  'mamun-kanjan',
-  'kanjwani',
+  'faisalabad',
   'gojra',
   'tandlianwala',
+  'dijkot',
+  'rajana',
+  'kamalia',
+  'mamun-kanjan',
+  'mureed-wala',
+  'kanjwani',
+  'khiderwala',
 ];
+
+export const PICKUP_CITIES_EN =
+  'Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا';
+export const PICKUP_CITIES_UR =
+  'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا';
+export const PICKUP_CITIES_SHORT_EN =
+  'Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities';
+export const PICKUP_CITIES_SHORT_UR =
+  'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہر';
+export const BACKHAUL_DESTINATIONS_EN =
+  'Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities';
+export const BACKHAUL_DESTINATIONS_UR =
+  'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہر';
 
 // Unified policy copy (single source of truth used on FAQ, Booking, Home, Services)
 export const SERVICE_MODEL_EN =
-  'Pickup from Samundri and 50 km around Samundri, delivery across Pakistan. Backhaul/return load from anywhere in Pakistan to Samundri and nearby main cities. Dedicated full vehicle only — no part load, loose parcels or cargo mixing.';
+  `Pickup from ${PICKUP_CITIES_EN}, delivery across Pakistan. Backhaul/return load from anywhere in Pakistan to ${BACKHAUL_DESTINATIONS_EN}. Dedicated full vehicle only — no part load, loose parcels or cargo mixing.`;
 export const SERVICE_MODEL_UR =
-  'سمندری اور اس کے 50 کلومیٹر گردونواح سے لوڈنگ، پورے پاکستان میں ڈلیوری۔ پاکستان کے کسی بھی شہر سے سمندری اور قریبی مرکزی شہروں کے لیے بیک ہال/واپسی لوڈ۔ صرف مخصوص مکمل گاڑی — جزوی لوڈ، کھلے پارسل یا مال کی مکسنگ نہیں ہوتی۔';
+  `لوڈنگ: ${PICKUP_CITIES_UR}۔ ڈلیوری پورے پاکستان میں۔ پاکستان کے کسی بھی شہر سے ${BACKHAUL_DESTINATIONS_UR} کے لیے بیک ہال/واپسی لوڈ۔ صرف مخصوص مکمل گاڑی — جزوی لوڈ، کھلے پارسل یا مال کی مکسنگ نہیں ہوتی۔`;
 
 export const RATE_AND_LABOUR_POLICY_EN =
   'Rate is confirmed by our team after load details. Loading/unloading labour can be arranged on request and is quoted separately.';
@@ -88,8 +105,8 @@ export const COMPANY_INFO = {
   cityHubListingUrl: 'https://cityhub92.pk/listing/warraich-goods-transport-company',
   cityHubBusinessUrl: 'https://b.cityhub92.pk/warraich-goods-transport-company',
   epagesUrl: 'https://epages.pk/business/warraich-goods-transport-company/',
-  taglineUrdu: 'سمندری اور گردونواح کے 50 کلومیٹر سے لوڈنگ، پورے پاکستان میں محفوظ مال برداری اور گھریلو شفٹنگ۔',
-  taglineEnglish: 'Pickup from Samundri & 50 km belt, dedicated full-truck delivery across Pakistan.',
+  taglineUrdu: 'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں محفوظ مال برداری اور گھریلو شفٹنگ۔',
+  taglineEnglish: 'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, dedicated full-truck delivery across Pakistan.',
   profileDescriptionUrdu: `وڑائچ گڈز ٹرانسپورٹ کمپنی ${FOUNDED_YEAR} سے سمندری (اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300) سے پورے پاکستان کے لیے محفوظ فل ٹرک لوڈ (FTL) مال برداری، گھریلو شفٹنگ اور دفتری منتقلی کی خدمات فراہم کر رہی ہے۔ ${SERVICE_MODEL_UR} ہمارے فلیٹ میں Shahzor، JAC، 12/14/16/18/20 فٹ Mazda، Bedford (22 ٹن) اور Sample (18 ٹن) ٹرکس شامل ہیں۔ ہر ٹرپ تحریری بلٹی، کمپیوٹرائزڈ کانٹا پرچی، واٹر پروف ترپال اور FBR NTN انوائسنگ (7779394-1) کے ساتھ روانہ ہوتا ہے۔`,
   profileDescriptionEnglish: `Warraich Goods Transport Company has provided dedicated full-truckload (FTL) goods transport, home shifting, and commercial cargo services from Samundri, District Faisalabad across Pakistan since ${FOUNDED_YEAR}. ${SERVICE_MODEL_EN} Our WhatsApp catalog fleet covers Shahzor, JAC, 12/14/16/18/20 ft Mazda trucks, Bedford Truck (22 Ton), and Sample Truck (18 Ton). Every load includes a written bilty receipt, computerized weighbridge slip, waterproof tarpaulin cover, and FBR-registered NTN invoicing (7779394-1). Office dispatch runs Mon – Sun, 9:00 AM to 6:00 PM, with WhatsApp booking inquiries accepted 24/7.`,
   subTaglineUrdu: 'گھریلو سامان شفٹنگ، دفتری منتقلی اور کمرشل مال برداری — صرف مکمل گاڑی۔',
@@ -560,11 +577,11 @@ export interface MasterCityEntry {
 }
 
 export const MASTER_CITIES: MasterCityEntry[] = [
-  // Near Samundri (Samundri, 50 km belt & District Faisalabad)
+  // Near Samundri (pickup cities & District Faisalabad)
   { id: 'samundri', nameUrdu: 'سمندری', nameEnglish: 'Samundri', dropdownUrdu: 'سمندری', dropdownEnglish: 'Samundri', region: 'near-samundri', isServiceAreaHub: true, serviceAreaOrder: 1 },
   { id: 'dijkot', nameUrdu: 'ڈجکوٹ', nameEnglish: 'Dijkot', dropdownUrdu: 'ڈجکوٹ', dropdownEnglish: 'Dijkot', region: 'near-samundri', isServiceAreaHub: false },
-  { id: 'mureed-wala', nameUrdu: 'مریدوالا', nameEnglish: 'Mureed Wala', dropdownUrdu: 'مریدوالا', dropdownEnglish: 'Mureed Wala', region: 'near-samundri', isServiceAreaHub: false },
-  { id: 'khiderwala', nameUrdu: 'خدر والا', nameEnglish: 'Khiderwala', dropdownUrdu: 'خدر والا', dropdownEnglish: 'Khiderwala', region: 'near-samundri', isServiceAreaHub: false },
+  { id: 'mureed-wala', nameUrdu: 'مرید والا', nameEnglish: 'Mureed Wala', dropdownUrdu: 'مرید والا', dropdownEnglish: 'Mureed Wala', region: 'near-samundri', isServiceAreaHub: false },
+  { id: 'khiderwala', nameUrdu: 'کھدر والا', nameEnglish: 'Khiderwala', dropdownUrdu: 'کھدر والا', dropdownEnglish: 'Khiderwala', region: 'near-samundri', isServiceAreaHub: false },
   { id: 'rajana', nameUrdu: 'رجانہ', nameEnglish: 'Rajana', dropdownUrdu: 'رجانہ', dropdownEnglish: 'Rajana', region: 'near-samundri', isServiceAreaHub: false },
   { id: 'mamun-kanjan', nameUrdu: 'ماموں کانجن', nameEnglish: 'Mamun Kanjan', dropdownUrdu: 'ماموں کانجن', dropdownEnglish: 'Mamun Kanjan', region: 'near-samundri', isServiceAreaHub: false },
   { id: 'kanjwani', nameUrdu: 'کنجوانی', nameEnglish: 'Kanjwani', dropdownUrdu: 'کنجوانی', dropdownEnglish: 'Kanjwani', region: 'near-samundri', isServiceAreaHub: false },
@@ -617,7 +634,7 @@ export const MASTER_CITIES: MasterCityEntry[] = [
 ];
 
 const RATE_CALCULATOR_CITY_IDS: string[] = [
-  'samundri', 'kamalia', 'faisalabad', 'lahore', 'karachi', 'islamabad',
+  'samundri', 'kamalia', 'faisalabad', 'lahore', 'sheikhupura', 'karachi', 'islamabad',
   'rawalpindi', 'multan', 'gujranwala', 'sialkot', 'peshawar', 'quetta',
   'sargodha', 'sahiwal', 'okara', 'pakpattan', 'toba-tek-singh', 'gojra',
   'jaranwala', 'tandlianwala', 'dijkot', 'mureed-wala', 'khiderwala',
@@ -646,6 +663,33 @@ export const PAKISTAN_CITIES: { id: string; urdu: string; en: string }[] = RATE_
   .map((id) => MASTER_CITIES.find((c) => c.id === id)!)
   .filter(Boolean)
   .map((c) => ({ id: c.id, urdu: c.dropdownUrdu, en: c.dropdownEnglish }));
+
+export const PICKUP_CITIES: MasterCityEntry[] = PICKUP_CITY_IDS
+  .map((id) => MASTER_CITIES.find((c) => c.id === id)!)
+  .filter(Boolean);
+
+export const OTHER_CITY_ID = 'other';
+
+export function cityLabelById(id: string, isUrdu: boolean, otherName = ''): string {
+  if (id === OTHER_CITY_ID) {
+    return otherName.trim() || (isUrdu ? 'دیگر شہر' : 'Other city');
+  }
+  const city = MASTER_CITIES.find((c) => c.id === id);
+  if (!city) return id;
+  return isUrdu ? city.dropdownUrdu : city.dropdownEnglish;
+}
+
+export function isValidCityId(id: string | undefined | null): id is string {
+  return Boolean(id) && (id === OTHER_CITY_ID || MASTER_CITIES.some((c) => c.id === id));
+}
+
+export function isValidVehicleId(id: string | undefined | null): id is string {
+  return Boolean(id) && FLEET_DATA.some((v) => v.id === id);
+}
+
+export function isValidGoodsTypeId(id: string | undefined | null): id is string {
+  return Boolean(id) && GOODS_TYPES.some((g) => g.id === id);
+}
 
 export const GOODS_TYPES = [
   { id: 'agri', urdu: 'زرعی اجناس (گندم، چاول، مکئی، کپاس، چارہ - فل گاڑی)', en: 'Agricultural Produce (Full Truckload)' },

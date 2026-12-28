@@ -10,7 +10,8 @@ import { MASTER_CITIES } from '../src/data/companyData';
 import { CORRIDOR_SEO_PAGES } from '../src/data/corridorsData';
 import { FLEET_FAQS as SHARED_FLEET_FAQS, MAIN_FAQS as SHARED_MAIN_FAQS } from '../src/data/faqData';
 import { buildSchemaGraph } from '../src/data/schemaBuilder';
-import { SEO_METADATA_MAP } from '../src/data/seoMetadata';
+import { ALL_SEO_ENTRIES, SEO_METADATA_MAP } from '../src/data/seoMetadata';
+import { findBanned } from './bannedPatterns.mjs';
 import { FleetPage } from '../src/pages/FleetPage';
 import { ServicesPage } from '../src/pages/ServicesPage';
 import { BookingPage } from '../src/pages/BookingPage';
@@ -91,11 +92,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'index.html',
     title: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     description:
-      'Trusted Goods Transport in Samundri (50 km radius) & Faisalabad. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
+      'Goods transport with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     canonicalUrl: `${BASE_SITE_URL}/`,
     ogTitle: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     ogDescription:
-      'Trusted Goods Transport in Samundri (50 km radius) & Faisalabad. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
+      'Goods transport with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 1120,
@@ -164,23 +165,23 @@ const CORE_ROUTES: RouteConfig[] = [
     ogImageType: 'image/webp',
     ogImageWidth: 720,
     ogImageHeight: 402,
-    ogImageAlt: 'Motorway Route Freight Booking & Rate Calculator',
+    ogImageAlt: 'Motorway Route Freight Booking & WhatsApp Quote',
     breadcrumbList: [
       { name: 'Home', item: `${BASE_SITE_URL}/` },
       { name: 'Booking', item: `${BASE_SITE_URL}/booking/` },
     ],
-    expectedText: 'Get a Quote / Contact Us',
+    expectedText: 'Get a Quote / Book a Truck',
   },
   {
     path: '/service-areas',
     outputFile: 'service-areas/index.html',
     title: 'Service Areas Across Pakistan | Warraich Goods',
     description:
-      'Primary 50 km dispatch radius around Samundri plus dedicated FTL trucks to 42+ cities across Punjab and Pakistan, with return backhaul loads.',
+      'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
     canonicalUrl: `${BASE_SITE_URL}/service-areas/`,
     ogTitle: 'Service Areas Across Pakistan | Warraich Goods',
     ogDescription:
-      'Primary 50 km dispatch radius around Samundri plus dedicated FTL trucks to 42+ cities across Punjab and Pakistan, with return backhaul loads.',
+      'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 1120,
@@ -380,6 +381,14 @@ async function prerender() {
         `Client SEO_METADATA_MAP mismatch for ${route.path}: client="${clientSeo?.titleEn}" vs ssr="${route.title}"`
       );
     }
+    if (clientSeo.descriptionEn !== route.description || route.ogDescription !== route.description) {
+      throw new Error(
+        `SEO description mismatch for ${route.path}: client="${clientSeo.descriptionEn}" vs ssr="${route.description}"`
+      );
+    }
+    if (clientSeo.canonicalUrl !== route.canonicalUrl) {
+      throw new Error(`Canonical mismatch for ${route.path}`);
+    }
     const isSubfolder = route.path !== '/';
     const targetFilePath = path.join(distDir, route.outputFile);
     const targetDir = path.dirname(targetFilePath);
@@ -557,16 +566,38 @@ async function prerender() {
       }
     }
 
-    console.log(`✅ Pre-rendered route [${route.path}] -> ${route.outputFile}`);
-    console.log(`   - Title (${route.title.length}/60): "${route.title}"`);
-    console.log(`   - JSON-LD: ${(ldBytes / 1024).toFixed(2)} KB | HTML: ${(pageHtml.length / 1024).toFixed(2)} KB`);
     const readableHtml = pageHtml
       .replace(/&amp;/g, '&')
       .replace(/&quot;/g, '"')
       .replace(/&#39;/g, "'")
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>');
-    console.log(`   - Verified content present: ${readableHtml.includes(route.expectedText)}`);
+    if (!readableHtml.includes(route.expectedText)) {
+      throw new Error(
+        `Prerender assertion failed [${route.path}]: expected text not found: "${route.expectedText}"`
+      );
+    }
+    const bannedHits = findBanned(pageHtml) as string[];
+    if (bannedHits.length) {
+      throw new Error(`Banned-pattern gate failed [${route.path}]: ${bannedHits.join(', ')}`);
+    }
+    // Internal link check: every root-relative page link must be a real route.
+    const routePaths = new Set(ROUTES.map((r) => (r.path === '/' ? '/' : `${r.path}/`)));
+    const internalHrefs = pageHtml.match(/href="\/[^"#?]*\/?(?:[?#][^"]*)?"/g) || [];
+    for (const raw of internalHrefs) {
+      const href = raw.slice(6, -1).split(/[?#]/)[0];
+      if (!href || href === '/') continue;
+      if (/\.(png|jpg|jpeg|webp|svg|ico|css|js|txt|xml|woff2?)$/i.test(href)) continue;
+      if (href.startsWith('/images/') || href.startsWith('/assets/') || href.startsWith('/fonts/') || href.startsWith('/videos/')) continue;
+      const normalized = href.endsWith('/') ? href : `${href}/`;
+      if (!routePaths.has(normalized)) {
+        throw new Error(`Dead internal link on ${route.path}: ${href}`);
+      }
+    }
+    console.log(`✅ Pre-rendered route [${route.path}] -> ${route.outputFile}`);
+    console.log(`   - Title (${route.title.length}/60): "${route.title}"`);
+    console.log(`   - JSON-LD: ${(ldBytes / 1024).toFixed(2)} KB | HTML: ${(pageHtml.length / 1024).toFixed(2)} KB`);
+    console.log(`   - Verified content present: true`);
   }
 
   // Create a dedicated noindex 404.html so unknown GitHub Pages URLs never duplicate the homepage HTML
@@ -670,7 +701,6 @@ async function prerender() {
     'CNAME',
     'robots.txt',
     'llms.txt',
-    'sitemap.txt',
     'sw.js',
     '4f8a2e9c7d1b6305a4e8c2f19b7d306e.txt',
     'favicon.ico',
@@ -688,12 +718,51 @@ async function prerender() {
     }
   }
 
-  // Copy single canonical root sitemap.xml and BingSiteAuth.xml directly to dist/
-  const rootSitemapSrc = path.resolve(__dirname, '../sitemap.xml');
-  if (fs.existsSync(rootSitemapSrc)) {
-    fs.copyFileSync(rootSitemapSrc, path.join(distDir, 'sitemap.xml'));
-    console.log('   - Synced root sitemap.xml to dist/sitemap.xml');
+  // Generate sitemaps from ALL_SEO_ENTRIES (single source: every indexable
+  // route incl. /verify/, /privacy-policy/, /terms/). IndexNow reads the
+  // committed public/sitemap.txt, which must list the same URLs.
+  const sitemapUrls = ALL_SEO_ENTRIES.map((entry) => entry.canonicalUrl);
+  const routeUrls = ROUTES.map((route) => route.canonicalUrl);
+  if (
+    sitemapUrls.length !== routeUrls.length ||
+    sitemapUrls.some((url) => !routeUrls.includes(url))
+  ) {
+    throw new Error(
+      `Sitemap/route mismatch: ${sitemapUrls.length} SEO entries vs ${routeUrls.length} prerender routes`
+    );
   }
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...ALL_SEO_ENTRIES.flatMap((entry) => [
+      '  <url>',
+      `    <loc>${entry.canonicalUrl}</loc>`,
+      '    <image:image>',
+      `      <image:loc>${entry.ogImage}</image:loc>`,
+      `      <image:title>${escapeAttr(entry.ogImageAlt)}</image:title>`,
+      '    </image:image>',
+      '  </url>',
+    ]),
+    '</urlset>',
+    '',
+  ].join('\n');
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'sitemap.txt'), `${sitemapUrls.join('\n')}\n`, 'utf-8');
+  const committedSitemapTxt = fs
+    .readFileSync(path.resolve(__dirname, '../public/sitemap.txt'), 'utf-8')
+    .split(/\r?\n/)
+    .map((u) => u.trim())
+    .filter(Boolean);
+  if (
+    committedSitemapTxt.length !== sitemapUrls.length ||
+    committedSitemapTxt.some((url) => !sitemapUrls.includes(url))
+  ) {
+    throw new Error('public/sitemap.txt is out of sync with ALL_SEO_ENTRIES; regenerate it');
+  }
+  if (fs.existsSync(path.join(distDir, 'assets', 'aistudio'))) {
+    throw new Error('Internal SEO reports must not be in dist');
+  }
+  console.log(`   - Generated sitemap.xml/sitemap.txt with ${sitemapUrls.length} URLs from ALL_SEO_ENTRIES`);
   const rootBingAuthSrc = path.resolve(__dirname, '../BingSiteAuth.xml');
   if (fs.existsSync(rootBingAuthSrc)) {
     fs.copyFileSync(rootBingAuthSrc, path.join(distDir, 'BingSiteAuth.xml'));

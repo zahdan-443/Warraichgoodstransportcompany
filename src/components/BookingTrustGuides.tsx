@@ -128,7 +128,7 @@ export const BookingTrustGuides: React.FC<BookingTrustGuidesProps> = ({
       titleEn: 'Gate Wait & Multi-Drop Timing',
       titleUr: 'لوڈنگ و ان لوڈنگ کا وقت',
       descEn:
-        'Direct point-to-point loading keeps quotes lowest. Extended wait times or extra stops are discussed clearly upfront.',
+        'Direct point-to-point loading keeps the route direct; the final rate is confirmed after load details. Extended wait times or extra stops are discussed clearly upfront.',
       descUr:
         'ایک ہی مقام سے سیدھی لوڈنگ پر کرایہ کم رہتا ہے؛ زائد انتظار یا اضافی سٹاپ پہلے طے کیا جاتا ہے۔',
     },
@@ -190,7 +190,7 @@ export const BookingTrustGuides: React.FC<BookingTrustGuidesProps> = ({
                     </button>
                   ) : (
                     <Link
-                      to="/booking/"
+                      to={`/booking/?vehicle=${tier.id}`}
                       state={{ vehicleId: tier.id }}
                       className={`min-h-[40px] inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 hover:text-amber-700 ${fontClass}`}
                     >

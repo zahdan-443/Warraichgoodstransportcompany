@@ -37,7 +37,7 @@ export const PrivacyPolicyPage: React.FC = () => {
     : [
         {
           title: '1. Information We Collect',
-          body: 'Our online Rate Calculator formats your booking inquiry locally inside your browser so you can copy or send it directly via WhatsApp or phone call. When you book a truck with our Samundri dispatch desk, we only record pickup and delivery cities, cargo description, vehicle requirement, and your contact details to dispatch your vehicle and issue a written bilty.',
+          body: 'Our online booking form formats your booking inquiry locally inside your browser so you can copy or send it directly via WhatsApp or phone call. When you book a truck with our Samundri dispatch desk, we only record pickup and delivery cities, cargo description, vehicle requirement, and your contact details to dispatch your vehicle and issue a written bilty.',
         },
         {
           title: '2. Online Bilty Verification Confidentiality',

@@ -4,9 +4,8 @@ import { MapPin, ArrowRight, Clock } from 'lucide-react';
 import {
   COMPANY_INFO,
   MASTER_CITIES,
-  SAMUNDRI_50KM_CITY_IDS,
+  PICKUP_CITY_IDS,
   SAMUNDRI_GEO_CENTER,
-  SAMUNDRI_SERVICE_RADIUS_METERS,
   ServiceAreaRegion,
 } from '../data/companyData';
 import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
@@ -162,9 +161,9 @@ export const ServiceAreasPage: React.FC = () => {
       {/* City Groups */}
       <section className="py-10 sm:py-14">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
-          {/* Primary 50 km Dispatch Radius Around Samundri */}
+          {/* Approved pickup cities */}
           <div
-            id="samundri-50km-radius"
+            id="pickup-cities"
             data-reveal=""
             className="scroll-mt-24 bg-white rounded-xl border-2 border-amber-300 p-6 sm:p-8 shadow-sm"
           >
@@ -174,19 +173,19 @@ export const ServiceAreasPage: React.FC = () => {
                   <MapPin className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
                   <span>
                     {isUrdu
-                      ? `بنیادی 50 کلومیٹر ڈسپیچ دائرہ (${SAMUNDRI_SERVICE_RADIUS_METERS.toLocaleString()} میٹر)`
-                      : `Primary 50 km Dispatch Radius (${SAMUNDRI_SERVICE_RADIUS_METERS.toLocaleString()} m)`}
+                      ? 'لوڈنگ شہر'
+                      : 'Pickup Cities'}
                   </span>
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-950">
                   {isUrdu
-                    ? 'سمندری ہیڈ آفس کے گرد 50 کلومیٹر میں براہِ راست ٹرک سروس'
-                    : 'Direct Truck Dispatch Within 50 km of Samundri'}
+                    ? 'ان شہروں سے براہِ راست ٹرک لوڈنگ، پورے پاکستان میں ڈلیوری'
+                    : 'Direct Truck Pickup From These Cities, Delivery Across Pakistan'}
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
                   {isUrdu
-                    ? `${COMPANY_INFO.addressUrdu} سے 50 کلومیٹر کے بنیادی دائرے میں شامل قریبی شہروں اور منڈیوں کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیاں فوری دستیاب ہیں۔ اس دائرے کے باہر فیصل آباد، جڑانوالہ، ٹوبہ ٹیک سنگھ، کمالیہ، اوکاڑہ اور ساہیوال سمیت ملک کے 42 سے زائد شہروں تک سروس جاری ہے۔`
-                    : `From ${COMPANY_INFO.addressEnglish} (${SAMUNDRI_GEO_CENTER.latitude}° N, ${SAMUNDRI_GEO_CENTER.longitude}° E), our primary 50 km local dispatch belt covers the 9 towns below, with extended full-truckload routes to Faisalabad, Jaranwala, Toba Tek Singh, Kamalia, Okara, Sahiwal, and 42+ cities nationwide.`}
+                    ? `${COMPANY_INFO.addressUrdu} سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیوں کی لوڈنگ دستیاب ہے۔ ڈلیوری پورے پاکستان میں، اور پاکستان کے کسی بھی شہر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں کے لیے واپسی لوڈ دستیاب ہے۔`
+                    : `From ${COMPANY_INFO.addressEnglish} (${SAMUNDRI_GEO_CENTER.latitude}° N, ${SAMUNDRI_GEO_CENTER.longitude}° E), pickup is available from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, with delivery across Pakistan and backhaul/return load from anywhere in Pakistan to Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities.`}
                 </p>
               </div>
               <span className="text-xs font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-md tabular-nums whitespace-nowrap self-start">
@@ -195,7 +194,7 @@ export const ServiceAreasPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              {SAMUNDRI_50KM_CITY_IDS.map((id) => {
+              {PICKUP_CITY_IDS.map((id) => {
                 const city = MASTER_CITIES.find((c) => c.id === id);
                 if (!city) return null;
                 const corridorPath = CITY_CORRIDOR_LINKS[city.id] || '/goods-transport-faisalabad-samundri/';
@@ -341,7 +340,7 @@ export const ServiceAreasPage: React.FC = () => {
                       <span>{isUrdu ? 'گائیڈ' : 'Guide'}</span>
                     </Link>
                     <Link
-                      to="/booking/"
+                      to={`/booking/?from=samundri&to=${corridor.destId}`}
                       state={{ originId: 'samundri', destinationId: corridor.destId }}
                       className={`btn-animated inline-flex items-center gap-1 bg-white hover:bg-amber-500 text-slate-900 border border-slate-300 hover:border-amber-500 font-bold px-3 py-2 rounded-lg text-xs transition-colors ${
                         isUrdu ? 'font-urdu' : 'font-sans'
@@ -428,7 +427,7 @@ export const ServiceAreasPage: React.FC = () => {
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 {isUrdu
                   ? 'روٹ کا کرایہ چیک کریں یا ہمارے سمندری دفتر کی مکمل معلومات دیکھیں۔'
-                  : 'Use our rate inquiry form or view our Samundri office address and contact details.'}
+                  : 'Use our booking form (final rate confirmed after load details) or view our Samundri office address and contact details.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">

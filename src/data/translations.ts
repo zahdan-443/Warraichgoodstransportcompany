@@ -253,7 +253,7 @@ export const TRANSLATIONS = {
       title: 'Simple and Direct Delivery',
       subtitle: 'We book full trucks only. The vehicle is dedicated to your goods and goes straight to your destination without stops.',
       step1Title: '1. Call or Message Us',
-      step1Desc: 'Tell us where you want to load, where to unload, and what you are moving. We give you a clear rate right away.',
+      step1Desc: 'Tell us where you want to load, where to unload, and what you are moving. Our team confirms the rate after checking your load details.',
       step2Title: '2. Truck Arrives for Loading',
       step2Desc: 'The truck reaches your home, godown, or factory. Goods are loaded and covered with waterproof tarpaulins.',
       step3Title: '3. Direct Highway Travel',
@@ -276,7 +276,7 @@ export const TRANSLATIONS = {
     // Calculator
     calculator: {
       badge: 'Freight Rates',
-      title: 'Check Rates & Book a Truck',
+      title: 'Get Quote & Book a Truck',
       subtitle: 'Select your route and required truck to get a fast quote on WhatsApp or phone.',
       ftlNotice: 'Note: We provide full dedicated trucks only. We do not carry loose single parcels.',
       originLabel: 'Loading City (Pickup)',

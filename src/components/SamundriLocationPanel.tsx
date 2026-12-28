@@ -22,13 +22,13 @@ export const SamundriLocationPanel: React.FC<SamundriLocationPanelProps> = ({
   const landmarks = isUrdu
     ? [
         'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300',
-        '50 کلومیٹر سرکل: ڈجکوٹ، مریدوالا، خدر والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ و تاندلیانوالہ',
+        'لوڈنگ شہر: سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا',
         'M-3 سمندری انٹرچینج اور M-4 گوجرہ انٹرچینج لنک',
         'کمپیوٹرائزڈ کانٹا، پارکنگ یارڈ اور فزیکل بلٹی کاؤنٹر',
       ]
     : [
         'Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300',
-        '50 km belt: Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra & Tandlianwala',
+        'Pickup cities: Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا',
         'Minutes from M-3 Samundri Interchange & M-4 Gojra Motorway link',
         'Physical dispatch yard, computerized weighbridge & walk-in bilty desk',
       ];

@@ -13,19 +13,19 @@ import {
   COMPANY_INFO,
   FLEET_DATA,
   MASTER_CITIES,
+  PICKUP_CITY_IDS,
   SERVICE_MODEL_EN,
   SERVICE_MODEL_UR,
 } from '../data/companyData';
+import { buildBookingUrl } from '../utils/bookingLink';
+import { buildQuoteWhatsAppText } from '../utils/whatsapp';
 import { CORRIDOR_SEO_PAGES } from '../data/corridorsData';
 import { useLanguage } from '../context/LanguageContext';
 
-const QUICK_BAR_CITIES = [
-  'samundri',
-  'faisalabad',
-  'gojra',
+const QUICK_BAR_CITY_IDS = [
+  ...PICKUP_CITY_IDS,
+  'sheikhupura',
   'toba-tek-singh',
-  'tandlianwala',
-  'kamalia',
   'jaranwala',
   'sahiwal',
   'okara',
@@ -43,7 +43,9 @@ const QUICK_BAR_CITIES = [
   'sukkur',
   'peshawar',
   'quetta',
-]
+];
+
+const QUICK_BAR_CITIES = [...new Set(QUICK_BAR_CITY_IDS)]
   .map((id) => MASTER_CITIES.find((c) => c.id === id))
   .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
@@ -118,9 +120,10 @@ export const QuickRouteRateBar: React.FC = () => {
   };
 
   const whatsappText = encodeURIComponent(
-    isUrdu
-      ? `السلام علیکم وڑائچ گڈز، مجھے کرایہ کوٹ درکار ہے:\n• روانگی: ${originLabel}\n• منزل: ${destLabel}\n• گاڑی: ${truckLabel} (${truckSize})`
-      : `Assalam-o-Alaikum Warraich Goods, I need a WhatsApp quote:\n• From: ${originLabel}\n• To: ${destLabel}\n• Vehicle: ${truckLabel} (${truckSize})`
+    buildQuoteWhatsAppText(isUrdu, {
+      route: isUrdu ? `${originLabel} ← ${destLabel}` : `${originLabel} → ${destLabel}`,
+      vehicle: `${truckLabel} (${truckSize})`,
+    })
   );
 
   return (
@@ -289,7 +292,7 @@ export const QuickRouteRateBar: React.FC = () => {
                   <button
                     type="button"
                     onClick={() =>
-                      navigate('/booking/', {
+                      navigate(buildBookingUrl({ originId, destinationId, vehicleId }), {
                         state: { originId, destinationId, vehicleId },
                       })
                     }
