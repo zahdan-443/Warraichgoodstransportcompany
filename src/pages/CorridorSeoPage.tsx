@@ -22,6 +22,7 @@ import {
   CorridorSeoEntry,
 } from '../data/corridorsData';
 import { CORRIDOR_ENHANCEMENTS } from '../data/corridorEnhancements';
+import { CORRIDOR_DEEP_GUIDES } from '../data/corridorDeepGuides';
 import { COMPANY_INFO, FLEET_DATA } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 import { getAssetUrl } from '../utils/assetPath';
@@ -45,6 +46,7 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
   const corridor: CorridorSeoEntry =
     CORRIDOR_BY_PATH[normalizedPath] || CORRIDOR_SEO_PAGES[0];
   const enhancement = CORRIDOR_ENHANCEMENTS[corridor.slug];
+  const deepGuide = CORRIDOR_DEEP_GUIDES[corridor.slug];
 
   const whatsappText = isUrdu
     ? `السلام علیکم وڑائچ گڈز ٹرانسپورٹ کمپنی! مجھے ${corridor.titleUr} کے لیے گاڑی اور کرایہ معلوم کرنا ہے۔`
@@ -449,6 +451,63 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
               ))}
             </article>
           ))}
+
+          {deepGuide && (
+            <article
+              data-reveal=""
+              className="bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 p-6 sm:p-8 shadow-sm space-y-6"
+            >
+              <div className="space-y-2">
+                <p className={`text-xs font-bold uppercase tracking-wider text-amber-400 ${isUrdu ? 'font-urdu' : 'font-mono'}`}>
+                  {isUrdu ? 'روٹ آپریشنز اور کرایہ گائیڈ' : 'Route Operations & Freight Planning'}
+                </p>
+                <h2 className={`text-xl sm:text-2xl font-black text-white ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                  {isUrdu
+                    ? `${corridor.shortLinkLabelUr}: سیزن، لوڈنگ ہدایات اور کرایہ عوامل`
+                    : `${corridor.shortLinkLabelEn}: Seasonal Demand, Loading Tips & Rate Factors`}
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="rounded-xl bg-slate-800/70 border border-slate-700/80 p-4 space-y-2">
+                  <h3 className={`text-sm font-bold text-amber-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    {isUrdu ? 'سیزنل مال برداری کا رجحان' : 'Seasonal Cargo Demand'}
+                  </h3>
+                  <p className={`text-xs sm:text-sm text-slate-200 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    {isUrdu ? deepGuide.seasonalDemandUr : deepGuide.seasonalDemandEn}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-slate-800/70 border border-slate-700/80 p-4 space-y-2">
+                  <h3 className={`text-sm font-bold text-emerald-300 ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    {isUrdu ? 'اس روٹ پر کرایہ کن باتوں پر طے ہوتا ہے' : 'What Drives the PKR Rate on This Lane'}
+                  </h3>
+                  <p className={`text-xs sm:text-sm text-slate-200 leading-relaxed ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                    {isUrdu ? deepGuide.rateFactorsUr : deepGuide.rateFactorsEn}
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-950/60 border border-slate-800 p-4 sm:p-5 space-y-3">
+                <h3 className={`text-sm font-bold text-white ${isUrdu ? 'font-urdu' : 'font-sans'}`}>
+                  {isUrdu ? 'ڈسپیچ سے پہلے عملی ہدایات' : 'Practical Dispatch & Loading Tips'}
+                </h3>
+                <ul className="space-y-2">
+                  {(isUrdu ? deepGuide.loadingTipsUr : deepGuide.loadingTipsEn).map((tip, tIdx) => (
+                    <li
+                      key={tIdx}
+                      className={`flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed ${
+                        isUrdu ? 'font-urdu' : 'font-sans'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          )}
         </div>
       </section>
 

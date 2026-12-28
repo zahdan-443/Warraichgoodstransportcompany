@@ -308,6 +308,19 @@ export const HomePopularRoutesCompact: React.FC = () => {
     { slug: 'peshawar-to-samundri', en: 'Peshawar ↔ Samundri', ur: 'پشاور ↔ سمندری', transitEn: '7 – 8.5 hrs', transitUr: '7 تا 8.5 گھنٹے' },
   ];
 
+  const regionalRoutes = [
+    { slug: 'goods-transport-faisalabad-samundri', en: 'Faisalabad ↔ Samundri', ur: 'فیصل آباد ↔ سمندری' },
+    { slug: 'full-truckload-services-pakistan', en: 'Full Truckload Pakistan', ur: 'فل ٹرک لوڈ پاکستان' },
+    { slug: 'goods-transport-gojra', en: 'Gojra Transport', ur: 'گوجرہ ٹرانسپورٹ' },
+    { slug: 'goods-transport-toba-tek-singh', en: 'Toba Tek Singh', ur: 'ٹوبہ ٹیک سنگھ' },
+    { slug: 'goods-transport-tandlianwala', en: 'Tandlianwala', ur: 'تاندلیانوالہ' },
+    { slug: 'goods-transport-kamalia', en: 'Kamalia Khaddar & Cargo', ur: 'کمالیہ کھدر و کارگو' },
+    { slug: 'goods-transport-jaranwala', en: 'Jaranwala Transport', ur: 'جڑانوالہ ٹرانسپورٹ' },
+    { slug: 'goods-transport-okara', en: 'Okara Heavy FTL', ur: 'اوکاڑہ ہیوی FTL' },
+    { slug: 'goods-transport-sahiwal', en: 'Sahiwal Transport', ur: 'ساہیوال ٹرانسپورٹ' },
+    { slug: 'goods-transport-jhang', en: 'Jhang Sugar & Grain', ur: 'جھنگ شوگر و غلہ' },
+  ];
+
   return (
     <section
       id="popular-routes"
@@ -365,6 +378,35 @@ export const HomePopularRoutesCompact: React.FC = () => {
               />
             </Link>
           ))}
+        </div>
+
+        {/* Regional Hub & Nearby Punjab Town Corridors (Direct 1-click links to all 16 guides) */}
+        <div
+          className={`mt-6 pt-5 border-t border-slate-200 ${
+            isUrdu ? 'font-urdu text-right' : 'font-sans text-left'
+          }`}
+        >
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+            {isUrdu
+              ? 'قریبی پنجاب شہر اور علاقائی کوریڈور گائیڈز'
+              : 'Regional Hub & Nearby Punjab Dispatch Guides'}
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            {regionalRoutes.map((r) => (
+              <Link
+                key={r.slug}
+                to={`/${r.slug}/`}
+                className="group flex items-center justify-between gap-2 rounded-lg border border-slate-200 hover:border-blue-400 bg-white hover:bg-blue-50/40 px-3 py-2 text-xs font-bold text-slate-800 hover:text-blue-700 transition-colors"
+              >
+                <span className="truncate">{isUrdu ? r.ur : r.en}</span>
+                <ArrowRight
+                  className={`w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 flex-shrink-0 ${
+                    isUrdu ? 'rotate-180' : ''
+                  }`}
+                />
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -8,31 +8,47 @@ import { getAssetUrl } from './utils/assetPath';
 import './index.css';
 
 // PWA Service Worker Registration
-// Only register in production builds so the dev server's Vite dep bundles
-// are never cached across restarts (which causes duplicate React instances).
+// Only register in production builds for real interactive browsers so:
+// 1. Dev server Vite dep bundles are never cached across restarts.
+// 2. Crawlers (e.g. Googlebot WRS) that block SWs do not emit console rejection warnings.
+const isAutomatedCrawler = (): boolean => {
+  if (typeof navigator === 'undefined') return true;
+  if (navigator.webdriver) return true;
+  const ua = (navigator.userAgent || '').toLowerCase();
+  return /googlebot|adsbot|mediapartners-google|apis-google|bingbot|yandex|baiduspider|duckduckbot|slurp|applebot|headlesschrome|lighthouse|pagespeed|ptst|gtmetrix|facebookexternalhit|whatsapp|twitterbot|linkedinbot|telegrambot/.test(
+    ua
+  );
+};
+
 if ('serviceWorker' in navigator) {
   if (import.meta.env.PROD) {
-    window.addEventListener('load', () => {
-      const swUrl = new URL(getAssetUrl('sw.js'), window.location.origin);
-      const scope = new URL('./', swUrl).pathname;
+    if (!isAutomatedCrawler()) {
+      window.addEventListener('load', () => {
+        try {
+          const swUrl = new URL(getAssetUrl('sw.js'), window.location.origin);
+          const scope = new URL('./', swUrl).pathname;
 
-      navigator.serviceWorker
-        .register(swUrl.href, { scope })
-        .then((registration) => {
-          registration.onupdatefound = () => {
-            const installingWorker = registration.installing;
-            if (!installingWorker) return;
-            installingWorker.onstatechange = () => {
-              if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                installingWorker.postMessage({ type: 'SKIP_WAITING' });
-              }
-            };
-          };
-        })
-        .catch((err) => {
-          console.warn('SW registration failed:', err);
-        });
-    });
+          navigator.serviceWorker
+            .register(swUrl.href, { scope })
+            .then((registration) => {
+              registration.onupdatefound = () => {
+                const installingWorker = registration.installing;
+                if (!installingWorker) return;
+                installingWorker.onstatechange = () => {
+                  if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    installingWorker.postMessage({ type: 'SKIP_WAITING' });
+                  }
+                };
+              };
+            })
+            .catch(() => {
+              // Restricted browser/crawler contexts reject service workers; fail silently.
+            });
+        } catch {
+          // Ignore invalid URL or security-restricted registration contexts.
+        }
+      });
+    }
   } else {
     navigator.serviceWorker.getRegistrations().then((registrations) => {
       registrations.forEach((registration) => {

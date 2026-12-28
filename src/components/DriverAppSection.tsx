@@ -96,7 +96,7 @@ export const DriverAppSection: React.FC = () => {
                 id="app-download-btn"
                 href={APP_DOWNLOAD_URL}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className={`btn-animated inline-flex items-center justify-center gap-2.5 bg-slate-950 hover:bg-slate-800 active:bg-slate-950 text-white font-bold px-7 py-3.5 rounded-2xl text-sm sm:text-base transition-all shadow-[0_14px_30px_-16px_rgba(15,23,42,0.8)] cursor-pointer min-h-[50px] ${isUrdu ? 'font-urdu' : 'font-sans'}`}
                 aria-label="Download Driver Dost Android App"
               >

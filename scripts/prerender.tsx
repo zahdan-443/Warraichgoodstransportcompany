@@ -531,10 +531,29 @@ async function prerender() {
 
     fs.writeFileSync(targetFilePath, pageHtml, 'utf-8');
 
+    // Automated SEO & Indexability Audit Gate
+    if (!/name=["']robots["']\s+content=["']index,\s*follow/i.test(pageHtml)) {
+      throw new Error(`SEO Audit Failed [${route.path}]: missing index, follow robots directive`);
+    }
+    if (!pageHtml.includes(`<link rel="canonical" href="${route.canonicalUrl}" />`)) {
+      throw new Error(`SEO Audit Failed [${route.path}]: canonical mismatch (${route.canonicalUrl})`);
+    }
+    const ldJsonMatch = pageHtml.match(/<script id="structured-data-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!ldJsonMatch) {
+      throw new Error(`SEO Audit Failed [${route.path}]: missing structured-data-jsonld`);
+    }
+    const ldBytes = Buffer.byteLength(ldJsonMatch[1], 'utf8');
+    if (ldBytes > 15360) {
+      throw new Error(`SEO Audit Failed [${route.path}]: bloated JSON-LD (${ldBytes} bytes > 15360 limit)`);
+    }
+    const parsedLd = JSON.parse(ldJsonMatch[1]);
+    if (route.path === '/' && Array.isArray(parsedLd['@graph']) && parsedLd['@graph'].some((n: Record<string, unknown>) => n['@type'] === 'BreadcrumbList')) {
+      throw new Error(`SEO Audit Failed [/]: homepage must not emit sibling-page BreadcrumbList`);
+    }
+
     console.log(`✅ Pre-rendered route [${route.path}] -> ${route.outputFile}`);
     console.log(`   - Title (${route.title.length}/60): "${route.title}"`);
-    console.log(`   - OG Image: ${route.ogImage}`);
-    console.log(`   - Size: ${(pageHtml.length / 1024).toFixed(2)} KB`);
+    console.log(`   - JSON-LD: ${(ldBytes / 1024).toFixed(2)} KB | HTML: ${(pageHtml.length / 1024).toFixed(2)} KB`);
     const readableHtml = pageHtml
       .replace(/&amp;/g, '&')
       .replace(/&quot;/g, '"')
@@ -646,6 +665,7 @@ async function prerender() {
     'robots.txt',
     'llms.txt',
     'sitemap.txt',
+    'sw.js',
     '4f8a2e9c7d1b6305a4e8c2f19b7d306e.txt',
     'favicon.ico',
     'favicon.png',
@@ -681,7 +701,10 @@ async function prerender() {
     }
   }
 
-  console.log(`🎉 All ${ROUTES.length} routes successfully prerendered into distinct static HTML pages!`);
+  if (!notFoundHtml.includes('noindex, nofollow')) {
+    throw new Error('SEO Audit Failed [404.html]: missing noindex, nofollow');
+  }
+  console.log(`🎉 All ${ROUTES.length} routes passed SEO audit and prerendered cleanly!`);
 }
 
 prerender().catch((err) => {
