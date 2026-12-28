@@ -38,6 +38,7 @@ export const CookieConsentBanner: React.FC = () => {
   if (!visible) return null;
 
   return (
+    <div data-nosnippet>
     <aside
       role="dialog"
       aria-label={isUrdu ? 'کوکیز کی رضامندی اور پرائیویسی' : 'Cookie Consent & Privacy Preferences'}
@@ -117,5 +118,6 @@ export const CookieConsentBanner: React.FC = () => {
         </div>
       </div>
     </aside>
+    </div>
   );
 };

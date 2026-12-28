@@ -491,7 +491,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 href={COMPANY_INFO.webAppUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener noreferrer"
                 className="w-full min-h-[42px] flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold py-2 rounded-lg text-center text-xs transition"
                 aria-label="Open Driver Web App Portal"
               >

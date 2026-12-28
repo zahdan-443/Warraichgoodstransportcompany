@@ -550,6 +550,12 @@ async function prerender() {
     if (route.path === '/' && Array.isArray(parsedLd['@graph']) && parsedLd['@graph'].some((n: Record<string, unknown>) => n['@type'] === 'BreadcrumbList')) {
       throw new Error(`SEO Audit Failed [/]: homepage must not emit sibling-page BreadcrumbList`);
     }
+    const githubIoAnchors = pageHtml.match(/<a\b[^>]*href=["'][^"']*github\.io[^"']*["'][^>]*>/gi) || [];
+    for (const anchor of githubIoAnchors) {
+      if (!/\brel=["'][^"']*\bnofollow\b[^"']*["']/i.test(anchor)) {
+        throw new Error(`SEO Audit Failed [${route.path}]: github.io anchor missing rel="nofollow": ${anchor}`);
+      }
+    }
 
     console.log(`✅ Pre-rendered route [${route.path}] -> ${route.outputFile}`);
     console.log(`   - Title (${route.title.length}/60): "${route.title}"`);
