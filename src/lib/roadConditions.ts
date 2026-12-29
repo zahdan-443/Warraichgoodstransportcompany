@@ -43,7 +43,17 @@ export type OfficialRoadStatus =
  * (PUBLIC_ROAD_FIELDS) and its Firestore rules. Anything else in the
  * document is dropped here before it can reach the UI.
  */
+export interface ReportedRoadSource {
+  name: string;
+  url: string;
+  publishedAt: string;
+}
+
 export interface OfficialRoadConditions {
+  /** 'official' = NHMP-verified; 'reported' = corroborated news, NOT official. Legacy docs without it are official. */
+  sourceType: 'official' | 'reported';
+  headline?: string;
+  reportedSources?: ReportedRoadSource[];
   road: string;
   section: string;
   direction?: string;
@@ -106,7 +116,26 @@ export function parseOfficialRoadConditions(
   ) {
     return null;
   }
+  const sourceType = d.sourceType === 'reported' ? 'reported' : 'official';
+  const reportedSources: ReportedRoadSource[] = [];
+  if (sourceType === 'reported' && Array.isArray(d.reportedSources)) {
+    for (const item of d.reportedSources.slice(0, 5)) {
+      if (!item || typeof item !== 'object') continue;
+      const s = item as Record<string, unknown>;
+      const name = cleanString(s.name, 120);
+      const url = cleanString(s.url, 500);
+      const publishedAt = cleanString(s.publishedAt, 64);
+      if (name && url && /^https:\/\//i.test(url) && publishedAt && Number.isFinite(Date.parse(publishedAt))) {
+        reportedSources.push({ name, url, publishedAt });
+      }
+    }
+    // Reported status without >=2 traceable sources is not shown as current.
+    if (reportedSources.length < 2) return null;
+  }
   return {
+    sourceType,
+    headline: cleanString(d.headline, 300),
+    reportedSources: sourceType === 'reported' ? reportedSources : undefined,
     road,
     section,
     direction: cleanString(d.direction),
@@ -133,6 +162,12 @@ export function isOfficialDataStale(
 ): boolean {
   const expiresMs = Date.parse(data.expiresAt);
   if (Number.isFinite(expiresMs) && nowMs > expiresMs) return true;
+  if (data.sourceType === 'reported') {
+    // Reported (news-corroborated) data is stale once its oldest source is >3h old.
+    const times = (data.reportedSources ?? []).map((s) => Date.parse(s.publishedAt)).filter(Number.isFinite);
+    if (times.length < 2) return true;
+    return nowMs - Math.min(...times) > 3 * 60 * 60 * 1000;
+  }
   const isActiveRestriction =
     data.status === 'closed' ||
     data.status === 'partially_open' ||

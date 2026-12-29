@@ -113,6 +113,7 @@ export const RoadConditionsPage: React.FC = () => {
       ? official.value.data
       : null;
   const officialStale = officialData ? isOfficialDataStale(officialData) : false;
+  const isReported = officialData?.sourceType === 'reported';
 
   const fogChecklist: { en: string; ur: string }[] = [
     {
@@ -211,12 +212,22 @@ export const RoadConditionsPage: React.FC = () => {
           <h2
             className={`text-xl sm:text-2xl font-black text-slate-950 ${fontClass} ${alignClass}`}
           >
-            {isUrdu ? 'سرکاری صورتحال (تصدیق شدہ)' : 'Official Status (Verified)'}
+            {isReported
+              ? isUrdu
+                ? 'رپورٹ شدہ صورتحال — سرکاری نہیں'
+                : 'Reported Status — Not Official'
+              : isUrdu
+                ? 'سرکاری صورتحال (تصدیق شدہ)'
+                : 'Official Status (Verified)'}
           </h2>
           <p className={`mt-1 text-xs sm:text-sm text-slate-600 ${fontClass} ${alignClass}`}>
-            {isUrdu
-              ? 'یہ سیکشن صرف سرکاری ذریعے سے تصدیق شدہ اپڈیٹ دکھاتا ہے۔ حتمی اتھارٹی NHMP اور ہیلپ لائن 130 ہے۔'
-              : 'This section shows only updates verified from an official source. NHMP and helpline 130 remain the final authority.'}
+            {isReported
+              ? isUrdu
+                ? 'یہ اپڈیٹ تازہ خبروں کے کم از کم دو ذرائع سے ملتی جلتی ہے، سرکاری NHMP تصدیق نہیں۔ روانگی سے پہلے NHMP ایڈوائزری یا 130 سے ضرور کنفرم کریں۔'
+                : 'Reported — not official: at least two fresh news sources agree, but this is not NHMP-verified. Confirm on the NHMP advisory or helpline 130 before dispatch.'
+              : isUrdu
+                ? 'یہ سیکشن سرکاری ذریعے سے تصدیق شدہ اپڈیٹ دکھاتا ہے۔ حتمی اتھارٹی NHMP اور ہیلپ لائن 130 ہے۔'
+                : 'This section shows updates verified from an official source. NHMP and helpline 130 remain the final authority.'}
           </p>
 
           <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7">
@@ -257,13 +268,28 @@ export const RoadConditionsPage: React.FC = () => {
 
             {officialData && (
               <div className={`${fontClass} ${alignClass}`}>
+                {isReported && (
+                  <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-orange-300 bg-orange-50 px-4 py-3">
+                    <AlertTriangle className="w-5 h-5 text-orange-700 flex-shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm font-bold text-orange-900 leading-relaxed">
+                      {isUrdu
+                        ? 'رپورٹ شدہ — سرکاری نہیں۔ روانگی سے پہلے NHMP 130 سے کنفرم کریں۔'
+                        : 'Reported — not official, confirm NHMP 130 before dispatch.'}
+                      {officialData.headline ? ` ${officialData.headline}` : ''}
+                    </p>
+                  </div>
+                )}
                 {officialStale && (
                   <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
                     <AlertTriangle className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
                     <p className="text-xs sm:text-sm font-semibold text-amber-900 leading-relaxed">
-                      {isUrdu
-                        ? 'انتباہ: یہ اپڈیٹ پرانی ہو سکتی ہے (90 منٹ سے زیادہ وقت سے دوبارہ تصدیق نہیں ہوئی یا میعاد ختم ہو چکی ہے)۔ روانگی سے پہلے NHMP ایڈوائزری یا 130 سے تازہ صورتحال کنفرم کریں۔'
-                        : 'Warning: this update may be stale (not re-verified within 90 minutes, or past its expiry). Confirm the current status on the NHMP advisory or helpline 130 before dispatch.'}
+                      {isReported
+                        ? isUrdu
+                          ? 'انتباہ: یہ رپورٹ شدہ اپڈیٹ پرانی ہو چکی ہے (3 گھنٹے سے زیادہ پرانے ذرائع یا میعاد ختم)۔ NHMP ایڈوائزری یا 130 سے تازہ صورتحال کنفرم کریں۔'
+                          : 'Warning: this reported update is stale (sources over 3 hours old, or past expiry). Confirm the current status on the NHMP advisory or helpline 130.'
+                        : isUrdu
+                          ? 'انتباہ: یہ اپڈیٹ پرانی ہو سکتی ہے (90 منٹ سے زیادہ وقت سے دوبارہ تصدیق نہیں ہوئی یا میعاد ختم ہو چکی ہے)۔ روانگی سے پہلے NHMP ایڈوائزری یا 130 سے تازہ صورتحال کنفرم کریں۔'
+                          : 'Warning: this update may be stale (not re-verified within 90 minutes, or past its expiry). Confirm the current status on the NHMP advisory or helpline 130 before dispatch.'}
                     </p>
                   </div>
                 )}
@@ -320,7 +346,13 @@ export const RoadConditionsPage: React.FC = () => {
                   </div>
                   <div>
                     <dt className="font-bold text-slate-500">
-                      {isUrdu ? 'سرکاری وقت (PKT)' : 'Official time (PKT)'}
+                      {isReported
+                        ? isUrdu
+                          ? 'رپورٹ کا وقت (PKT)'
+                          : 'Reported time (PKT)'
+                        : isUrdu
+                          ? 'سرکاری وقت (PKT)'
+                          : 'Official time (PKT)'}
                     </dt>
                     <dd className="text-slate-800 mt-0.5 tabular-nums">
                       {formatPktTime(officialData.officialAt, isUrdu) ||
@@ -344,6 +376,32 @@ export const RoadConditionsPage: React.FC = () => {
                     </dd>
                   </div>
                 </dl>
+                {isReported && officialData.reportedSources && (
+                  <div className="mt-4">
+                    <p className="text-xs sm:text-sm font-bold text-slate-500">
+                      {isUrdu ? 'رپورٹ کے ذرائع' : 'Reported sources'}
+                    </p>
+                    <ul className="mt-1.5 space-y-1.5">
+                      {officialData.reportedSources.map((s) => (
+                        <li key={`${s.name}-${s.url}`} className="text-xs sm:text-sm">
+                          <a
+                            href={s.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-bold text-blue-700 hover:text-blue-600"
+                          >
+                            <span>{s.name}</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                          <span className="text-slate-600 tabular-nums">
+                            {' — '}
+                            {formatPktTime(s.publishedAt, isUrdu) || s.publishedAt} PKT
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
           </div>
