@@ -36,6 +36,23 @@ service cloud.firestore {
       allow list: if false;
       allow write: if false; // Managed exclusively by verified admin/internal rules
     }
+
+    // Public road conditions: one document, public get only (road page).
+    // Written only by the owner/backend road job with the allowlisted public
+    // schema (road, section, direction, status, reason,
+    // heavyVehicleRestriction, freightImpact, sourceName, sourceUrl,
+    // officialAt, lastVerifiedAt, expiresAt, jobRunId). No public list/write.
+    // NOTE: this is the website-side reference; the live rules live in the
+    // Driver Dost repo / Firebase Console and must be published by the owner
+    // before the official-status section can read live data.
+    match /publicRoadConditions/current {
+      allow get: if true;
+      allow list: if false;
+      allow write: if false; // Owner/backend job only, via internal rules
+    }
+    match /publicRoadConditions/{docId} {
+      allow read, write: if false;
+    }
   }
 }
 ```

@@ -30,9 +30,19 @@ for (const target of targets) {
     }
   }
 }
-if (fs.existsSync(path.join(root, 'public/assets/aistudio'))) {
-  failures += 1;
-  console.error('BANNED public/assets/aistudio still exists (internal SEO reports must not be public)');
+// Owner screenshots (images) under public/assets/aistudio are allowed;
+// internal SEO *reports* (html/md/txt/json/xml/csv) must never be public.
+const aistudioDir = path.join(root, 'public/assets/aistudio');
+if (fs.existsSync(aistudioDir)) {
+  const reportFiles = fs
+    .readdirSync(aistudioDir)
+    .filter((f) => /\.(html?|md|txt|json|xml|csv)$/i.test(f));
+  if (reportFiles.length > 0) {
+    failures += 1;
+    console.error(
+      `BANNED internal SEO reports in public/assets/aistudio: ${reportFiles.join(', ')}`
+    );
+  }
 }
 if (failures) {
   console.error(`check-banned: ${failures} file(s) failed`);

@@ -78,6 +78,9 @@ export const LazyPrivacyPolicyPage = lazyWithPreload(() =>
 export const LazyTermsPage = lazyWithPreload(() =>
   import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
 );
+export const LazyRoadConditionsPage = lazyWithPreload(() =>
+  import('./pages/RoadConditionsPage').then((m) => ({ default: m.RoadConditionsPage }))
+);
 export const LazyNotFoundPage = lazyWithPreload(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 );
@@ -126,6 +129,9 @@ export async function preloadRouteForLocation(pathname: string, search = ''): Pr
       case '/terms':
         await LazyTermsPage.preload();
         break;
+      case '/motorway-road-conditions-pakistan':
+        await LazyRoadConditionsPage.preload();
+        break;
       default:
         break;
     }
@@ -151,6 +157,7 @@ export async function preloadAllRoutes(): Promise<void> {
     LazyCorridorSeoPage,
     LazyPrivacyPolicyPage,
     LazyTermsPage,
+    LazyRoadConditionsPage,
   ];
 
   try {

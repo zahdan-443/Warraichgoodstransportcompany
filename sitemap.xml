@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Generated from ALL_SEO_ENTRIES by scripts/prerender.tsx at build time; keep in sync (26 indexable routes). -->
+<!-- Generated from ALL_SEO_ENTRIES by scripts/prerender.tsx at build time; keep in sync (27 indexable routes). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://warraichgoods.eu.cc/</loc>
@@ -30,6 +30,9 @@
   </url>
   <url>
     <loc>https://warraichgoods.eu.cc/terms/</loc>
+  </url>
+  <url>
+    <loc>https://warraichgoods.eu.cc/motorway-road-conditions-pakistan/</loc>
   </url>
   <url>
     <loc>https://warraichgoods.eu.cc/goods-transport-faisalabad-samundri/</loc>

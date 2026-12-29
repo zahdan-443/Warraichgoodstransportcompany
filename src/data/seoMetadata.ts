@@ -180,6 +180,21 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     ogImageHeight: 496,
     ogImageAlt: 'Warraich Goods Transport Company Terms & Conditions',
   },
+  {
+    path: '/motorway-road-conditions-pakistan',
+    titleEn: 'Motorway & Road Conditions Pakistan | موٹروے صورتحال',
+    titleUr: 'موٹروے اور سڑکوں کی صورتحال | وڑائچ گڈز',
+    descriptionEn:
+      'Motorway & road conditions Pakistan: official NHMP status, M-3/M-4 fog risk, news alerts and freight impact before dispatch. Helpline 130.',
+    descriptionUr:
+      'موٹروے اور سڑکوں کی صورتحال: NHMP سرکاری اپڈیٹ، M-3/M-4 دھند کا خطرہ، خبریں اور مال برداری پر اثر۔ ہیلپ لائن 130۔',
+    canonicalUrl: `${BASE_SITE_URL}/motorway-road-conditions-pakistan/`,
+    ogImage: `${BASE_SITE_URL}/images/workflow-motorway-corridor.webp`,
+    ogImageType: 'image/webp',
+    ogImageWidth: 720,
+    ogImageHeight: 402,
+    ogImageAlt: 'Motorway and road conditions in Pakistan for freight dispatch',
+  },
 ];
 
 const CORRIDOR_SEO_ENTRIES: RouteSeoEntry[] = CORRIDOR_SEO_PAGES.map((c) => {

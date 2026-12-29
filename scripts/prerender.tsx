@@ -22,6 +22,7 @@ import { BiltyVerificationPage } from '../src/pages/BiltyVerificationPage';
 import { CorridorSeoPage } from '../src/pages/CorridorSeoPage';
 import { PrivacyPolicyPage } from '../src/pages/PrivacyPolicyPage';
 import { TermsPage } from '../src/pages/TermsPage';
+import { RoadConditionsPage } from '../src/pages/RoadConditionsPage';
 
 const SSR_PAGES: SsrPagesMap = {
   '/fleet': FleetPage,
@@ -33,6 +34,7 @@ const SSR_PAGES: SsrPagesMap = {
   '/verify': BiltyVerificationPage,
   '/privacy-policy': PrivacyPolicyPage,
   '/terms': TermsPage,
+  '/motorway-road-conditions-pakistan': RoadConditionsPage,
   corridor: CorridorSeoPage,
 };
 
@@ -298,6 +300,44 @@ const CORE_ROUTES: RouteConfig[] = [
       { name: 'Terms & Conditions', item: `${BASE_SITE_URL}/terms/` },
     ],
     expectedText: 'Commercial Freight Terms & Conditions',
+  },
+  {
+    path: '/motorway-road-conditions-pakistan',
+    outputFile: 'motorway-road-conditions-pakistan/index.html',
+    title: 'Motorway & Road Conditions Pakistan | موٹروے صورتحال',
+    description:
+      'Motorway & road conditions Pakistan: official NHMP status, M-3/M-4 fog risk, news alerts and freight impact before dispatch. Helpline 130.',
+    canonicalUrl: `${BASE_SITE_URL}/motorway-road-conditions-pakistan/`,
+    ogTitle: 'Motorway & Road Conditions Pakistan | موٹروے صورتحال',
+    ogDescription:
+      'Motorway & road conditions Pakistan: official NHMP status, M-3/M-4 fog risk, news alerts and freight impact before dispatch. Helpline 130.',
+    ogImage: `${BASE_SITE_URL}/images/workflow-motorway-corridor.webp`,
+    ogImageType: 'image/webp',
+    ogImageWidth: 720,
+    ogImageHeight: 402,
+    ogImageAlt: 'Motorway and road conditions in Pakistan for freight dispatch',
+    breadcrumbList: [
+      { name: 'Home', item: `${BASE_SITE_URL}/` },
+      {
+        name: 'Motorway & Road Conditions',
+        item: `${BASE_SITE_URL}/motorway-road-conditions-pakistan/`,
+      },
+    ],
+    faqs: [
+      {
+        q: 'How do I check if the motorway is closed due to fog in Pakistan?',
+        a: 'Check the official NHMP travel advisory at nhmp.gov.pk/travel-advisory or call helpline 130. This page also shows verified official status when published, METAR fog-risk sensors and Geo News alerts, clearly labelled by source.',
+      },
+      {
+        q: 'Is METAR fog risk the same as an official motorway closure?',
+        a: 'No. METAR shows airport ground visibility near a corridor (for example Faisalabad/Samundri for M-3/M-4). It is a fog-risk signal only; only NHMP announces closures and reopenings.',
+      },
+      {
+        q: 'What should a loaded truck do in dense fog?',
+        a: 'Confirm status on 130 before entering the motorway, delay dispatch where possible, keep lights on, double following distance, secure tarpaulin and load, and share live location with the receiver.',
+      },
+    ],
+    expectedText: 'Motorway & Road Conditions Pakistan',
   },
 ];
 
@@ -759,8 +799,16 @@ async function prerender() {
   ) {
     throw new Error('public/sitemap.txt is out of sync with ALL_SEO_ENTRIES; regenerate it');
   }
-  if (fs.existsSync(path.join(distDir, 'assets', 'aistudio'))) {
-    throw new Error('Internal SEO reports must not be in dist');
+  const distAistudioDir = path.join(distDir, 'assets', 'aistudio');
+  if (fs.existsSync(distAistudioDir)) {
+    const reportFiles = fs
+      .readdirSync(distAistudioDir)
+      .filter((f) => /\.(html?|md|txt|json|xml|csv)$/i.test(f));
+    if (reportFiles.length > 0) {
+      throw new Error(
+        `Internal SEO reports must not be in dist: ${reportFiles.join(', ')}`
+      );
+    }
   }
   console.log(`   - Generated sitemap.xml/sitemap.txt with ${sitemapUrls.length} URLs from ALL_SEO_ENTRIES`);
   const rootBingAuthSrc = path.resolve(__dirname, '../BingSiteAuth.xml');

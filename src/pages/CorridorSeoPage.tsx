@@ -829,6 +829,18 @@ export const CorridorSeoPage: React.FC<CorridorSeoPageProps> = ({ corridorPath }
               </Link>
             ))}
           </div>
+
+          <Link
+            to="/motorway-road-conditions-pakistan/"
+            className={`mt-6 flex items-center justify-between gap-3 rounded-xl bg-slate-950 hover:bg-slate-900 text-white px-5 py-4 transition-colors ${isUrdu ? 'font-urdu' : 'font-sans'}`}
+          >
+            <span className="text-xs sm:text-sm font-bold leading-relaxed">
+              {isUrdu
+                ? 'روانگی سے پہلے موٹروے اور سڑکوں کی صورتحال چیک کریں — NHMP سرکاری اپڈیٹ، دھند کا خطرہ اور خبریں'
+                : 'Before dispatch, check motorway & road conditions — official NHMP status, fog risk and news'}
+            </span>
+            <ArrowRight className={`w-4 h-4 flex-shrink-0 text-amber-400 ${isUrdu ? 'rotate-180' : ''}`} />
+          </Link>
         </div>
       </section>
     </div>
