@@ -44,6 +44,11 @@ const FOOTER_COMPANY_LINKS = [
   { to: '/about/', en: 'About Us', ur: 'کاروباری تعارف' },
   { to: '/faq/', en: 'FAQs', ur: 'عام سوالات' },
   { to: '/verify/', en: 'Verify Bilty', ur: 'بلٹی تصدیق' },
+  {
+    to: '/motorway-road-conditions-pakistan/',
+    en: 'Motorway & Road Conditions',
+    ur: 'موٹروے اور سڑکوں کی صورتحال',
+  },
 ];
 
 const FOOTER_SERVICE_LINKS = [
@@ -101,7 +106,7 @@ export const Footer: React.FC = () => {
       className="bg-slate-950 text-slate-300 text-sm border-t border-slate-800"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        {/* Top Directory: Contact Info + Exact 16 Grouped Links (Company 4 / Services 4 / Routes 8) */}
+        {/* Top Directory: Contact Info + Grouped Links (Company 5 / Services 4 / Routes 8) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-slate-800/80">
           {/* Contact & Credentials Block */}
           <div className={`lg:col-span-4 space-y-4 ${isUrdu ? 'font-urdu text-right' : 'font-sans text-left'}`}>
@@ -171,9 +176,9 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Exact 16 Grouped Links Across 3 Columns: Company (4) · Services (4) · Routes (8) */}
+          {/* Grouped Links Across 3 Columns: Company (5) · Services (4) · Routes (8) */}
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
-            {/* Column 1: Company (4 links) */}
+            {/* Column 1: Company (5 links) */}
             <div className={isUrdu ? 'font-urdu text-right' : 'font-sans text-left'}>
               <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
                 {isUrdu ? 'کمپنی' : 'Company'}

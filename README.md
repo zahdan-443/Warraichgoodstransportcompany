@@ -18,6 +18,7 @@
 * **FAQs:** [https://warraichgoods.eu.cc/faq/](https://warraichgoods.eu.cc/faq/)
 * **About Us & Contact:** [https://warraichgoods.eu.cc/about/](https://warraichgoods.eu.cc/about/)
 * **Bilty Verification:** [https://warraichgoods.eu.cc/verify/](https://warraichgoods.eu.cc/verify/)
+* **Motorway & Road Conditions:** [https://warraichgoods.eu.cc/motorway-road-conditions-pakistan/](https://warraichgoods.eu.cc/motorway-road-conditions-pakistan/)
 * **Driver & Trip Portal:** [https://zahdan-443.github.io/warraichgoods43/](https://zahdan-443.github.io/warraichgoods43/)
 
 ---

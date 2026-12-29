@@ -11,7 +11,13 @@ const firebaseConfig = {
   appId: env.VITE_FIREBASE_APP_ID,
 };
 
-const isFirebaseConfigured = Boolean(
+/**
+ * Config hook: public Firebase web config is injected at build time via the
+ * VITE_FIREBASE_* repository secrets (see .env.example / deploy workflow).
+ * No keys are committed. When absent, public Firestore reads (bilty
+ * verification, road conditions) degrade to their fallback UI.
+ */
+export const isFirebaseConfigured = Boolean(
   firebaseConfig.apiKey &&
   firebaseConfig.projectId &&
   firebaseConfig.appId
@@ -19,7 +25,7 @@ const isFirebaseConfigured = Boolean(
 
 let dbPromise: Promise<Firestore | null> | null = null;
 
-async function getFirestoreDb(): Promise<Firestore | null> {
+export async function getFirestoreDb(): Promise<Firestore | null> {
   if (!isFirebaseConfigured) return null;
   if (!dbPromise) {
     dbPromise = Promise.all([
