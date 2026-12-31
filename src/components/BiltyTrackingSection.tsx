@@ -216,10 +216,17 @@ export const BiltyTrackingSection: React.FC<BiltyTrackingSectionProps> = ({ cond
             </div>
 
             <div className="relative flex-1">
+              <label
+                htmlFor="bilty-number-input"
+                className={`mb-1.5 block text-sm font-bold text-slate-800 ${language === 'ur' ? 'font-urdu text-right' : 'font-sans text-left'}`}
+              >
+                {language === 'ur' ? 'بلٹی نمبر' : 'Bilty Number'}
+              </label>
               <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
                 <Search className="w-5 h-5" />
               </div>
               <input
+                id="bilty-number-input"
                 type="text"
                 value={inputBilty}
                 onChange={(e) => {

@@ -45,7 +45,7 @@ export const HomeTrustStrip: React.FC = () => {
                 {isUrdu ? `${FOUNDED_YEAR} سے خدمت میں` : `Trusted Since ${FOUNDED_YEAR}`}
               </p>
               <p className="text-xs text-slate-600 leading-snug">
-                {isUrdu ? 'سمندری، فیصل آباد سے ملک بھر میں' : 'Samundri, Faisalabad & Nationwide'}
+                {isUrdu ? 'سمندری، ڈجکوٹ، گوجرہ سے ملک بھر میں' : 'Samundri, Dijkot, Gojra & Nationwide'}
               </p>
             </div>
           </div>
@@ -338,8 +338,8 @@ export const HomePopularRoutesCompact: React.FC = () => {
             </h2>
             <p className="text-sm text-slate-600 mt-1">
               {isUrdu
-                ? 'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری۔'
-                : 'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, delivery across Pakistan.'}
+                ? 'سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری۔'
+                : 'Pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities, delivery across Pakistan.'}
             </p>
           </div>
           <Link

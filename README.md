@@ -38,7 +38,7 @@
 
 ## Truck Fleet (exact 9 vehicle options)
 
-Pickup from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, with delivery across Pakistan. Backhaul/return load from anywhere in Pakistan to Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Dedicated full vehicle only — no part load. No price before load details; the final rate is confirmed on WhatsApp after load details.
+Pickup from Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala, with delivery across Pakistan. Backhaul/return load from anywhere in Pakistan to Samundri, Dijkot, Gojra, Tandlianwala and nearby cities. Dedicated full vehicle only — no part load. No price before load details; the final rate is confirmed on WhatsApp after load details.
 
 | Vehicle | Size / Capacity |
 | :--- | :--- |

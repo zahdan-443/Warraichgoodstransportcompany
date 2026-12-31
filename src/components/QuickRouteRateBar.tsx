@@ -55,15 +55,15 @@ export const QuickRouteRateBar: React.FC = () => {
   const fontClass = isUrdu ? 'font-urdu' : 'font-sans';
   const navigate = useNavigate();
 
-  const [originId, setOriginId] = useState<string>('samundri');
-  const [destinationId, setDestinationId] = useState<string>('lahore');
-  const [vehicleId, setVehicleId] = useState<string>('mazda-16ft');
+  const [originId, setOriginId] = useState<string>('');
+  const [destinationId, setDestinationId] = useState<string>('');
+  const [vehicleId, setVehicleId] = useState<string>('');
   const [routeError, setRouteError] = useState<string>('');
   const [hasSubmitted, setHasSubmitted] = useState<boolean>(false);
 
   const originCity = QUICK_BAR_CITIES.find((c) => c.id === originId);
   const destCity = QUICK_BAR_CITIES.find((c) => c.id === destinationId);
-  const selectedTruck = FLEET_DATA.find((v) => v.id === vehicleId) || FLEET_DATA[0];
+  const selectedTruck = FLEET_DATA.find((v) => v.id === vehicleId);
 
   const originLabel = originCity
     ? isUrdu
@@ -75,8 +75,8 @@ export const QuickRouteRateBar: React.FC = () => {
       ? destCity.nameUrdu
       : destCity.nameEnglish
     : destinationId;
-  const truckLabel = isUrdu ? selectedTruck.nameUrdu : selectedTruck.nameEnglish;
-  const truckSize = isUrdu ? selectedTruck.sizeBadgeUr : selectedTruck.sizeBadgeEn;
+  const truckLabel = selectedTruck ? (isUrdu ? selectedTruck.nameUrdu : selectedTruck.nameEnglish) : (isUrdu ? 'گاڑی منتخب کریں' : 'Select vehicle');
+  const truckSize = selectedTruck ? (isUrdu ? selectedTruck.sizeBadgeUr : selectedTruck.sizeBadgeEn) : '';
 
   const matchedCorridor =
     CORRIDOR_SEO_PAGES.find(
@@ -106,6 +106,15 @@ export const QuickRouteRateBar: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!originId || !destinationId || !vehicleId) {
+      setHasSubmitted(false);
+      setRouteError(
+        isUrdu
+          ? 'روانگی، منزل اور گاڑی منتخب کریں۔'
+          : 'Please select From city, To city and vehicle.'
+      );
+      return;
+    }
     if (originId === destinationId) {
       setHasSubmitted(false);
       setRouteError(
@@ -173,6 +182,7 @@ export const QuickRouteRateBar: React.FC = () => {
                       : 'border-slate-300 focus:border-amber-500 focus:ring-amber-200'
                   }`}
                 >
+                  <option value="">{isUrdu ? 'شہر منتخب کریں' : 'Select City'}</option>
                   {QUICK_BAR_CITIES.map((city) => (
                     <option key={city.id} value={city.id}>
                       {isUrdu ? city.dropdownUrdu : city.dropdownEnglish}
@@ -199,6 +209,7 @@ export const QuickRouteRateBar: React.FC = () => {
                       : 'border-slate-300 focus:border-amber-500 focus:ring-amber-200'
                   }`}
                 >
+                  <option value="">{isUrdu ? 'شہر منتخب کریں' : 'Select City'}</option>
                   {QUICK_BAR_CITIES.map((city) => (
                     <option key={city.id} value={city.id}>
                       {isUrdu ? city.dropdownUrdu : city.dropdownEnglish}
@@ -224,6 +235,7 @@ export const QuickRouteRateBar: React.FC = () => {
                   }}
                   className={`min-h-[48px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200 ${fontClass}`}
                 >
+                  <option value="">{isUrdu ? 'گاڑی منتخب کریں' : 'Select Vehicle'}</option>
                   {FLEET_DATA.map((v) => (
                     <option key={v.id} value={v.id}>
                       {isUrdu

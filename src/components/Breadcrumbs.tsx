@@ -52,7 +52,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
             {item.to && !isLast ? (
               <Link
                 to={item.to}
-                className={`transition-colors hover:underline underline-offset-4 ${
+                className={`inline-flex min-h-[44px] items-center break-words transition-colors hover:underline underline-offset-4 ${
                   isDark ? 'hover:text-amber-400' : 'hover:text-blue-700'
                 }`}
               >

@@ -345,12 +345,42 @@ export function parseMetarFeed(
   return map;
 }
 
-/** "290430Z" -> "04:30 UTC" style label; empty string if unparsable. */
+/** "290430Z" (04:30 UTC) -> "09:30 PKT" label; empty if unparsable. */
 export function formatMetarObsTime(obsTimeCode: string): string {
   const m = obsTimeCode.match(/^\d{2}(\d{2})(\d{2})Z$/);
   if (!m) return '';
-  return `${m[1]}:${m[2]} UTC`;
+  const pktMinutes = (Number(m[1]) * 60 + Number(m[2]) + 5 * 60) % (24 * 60);
+  const hh = String(Math.floor(pktMinutes / 60)).padStart(2, '0');
+  const mm = String(pktMinutes % 60).padStart(2, '0');
+  return `${hh}:${mm} PKT`;
 }
+
+/**
+ * Age in minutes of a METAR observation code ("DDHHMMZ", UTC), resolved to
+ * its most recent occurrence at or before now. Null if unparsable.
+ */
+export function metarObsAgeMinutes(
+  obsTimeCode: string,
+  nowMs: number = Date.now()
+): number | null {
+  const m = obsTimeCode.match(/^(\d{2})(\d{2})(\d{2})Z$/);
+  if (!m) return null;
+  const day = Number(m[1]);
+  const hour = Number(m[2]);
+  const minute = Number(m[3]);
+  if (day < 1 || day > 31 || hour > 23 || minute > 59) return null;
+  const now = new Date(nowMs);
+  let candidate = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), day, hour, minute);
+  // Day belongs to previous month if it is still in the future.
+  if (candidate > nowMs + 15 * 60 * 1000) {
+    candidate = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, day, hour, minute);
+  }
+  if (!Number.isFinite(candidate)) return null;
+  return Math.max(0, Math.round((nowMs - candidate) / 60000));
+}
+
+/** METAR older than this must not be shown as a current "Visibility OK". */
+export const METAR_STALE_MINUTES = 90;
 
 // ---------------------------------------------------------------------------
 // 3. Geo News RSS alerts (news only, never official)

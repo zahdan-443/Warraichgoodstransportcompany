@@ -36,7 +36,7 @@ export const NotFoundPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
             <Link
               to="/"
-              className={`inline-flex items-center gap-2 bg-slate-900 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
+              className={`inline-flex items-center gap-2 bg-slate-900 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px] ${fontClass}`}
             >
               <Home className="w-4 h-4 text-amber-400 flex-shrink-0" />
               <span>{isUrdu ? 'مرکزی صفحہ' : 'Home Page'}</span>
@@ -44,7 +44,7 @@ export const NotFoundPage: React.FC = () => {
 
             <Link
               to="/fleet/"
-              className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
+              className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[44px] ${fontClass}`}
             >
               <Truck className="w-4 h-4 text-slate-700 flex-shrink-0" />
               <span>{isUrdu ? 'ہماری گاڑیاں' : 'Our Trucks'}</span>
@@ -52,7 +52,7 @@ export const NotFoundPage: React.FC = () => {
 
             <Link
               to="/booking/"
-              className={`inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
+              className={`inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px] ${fontClass}`}
             >
               <Calculator className="w-4 h-4 flex-shrink-0" />
               <span>{isUrdu ? 'کرایہ و بکنگ' : 'Rates & Booking'}</span>
@@ -60,15 +60,23 @@ export const NotFoundPage: React.FC = () => {
 
             <Link
               to="/service-areas/"
-              className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
+              className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[44px] ${fontClass}`}
             >
               <MapPin className="w-4 h-4 text-slate-700 flex-shrink-0" />
               <span>{isUrdu ? 'سروس کے علاقے' : 'Service Areas'}</span>
             </Link>
 
             <Link
+              to="/contact/"
+              className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[44px] ${fontClass}`}
+            >
+              <Phone className="w-4 h-4 text-slate-700 flex-shrink-0" />
+              <span>{isUrdu ? 'رابطہ' : 'Contact'}</span>
+            </Link>
+
+            <Link
               to="/verify/"
-              className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[42px] ${fontClass}`}
+              className={`inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold px-4 py-2.5 rounded-lg text-xs sm:text-sm border border-slate-300 transition-colors whitespace-nowrap shrink-0 min-h-[44px] ${fontClass}`}
             >
               <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />
               <span>{isUrdu ? 'بلٹی تصدیق' : 'Verify Bilty'}</span>
@@ -78,7 +86,7 @@ export const NotFoundPage: React.FC = () => {
           <div className={`pt-5 border-t border-slate-200 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 tabular-nums ${fontClass}`}>
             <span>{isUrdu ? COMPANY_INFO.addressUrdu : COMPANY_INFO.addressEnglish}</span>
             <a
-              href={`tel:${COMPANY_INFO.phone1.replace(/-/g, '')}`}
+              href={`tel:${COMPANY_INFO.phoneRaw1}`}
               className="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:underline"
             >
               <Phone className="w-3.5 h-3.5 flex-shrink-0" />

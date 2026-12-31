@@ -184,8 +184,8 @@ export const ServiceAreasPage: React.FC = () => {
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
                   {isUrdu
-                    ? `${COMPANY_INFO.addressUrdu} سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیوں کی لوڈنگ دستیاب ہے۔ ڈلیوری پورے پاکستان میں، اور پاکستان کے کسی بھی شہر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں کے لیے واپسی لوڈ دستیاب ہے۔`
-                    : `From ${COMPANY_INFO.addressEnglish} (${SAMUNDRI_GEO_CENTER.latitude}° N, ${SAMUNDRI_GEO_CENTER.longitude}° E), pickup is available from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, with delivery across Pakistan and backhaul/return load from anywhere in Pakistan to Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities.`}
+                    ? `${COMPANY_INFO.addressUrdu} سے سمندری، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے شہزور، مزدا، سیمپل اور بیڈفورڈ گاڑیوں کی لوڈنگ دستیاب ہے۔ ڈلیوری پورے پاکستان میں، اور پاکستان کے کسی بھی شہر سے سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ اور قریبی شہروں کے لیے واپسی لوڈ دستیاب ہے۔`
+                    : `From ${COMPANY_INFO.addressEnglish} (${SAMUNDRI_GEO_CENTER.latitude}° N, ${SAMUNDRI_GEO_CENTER.longitude}° E), pickup is available from Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala, with delivery across Pakistan and backhaul/return load from anywhere in Pakistan to Samundri, Dijkot, Gojra, Tandlianwala and nearby cities.`}
                 </p>
               </div>
               <span className="text-xs font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-md tabular-nums whitespace-nowrap self-start">

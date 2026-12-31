@@ -24,7 +24,9 @@ import {
   formatMetarObsTime,
   formatPktTime,
   isOfficialDataStale,
+  METAR_STALE_MINUTES,
   METAR_STATIONS,
+  metarObsAgeMinutes,
   NHMP_ADVISORY_URL,
   NHMP_HELPLINE,
   ROAD_PAGE_URL,
@@ -170,8 +172,8 @@ export const RoadConditionsPage: React.FC = () => {
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
               {isUrdu
-                ? 'لوڈ گاڑی روانہ کرنے سے پہلے سرکاری صورتحال، دھند کا خطرہ اور تازہ خبریں ایک ہی صفحے پر دیکھیں۔ سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، مرید والا، کھدر والا اور قریبی شہروں سے مکمل گاڑی (FTL) لوڈنگ کے لیے یہ صفحہ ڈسپیچ سے پہلے چیک کریں۔'
-                : 'Check official status, fog risk and fresh news on one page before dispatching a loaded truck. Built for dedicated full-truckload (FTL) dispatch from Samundri, Faisalabad, Gojra, Tandlianwala, مرید والا, کھدر والا and nearby cities.'}
+                ? 'لوڈ گاڑی روانہ کرنے سے پہلے سرکاری صورتحال، دھند کا خطرہ اور تازہ خبریں ایک ہی صفحے پر دیکھیں۔ سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ، مرید والا، کھدر والا اور قریبی شہروں سے مکمل گاڑی (FTL) لوڈنگ کے لیے یہ صفحہ ڈسپیچ سے پہلے چیک کریں۔'
+                : 'Check official status, fog risk and fresh news on one page before dispatching a loaded truck. Built for dedicated full-truckload (FTL) dispatch from Samundri, Dijkot, Gojra, Tandlianwala, Mureedwala, Khiderwala and nearby cities.'}
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-2.5">
@@ -443,7 +445,10 @@ export const RoadConditionsPage: React.FC = () => {
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {METAR_STATIONS.map((station) => {
                 const obs = metar.value[station.icao];
-                const severity = obs?.fogSeverity ?? null;
+                const obsAgeMinutes = obs ? metarObsAgeMinutes(obs.obsTimeCode) : null;
+                const isStale =
+                  obsAgeMinutes !== null && obsAgeMinutes > METAR_STALE_MINUTES;
+                const severity = isStale ? null : obs?.fogSeverity ?? null;
                 const badge =
                   severity === 'dense_fog_alert'
                     ? 'bg-red-100 text-red-800 border-red-300'
@@ -465,9 +470,13 @@ export const RoadConditionsPage: React.FC = () => {
                         ? isUrdu
                           ? 'حدِ نگاہ بہتر'
                           : 'Visibility OK'
-                        : isUrdu
-                          ? 'ڈیٹا نہیں'
-                          : 'No data';
+                        : isStale
+                          ? isUrdu
+                            ? 'پرانا ڈیٹا — 130 کنفرم کریں'
+                            : 'Stale data — confirm on 130'
+                          : isUrdu
+                            ? 'ڈیٹا نہیں'
+                            : 'No data';
                 const visLabel =
                   obs && obs.visibilityMeters !== null
                     ? obs.visibilityMeters >= 10000
@@ -517,8 +526,20 @@ export const RoadConditionsPage: React.FC = () => {
                             <dt>{isUrdu ? 'مشاہدہ وقت' : 'Observed'}</dt>
                             <dd className="font-bold text-slate-900 tabular-nums">
                               {obsTime}
+                              {obsAgeMinutes !== null
+                                ? isUrdu
+                                  ? ` (${obsAgeMinutes} منٹ پہلے)`
+                                  : ` (${obsAgeMinutes} min ago)`
+                                : ''}
                             </dd>
                           </div>
+                        )}
+                        {isStale && (
+                          <p role="alert" className="pt-1 font-bold text-amber-800">
+                            {isUrdu
+                              ? 'یہ مشاہدہ پرانا ہے؛ موجودہ حدِ نگاہ اس سے مختلف ہو سکتی ہے۔ روانگی سے پہلے NHMP 130 کنفرم کریں۔'
+                              : 'This observation is stale; current visibility may differ. Confirm with NHMP on 130 before dispatch.'}
+                          </p>
                         )}
                       </dl>
                     </div>
@@ -629,8 +650,8 @@ export const RoadConditionsPage: React.FC = () => {
               <ul className="mt-4 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed list-none">
                 <li>
                   {isUrdu
-                    ? 'M-3/M-4 بندش سمندری و فیصل آباد سے لاہور، ملتان اور کراچی جانے والے لوڈ کو N-5/GT روڈ یا انتظار پر مجبور کر سکتی ہے — ڈلیوری وقت پہلے سے زیادہ رکھیں۔'
-                    : 'An M-3/M-4 closure can push Samundri/Faisalabad loads for Lahore, Multan and Karachi onto N-5/GT Road or into a wait — allow extra delivery time.'}
+                    ? 'M-3/M-4 بندش سمندری سے لاہور، ملتان اور کراچی جانے والے لوڈ کو N-5/GT روڈ یا انتظار پر مجبور کر سکتی ہے — ڈلیوری وقت پہلے سے زیادہ رکھیں۔'
+                    : 'An M-3/M-4 closure can push Samundri-area loads for Lahore, Multan and Karachi onto N-5/GT Road or into a wait — allow extra delivery time.'}
                 </li>
                 <li>
                   {isUrdu

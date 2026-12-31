@@ -25,6 +25,7 @@ import {
   LazyPrivacyPolicyPage,
   LazyTermsPage,
   LazyRoadConditionsPage,
+  LazyContactPage,
   LazyNotFoundPage,
 } from './routes';
 import { CORRIDOR_SEO_PAGES } from './data/corridorsData';
@@ -40,6 +41,7 @@ export interface SsrPagesMap {
   '/privacy-policy'?: React.ComponentType;
   '/terms'?: React.ComponentType;
   '/motorway-road-conditions-pakistan'?: React.ComponentType;
+  '/contact'?: React.ComponentType;
   corridor?: React.ComponentType<{ corridorPath?: string }>;
 }
 
@@ -171,6 +173,7 @@ export default function App({ ssrPages }: AppProps) {
   const TermsComp = ssrPages?.['/terms'] ?? LazyTermsPage.Component;
   const RoadConditionsComp =
     ssrPages?.['/motorway-road-conditions-pakistan'] ?? LazyRoadConditionsPage.Component;
+  const ContactComp = ssrPages?.['/contact'] ?? LazyContactPage.Component;
   const NotFoundComp = LazyNotFoundPage.Component;
   const CorridorComp = ssrPages?.corridor ?? LazyCorridorSeoPage.Component;
 
@@ -203,6 +206,7 @@ export default function App({ ssrPages }: AppProps) {
                 <Route path="/verify" element={<VerifyComp />} />
                 <Route path="/privacy-policy" element={<PrivacyComp />} />
                 <Route path="/terms" element={<TermsComp />} />
+                <Route path="/contact" element={<ContactComp />} />
                 <Route
                   path="/motorway-road-conditions-pakistan"
                   element={<RoadConditionsComp />}

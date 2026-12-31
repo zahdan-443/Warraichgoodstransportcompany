@@ -42,6 +42,7 @@ const TikTokIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' })
 const FOOTER_COMPANY_LINKS = [
   { to: '/', en: 'Home', ur: 'مرکزی صفحہ' },
   { to: '/about/', en: 'About Us', ur: 'کاروباری تعارف' },
+  { to: '/contact/', en: 'Contact', ur: 'رابطہ' },
   { to: '/faq/', en: 'FAQs', ur: 'عام سوالات' },
   { to: '/verify/', en: 'Verify Bilty', ur: 'بلٹی تصدیق' },
   {
@@ -128,7 +129,7 @@ export const Footer: React.FC = () => {
                   href={GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-amber-300 transition-colors leading-relaxed"
+                  className="inline-flex min-h-[44px] items-center hover:text-amber-300 transition-colors leading-relaxed"
                 >
                   {isUrdu ? COMPANY_INFO.addressUrdu : COMPANY_INFO.addressEnglish}
                 </a>
@@ -139,7 +140,7 @@ export const Footer: React.FC = () => {
                 <a
                   href={`tel:${COMPANY_INFO.phoneRaw1}`}
                   dir="ltr"
-                  className="font-mono font-bold text-white hover:text-amber-300 transition-colors tabular-nums"
+                  className="inline-flex min-h-[44px] items-center font-mono font-bold text-white hover:text-amber-300 transition-colors tabular-nums"
                 >
                   {COMPANY_INFO.phone1}
                 </a>
@@ -148,7 +149,7 @@ export const Footer: React.FC = () => {
                   href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-1 text-emerald-300 hover:text-emerald-200 font-semibold transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5 flex-shrink-0" />
                   <span>WhatsApp</span>
@@ -159,7 +160,7 @@ export const Footer: React.FC = () => {
                 <Mail className="w-4 h-4 text-amber-400 flex-shrink-0" />
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="font-mono text-slate-200 hover:text-amber-300 transition-colors break-all"
+                  className="inline-flex min-h-[44px] items-center font-mono text-slate-200 hover:text-amber-300 transition-colors break-all"
                 >
                   {COMPANY_INFO.email}
                 </a>
@@ -188,7 +189,7 @@ export const Footer: React.FC = () => {
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="text-slate-300 hover:text-amber-300 transition-colors"
+                      className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-amber-300 transition-colors"
                     >
                       {isUrdu ? link.ur : link.en}
                     </Link>
@@ -207,7 +208,7 @@ export const Footer: React.FC = () => {
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="text-slate-300 hover:text-amber-300 transition-colors"
+                      className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-amber-300 transition-colors"
                     >
                       {isUrdu ? link.ur : link.en}
                     </Link>
@@ -226,7 +227,7 @@ export const Footer: React.FC = () => {
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="text-slate-300 hover:text-amber-300 transition-colors"
+                      className="inline-flex min-h-[44px] items-center text-slate-300 hover:text-amber-300 transition-colors"
                     >
                       {isUrdu ? link.ur : link.en}
                     </Link>
@@ -255,7 +256,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods Facebook Page"
             >
               <Facebook className="w-3.5 h-3.5 fill-current" />
@@ -266,7 +267,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-90 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-90 text-white px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods Instagram Profile"
             >
               <Instagram className="w-3.5 h-3.5" />
@@ -277,7 +278,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.threadsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods Threads Profile"
             >
               <AtSign className="w-3.5 h-3.5 text-white" />
@@ -288,7 +289,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods YouTube Channel"
             >
               <Youtube className="w-3.5 h-3.5 fill-current text-red-500" />
@@ -299,7 +300,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.xUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-black hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-black hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods X Profile"
             >
               <Twitter className="w-3.5 h-3.5 fill-current" />
@@ -310,7 +311,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-[#0A66C2] hover:bg-[#0958a8] text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-[#0A66C2] hover:bg-[#0958a8] text-white px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods LinkedIn Company Page"
             >
               <Linkedin className="w-3.5 h-3.5 fill-current" />
@@ -321,7 +322,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.tiktokUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Warraich Goods TikTok Profile"
             >
               <TikTokIcon className="w-3.5 h-3.5 flex-shrink-0" />
@@ -332,7 +333,7 @@ export const Footer: React.FC = () => {
               href={GOOGLE_MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs ${
+              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs ${
                 isUrdu ? 'font-urdu' : 'font-sans'
               }`}
               aria-label="Warraich Goods Google Maps Location"
@@ -345,7 +346,7 @@ export const Footer: React.FC = () => {
               href={GOOGLE_REVIEW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-400/50 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs ${
+              className={`inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-400/50 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs ${
                 isUrdu ? 'font-urdu' : 'font-sans'
               }`}
               aria-label="Review Warraich Goods Transport Company on Google"
@@ -358,7 +359,7 @@ export const Footer: React.FC = () => {
               href={COMPANY_INFO.trustpilotUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 hover:border-emerald-400/50 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 hover:border-emerald-400/50 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-bold transition shadow-xs"
               aria-label="Review Warraich Goods Transport Company on Trustpilot"
             >
               <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400 flex-shrink-0" />
@@ -382,14 +383,14 @@ export const Footer: React.FC = () => {
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-[11px]">
               <Link
                 to="/privacy-policy/"
-                className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
+                className="inline-flex min-h-[44px] items-center text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
               >
                 {isUrdu ? 'پرائیویسی پالیسی' : 'Privacy Policy'}
               </Link>
               <span className="text-slate-600" aria-hidden="true">·</span>
               <Link
                 to="/terms/"
-                className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
+                className="inline-flex min-h-[44px] items-center text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors"
               >
                 {isUrdu ? 'شرائط و ضوابط' : 'Terms & Conditions'}
               </Link>
@@ -397,7 +398,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={openCookieSettingsModal}
-                className="text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] items-center text-slate-200 hover:text-amber-300 underline-offset-4 hover:underline transition-colors cursor-pointer"
               >
                 {isUrdu ? 'کوکی سیٹنگز' : 'Cookie Preferences'}
               </button>
@@ -405,7 +406,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-1 text-slate-200 hover:text-amber-300 transition-colors cursor-pointer"
                 aria-label="Copy website link"
                 title={shareTitle}
               >
@@ -427,7 +428,7 @@ export const Footer: React.FC = () => {
           <button
             type="button"
             onClick={scrollToTop}
-            className="btn-animated inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white px-3.5 py-2 rounded-lg border border-slate-700 cursor-pointer min-h-[38px] whitespace-nowrap shrink-0"
+            className="btn-animated inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white px-3.5 py-2 rounded-lg border border-slate-700 cursor-pointer min-h-[44px] whitespace-nowrap shrink-0"
             aria-label="Back to top of page"
           >
             <span>{isUrdu ? 'اوپر جائیں' : 'Back to Top'}</span>
