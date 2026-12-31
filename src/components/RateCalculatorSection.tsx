@@ -175,11 +175,16 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   }, []);
 
   // Preselection is ID-based, so switching language never blanks a select.
+  // Faisalabad is not a normal pickup city (delivery/backhaul only), so a
+  // ?from=faisalabad preselection is honoured only for backhaul/return load.
   useEffect(() => {
-    if (isValidCityId(selectedOriginId)) {
+    if (
+      isValidCityId(selectedOriginId) &&
+      (selectedOriginId !== 'faisalabad' || selectedBackhaul)
+    ) {
       setFormData((p) => ({ ...p, originCityId: selectedOriginId }));
     }
-  }, [selectedOriginId]);
+  }, [selectedOriginId, selectedBackhaul]);
 
   useEffect(() => {
     if (isValidCityId(selectedDestinationId)) {
@@ -238,6 +243,15 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
         prev.destinationCityId !== OTHER_CITY_ID
       ) {
         next.destinationCityId = 'samundri';
+      }
+      // Unticking backhaul: Faisalabad is not a normal pickup city, so
+      // clear it as origin instead of leaving a hidden invalid selection.
+      if (
+        name === 'isBackhaul' &&
+        !(target as HTMLInputElement).checked &&
+        prev.originCityId === 'faisalabad'
+      ) {
+        next.originCityId = '';
       }
       return next;
     });
@@ -461,6 +475,13 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
     generateWhatsAppMessage()
   )}`;
 
+  // From list: Faisalabad is delivery/backhaul only, not a normal pickup
+  // city — exclude it unless backhaul/return load is ticked (backhaul
+  // pickup is from anywhere in Pakistan). To list keeps Faisalabad.
+  const originCities = formData.isBackhaul
+    ? PAKISTAN_CITIES
+    : PAKISTAN_CITIES.filter((city) => city.id !== 'faisalabad');
+
   const quickRoutes = [
     { originId: 'samundri', destinationId: 'lahore', label: isUrdu ? 'سمندری ← لاہور' : 'Samundri → Lahore' },
     { originId: 'samundri', destinationId: 'karachi', label: isUrdu ? 'سمندری ← کراچی' : 'Samundri → Karachi' },
@@ -513,6 +534,11 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
         errors.otherDestinationCity = isUrdu
           ? 'منزل کے شہر کا نام درج کریں۔'
           : 'Please enter the destination city name.';
+      }
+      if (!formData.isBackhaul && formData.originCityId === 'faisalabad') {
+        errors.route = isUrdu
+          ? 'فیصل آباد سے لوڈنگ دستیاب نہیں؛ واپسی لوڈ کے لیے Backhaul منتخب کریں۔'
+          : 'Pickup from Faisalabad is not available; tick Backhaul / Return Load for return cargo.';
       }
       if (
         formData.isBackhaul &&
@@ -926,7 +952,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                           }`}
                         >
                           <option value="">{isUrdu ? 'روانگی کا شہر منتخب کریں' : 'Select From City'}</option>
-                          {PAKISTAN_CITIES.map((city) => (
+                          {originCities.map((city) => (
                             <option key={city.id} value={city.id}>
                               {isUrdu ? city.urdu : city.en}
                             </option>
