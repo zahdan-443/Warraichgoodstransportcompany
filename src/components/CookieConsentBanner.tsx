@@ -43,7 +43,7 @@ export const CookieConsentBanner: React.FC = () => {
       role="dialog"
       aria-label={isUrdu ? 'کوکیز کی رضامندی اور پرائیویسی' : 'Cookie Consent & Privacy Preferences'}
       dir={isUrdu ? 'rtl' : 'ltr'}
-      className="fixed bottom-[76px] left-3 right-3 sm:left-5 sm:right-auto lg:bottom-6 lg:left-6 z-40 sm:max-w-md mb-[env(safe-area-inset-bottom)] lg:mb-0"
+      className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] left-3 right-3 sm:left-5 sm:right-auto lg:bottom-6 lg:left-6 z-40 sm:max-w-md mb-[env(safe-area-inset-bottom)] lg:mb-0"
     >
       <div className="bg-slate-950 text-slate-100 border border-slate-700 rounded-xl shadow-2xl p-3 sm:p-3.5">
         <div className="flex items-start justify-between gap-3">
@@ -89,7 +89,7 @@ export const CookieConsentBanner: React.FC = () => {
             type="button"
             onClick={() => handleDecision('denied')}
             aria-label={isUrdu ? 'بند کریں' : 'Dismiss cookie notice'}
-            className="p-1 text-slate-300 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer flex-shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-300 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer flex-shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -99,7 +99,7 @@ export const CookieConsentBanner: React.FC = () => {
           <button
             type="button"
             onClick={() => handleDecision('denied')}
-            className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[36px] ${
+            className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] ${
               isUrdu ? 'font-urdu' : ''
             }`}
           >
@@ -108,7 +108,7 @@ export const CookieConsentBanner: React.FC = () => {
           <button
             type="button"
             onClick={() => handleDecision('granted')}
-            className={`inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[36px] ${
+            className={`inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] ${
               isUrdu ? 'font-urdu' : ''
             }`}
           >

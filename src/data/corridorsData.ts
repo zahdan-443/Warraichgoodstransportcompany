@@ -89,9 +89,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     h1En: 'Goods Transport in Samundri & Faisalabad',
     h1Ur: 'سمندری اور فیصل آباد میں بااعتماد گڈز ٹرانسپورٹ',
     heroSummaryEn:
-      'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated Shahzor, Mazda, Sample, and Bedford trucks with pickup from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, and delivery across Pakistan.',
+      'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300, Warraich Goods Transport Company dispatches dedicated Shahzor, Mazda, Sample, and Bedford trucks with pickup from Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala, and delivery across Pakistan.',
     heroSummaryUr:
-      'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ فل ٹرک لوڈ سروس دستیاب ہے۔',
+      'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے شہزور، مزدا، سیمپل اور بیڈفورڈ فل ٹرک لوڈ سروس دستیاب ہے۔',
     originId: 'samundri',
     destinationId: 'faisalabad',
     highwayEn: 'Faisalabad-Samundri Road, Rajana-Gojra Road, M-3 & M-4 Interchange',
@@ -104,18 +104,18 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     imageAltEn: 'Textile and industrial cargo loading in Samundri and Faisalabad by Warraich Goods',
     imageAltUr: 'سمندری اور فیصل آباد میں ٹیکسٹائل اور صنعتی کارگو لوڈنگ',
     shortLinkLabelEn: 'Samundri & Faisalabad',
-    shortLinkLabelUr: 'سمندری و فیصل آباد',
+    shortLinkLabelUr: 'سمندری و قریبی شہر',
     highlightsTitleEn: 'Samundri Head-Office Dispatch Standards',
     highlightsTitleUr: 'سمندری ہیڈ آفس ڈسپیچ کی نمایاں خصوصیات',
     highlightsEn: [
       'Walk-in dispatch desk at Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 — direct vehicle inspection before departure',
-      'Truck positioning for pickup from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا',
+      'Truck positioning for pickup from Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala',
       'Direct factory loading in Khurrianwala, M-3 Industrial City, Sargodha Road, Small Industrial Estate & Ghalla Mandi',
       'Active FBR taxpayer (NTN 7779394-1) with numbered bilties, computer scale slips & zero parcel mixing',
     ],
     highlightsUr: [
       'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں باقاعدہ دفتر — روانگی سے قبل گاڑی کا خود معائنہ',
-      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ',
+      'سمندری، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ',
       'کھرڑیانوالہ، M-3 انڈسٹریل سٹی، سرگودھا روڈ، اسمال انڈسٹریل اسٹیٹ اور غلہ منڈی سے براہِ راست لوڈنگ',
       'ایف بی آر رجسٹرڈ کیریئر (NTN 7779394-1) مع تحریری بلٹی، کانٹا پرچی اور پارسل مکسنگ سے پاک سروس',
     ],
@@ -142,7 +142,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     checkpointsEn: [
       'Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300',
       'Dijkot, Khiderwala & Tandlianwala Road Belt',
-      'Mureed Wala, Rajana & Mamun Kanjan (Mamun Kanjan)',
+      'Mureedwala, Rajana & Mamun Kanjan (Mamun Kanjan)',
       'Kanjwani, Samundri Ghalla Mandi & Gojra Agri Hub',
       'Khurrianwala & M-3 Industrial City (FIEDMC)',
       'Sargodha Road, Small Industrial Estate & Makkuana Bypass',
@@ -156,9 +156,9 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
       'سرگودھا روڈ، اسمال انڈسٹریل اسٹیٹ اور مکوانہ بائی پاس',
     ],
     twoWayNoteEn:
-      'Direct pickups across Samundri, Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani & Faisalabad plus nationwide dispatch and return backhauls into 466 Chowk.',
+      'Direct pickups across Samundri, Dijkot, Mureedwala, Khiderwala, Rajana, Mamun Kanjan & Kanjwani plus nationwide dispatch and return backhauls into 466 Chowk.',
     twoWayNoteUr:
-      'سمندری، ڈجکوٹ، مرید والا، کھدر والا، رجانہ، ماموں کانجن، کنجوانی اور فیصل آباد سے براہِ راست لوڈنگ کے ساتھ ملک بھر میں روانگی اور 466 چوک سمندری واپسی لوڈ کی مکمل سہولت۔',
+      'سمندری، ڈجکوٹ، مرید والا، کھدر والا، رجانہ، ماموں کانجن اور کنجوانی سے براہِ راست لوڈنگ کے ساتھ ملک بھر میں روانگی اور 466 چوک سمندری واپسی لوڈ کی مکمل سہولت۔',
     specLabelEn:
       'Physical office hours: Mon–Sun 9:00 AM – 6:00 PM · WhatsApp dispatch inquiries accepted 24/7 on 0300-5370443.',
     specLabelUr:
@@ -171,11 +171,11 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingUr: '01. سمندری 466 چوک دفتر اور لوڈنگ شہروں کا ڈسپیچ نظام',
         bodyEn: [
           'Since 2008, traders, textile factories, grain brokers, and families in Samundri and Faisalabad have relied on Warraich Goods Transport Company for straightforward, punctual truck booking. Unlike remote brokers who forward calls without seeing the vehicle, our team operates physically from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 — allowing us to inspect tires, tie-downs, and tarpaulins face-to-face before departure.',
-          'Pickup is available from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, with delivery across Pakistan and dedicated full vehicles only—no mixed parcels.',
+          'Pickup is available from Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala, with delivery across Pakistan and dedicated full vehicles only—no mixed parcels.',
         ],
         bodyUr: [
           '2008 سے سمندری اور فیصل آباد کے تاجر، ٹیکسٹائل ملز، غلہ منڈی کے آڑھتی اور گھریلو صارفین وڑائچ گڈز ٹرانسپورٹ کمپنی پر اعتماد کرتے ہیں۔ ہم اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں اپنے دفتر سے گاڑیاں خود چیک کر کے روانہ کرتے ہیں۔',
-          'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے مکمل مخصوص گاڑیاں دستیاب ہیں۔',
+          'سمندری، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے مکمل مخصوص گاڑیاں دستیاب ہیں۔',
         ],
       },
       {
@@ -183,7 +183,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingUr: '02. ٹیکسٹائل ملز، انڈسٹریل اسٹیٹس اور قریبی غلہ منڈیوں کی کوریج',
         bodyEn: [
           'Faisalabad’s export and domestic mills operate on strict gate-pass cut-offs. We deploy clean Mazda 6-Wheelers and Extended Sample bodies across Khurrianwala Industrial Zone, M-3 Industrial City (FIEDMC), Chak Jhumra, Sargodha Road, Jhang Road, Abdullahpur, and Makkuana Bypass.',
-          'Across Samundri, Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Tandlianwala mandis, commodity traders and growers load wheat, maize, rice, cotton bales, fertilizer, and poultry feed onto tarpaulin-sealed trucks verified immediately on authorized computer weighbridges.',
+          'Across Samundri, Dijkot, Mureedwala, Khiderwala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Tandlianwala mandis, commodity traders and growers load wheat, maize, rice, cotton bales, fertilizer, and poultry feed onto tarpaulin-sealed trucks verified immediately on authorized computer weighbridges.',
         ],
         bodyUr: [
           'فیصل آباد کی ٹیکسٹائل انڈسٹری میں گیٹ پاس اور ٹائم کی پابندی نہایت اہم ہے۔ ہم کھرڑیانوالہ، M-3 انڈسٹریل سٹی، چک جھمرہ، سرگودھا روڈ، جھنگ روڈ اور مکوانہ بائی پاس سے بروقت لوڈنگ دیتے ہیں۔',
@@ -213,20 +213,20 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
           'ہمارا دفتر اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 ضلع فیصل آباد میں واقع ہے۔ دفتری اوقات پیر تا اتوار صبح 9:00 تا شام 6:00 بجے ہیں اور 0300-5370443 پر واٹس ایپ انکوائری 24/7 دستیاب ہے۔',
       },
       {
-        questionEn: 'Do you pick up cargo and home shifting from Dijkot, Mureed Wala, Khiderwala, Rajana, Mamun Kanjan, and Kanjwani?',
+        questionEn: 'Do you pick up cargo and home shifting from Dijkot, Mureedwala, Khiderwala, Rajana, Mamun Kanjan, and Kanjwani?',
         questionUr: 'کیا آپ ڈجکوٹ، مرید والا، کھدر والا، رجانہ، ماموں کانجن اور کنجوانی سے بھی ٹرک پک اپ دیتے ہیں؟',
         answerEn:
-          'Yes. Pickup is available from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا. We dispatch dedicated Shahzor, Mazda, Sample, and Bedford trucks for grain loads, factory cargo, and house shifting, with delivery across Pakistan.',
+          'Yes. Pickup is available from Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala. We dispatch dedicated Shahzor, Mazda, Sample, and Bedford trucks for grain loads, factory cargo, and house shifting, with delivery across Pakistan.',
         answerUr:
-          'جی ہاں، سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے زرعی اجناس، تجارتی کارگو اور گھریلو شفٹنگ کے لیے براہِ راست مکمل گاڑی فراہم کی جاتی ہے، اور ڈلیوری پورے پاکستان میں ہوتی ہے۔',
+          'جی ہاں، سمندری، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے زرعی اجناس، تجارتی کارگو اور گھریلو شفٹنگ کے لیے براہِ راست مکمل گاڑی فراہم کی جاتی ہے، اور ڈلیوری پورے پاکستان میں ہوتی ہے۔',
       },
       {
         questionEn: 'How quickly can a truck reach a Faisalabad factory or Samundri mandi?',
         questionUr: 'فیصل آباد فیکٹری یا سمندری کے قریبی علاقوں میں گاڑی کتنی دیر میں پہنچتی ہے؟',
         answerEn:
-          'For Samundri, Dijkot, Khiderwala, Mureed Wala, Rajana, Mamun Kanjan, Kanjwani, Gojra, and Faisalabad industrial zones, Shahzor pickups and Mazda trucks are typically positioned within 1 to 3 hours depending on schedule.',
+          'For Samundri, Dijkot, Khiderwala, Mureedwala, Rajana, Mamun Kanjan, Kanjwani, and Gojra industrial zones, Shahzor pickups and Mazda trucks are typically positioned within 1 to 3 hours depending on schedule.',
         answerUr:
-          'سمندری، ڈجکوٹ، کھدر والا، مرید والا، رجانہ، ماموں کانجن، کنجوانی، گوجرہ اور فیصل آباد کے صنعتی علاقوں میں شہزور اور مزدا گاڑیاں عموماً 1 سے 3 گھنٹوں میں لوڈنگ کے لیے پہنچ جاتی ہیں۔',
+          'سمندری، ڈجکوٹ، کھدر والا، مرید والا، رجانہ، ماموں کانجن، کنجوانی، اور گوجرہ کے صنعتی علاقوں میں شہزور اور مزدا گاڑیاں عموماً 1 سے 3 گھنٹوں میں لوڈنگ کے لیے پہنچ جاتی ہیں۔',
       },
       {
         questionEn: 'Do you provide FBR NTN invoices and weighbridge slips?',
@@ -319,7 +319,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     checkpointsTitleEn: 'Primary Backhaul & Outbound Network Hubs',
     checkpointsTitleUr: 'مرکزی بیک ہال اور آؤٹ باؤنڈ ٹرانسپورٹ حبز',
     checkpointsEn: [
-      'Central Punjab Hub: Samundri, Faisalabad, Gojra & Toba Tek Singh',
+      'Central Punjab Hub: Samundri, Dijkot, Gojra & Toba Tek Singh',
       'Upper Punjab & Capital: Lahore, Gujranwala, Sialkot, Rawalpindi & Islamabad',
       'South Punjab Belt: Multan, Sahiwal, Okara, Bahawalpur & Rahim Yar Khan',
       'Port & Sindh Corridor: Karachi KPT, Port Qasim, Hyderabad & Sukkur',
@@ -362,7 +362,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
         headingUr: '02. سمندری اور فیصل آباد واپسی لوڈ (بیک ہال) کی معاشی بچت',
         bodyEn: [
           'Because our fleet delivers grain, cotton, yarn, and finished textiles daily into Karachi, Lahore, Multan, Rawalpindi, Islamabad, and Peshawar, those same vetted trucks need return loads heading back toward Central Punjab.',
-          'Importers, factory owners, and families bringing goods back into Samundri, Faisalabad, Gojra, or Toba Tek Singh lock in competitive backhaul pricing without sacrificing truck upkeep or FBR tax paperwork.',
+          'Importers, factory owners, and families bringing goods back into Samundri, Dijkot, Gojra, or Toba Tek Singh lock in competitive backhaul pricing without sacrificing truck upkeep or FBR tax paperwork.',
         ],
         bodyUr: [
           'ہماری گاڑیاں روزانہ سمندری اور فیصل آباد سے لاہور، کراچی، ملتان، اسلام آباد، راولپنڈی اور پشاور مال لے کر جاتی ہیں۔ ان لوڈنگ کے بعد وہی گاڑیاں واپسی کے لیے دستیاب ہوتی ہیں۔',
@@ -1465,7 +1465,7 @@ export const CORRIDOR_SEO_PAGES: CorridorSeoEntry[] = [
     h1En: 'Goods Transport & Home Shifting in Gojra',
     h1Ur: 'گوجرہ میں بااعتماد گڈز ٹرانسپورٹ اور گھریلو شفٹنگ',
     heroSummaryEn:
-      'Located just 25–30 km from our 466 Chowk, Samundri head office, Warraich Goods Transport Company provides fast Shahzor, Mazda, Sample, and Bedford truck positioning across Gojra Ghalla Mandi, M-4 Interchange, and residential colonies for nationwide FTL freight and home shifting.',
+      'Located just 28 km from our 466 Chowk, Samundri head office, Warraich Goods Transport Company provides fast Shahzor, Mazda, Sample, and Bedford truck positioning across Gojra Ghalla Mandi, M-4 Interchange, and residential colonies for nationwide FTL freight and home shifting.',
     heroSummaryUr:
       'سمندری 466 چوک ہیڈ آفس سے محض 25 تا 30 کلومیٹر کی مسافت پر وڑائچ گڈز ٹرانسپورٹ کمپنی گوجرہ غلہ منڈی، شوگر ملز، M-4 انٹرچینج اور رہائشی کالونیوں سے پورے پاکستان کے لیے مکمل گاڑی (FTL) اور گھریلو شفٹنگ کی تیز رفتار سروس فراہم کرتی ہے۔',
     originId: 'gojra',

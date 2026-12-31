@@ -197,7 +197,7 @@ export const CORRIDOR_DEEP_GUIDES: Record<string, CorridorDeepGuide> = {
       'ترپال بندھوانے سے قبل منڈی کانٹے سے کمپیوٹرائزڈ وزن کی پرچی لازمی حاصل کریں۔',
     ],
     rateFactorsEn:
-      'With Samundri HQ only 38 km away, Gojra dispatches carry minimal empty repositioning cost; rates depend mainly on final city distance, tonnages (16 ft Mazda vs. 18-Ton Sample), and mandi loading wait times.',
+      'With Samundri HQ only 28 km away, Gojra dispatches carry minimal empty repositioning cost; rates depend mainly on final city distance, tonnages (16 ft Mazda vs. 18-Ton Sample), and mandi loading wait times.',
     rateFactorsUr:
       'سمندری ہیڈ آفس صرف 38 کلومیٹر کے فاصلے پر ہونے سے گوجرہ کے لیے خالی گاڑی آنے کا خرچ کم ہوتا ہے؛ کرایہ منزل کے فاصلے اور وزن پر طے ہوتا ہے۔',
   },

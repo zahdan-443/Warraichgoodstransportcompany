@@ -21,18 +21,18 @@ export const HomeSeoAuthoritySection: React.FC = () => {
           <p className="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.14em] uppercase text-[#a16207]">
             <span className="h-px w-8 bg-[#d9a441]"></span>
             {isUrdu
-              ? 'سمندری و فیصل آباد ڈسپیچ · NTN 7779394-1 · 2008 سے خدمت میں'
-              : 'Samundri & Faisalabad Dispatch · NTN 7779394-1 · Serving Since 2008'}
+              ? 'سمندری ڈسپیچ · NTN 7779394-1 · 2008 سے خدمت میں'
+              : 'Samundri Dispatch · NTN 7779394-1 · Serving Since 2008'}
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight text-balance">
             {isUrdu
-              ? 'سمندری، فیصل آباد اور پورے پاکستان میں مکمل گاڑی (FTL) مال برداری کا نظام'
+              ? 'سمندری اور پورے پاکستان میں مکمل گاڑی (FTL) مال برداری کا نظام'
               : 'Dedicated Full Truckload Freight & Home Shifting Across Pakistan'}
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             {isUrdu
-              ? 'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے براہِ راست کمرشل گاڑیاں اور گھریلو شفٹنگ کی سہولت فراہم کی جاتی ہے۔'
-              : 'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 (31.0638° N, 72.9522° E), Warraich Goods Transport Company dispatches dedicated single-party trucks with pickup from Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا, and delivery across Pakistan.'}
+              ? 'اوکاڑہ - فیصل آباد روڈ، نزد 466 چوک، اشرف آباد، سمندری 37300 میں واقع ہمارے مرکزی دفتر سے سمندری، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا سے لوڈنگ اور پورے پاکستان میں ڈلیوری کے لیے براہِ راست کمرشل گاڑیاں اور گھریلو شفٹنگ کی سہولت فراہم کی جاتی ہے۔'
+              : 'Operating directly from Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 (31.0638° N, 72.9522° E), Warraich Goods Transport Company dispatches dedicated single-party trucks with pickup from Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala, and delivery across Pakistan.'}
           </p>
         </div>
 
@@ -45,13 +45,13 @@ export const HomeSeoAuthoritySection: React.FC = () => {
           >
             <h3 className="text-lg sm:text-xl font-bold text-slate-950">
               {isUrdu
-                ? '01. سمندری و فیصل آباد سے براہِ راست ٹرک بکنگ'
-                : '01. Direct Head-Office Dispatch from Samundri & Faisalabad'}
+                ? '01. سمندری اور قریبی لوڈنگ شہروں سے براہِ راست ٹرک بکنگ'
+                : '01. Direct Head-Office Dispatch from Samundri & Nearby Pickup Cities'}
             </h3>
             <p className="text-sm text-slate-700 leading-relaxed">
               {isUrdu
                 ? 'فیکٹریوں، ٹیکسٹائل ملز، غلہ منڈی کے آڑھتیوں اور گھریلو صارفین کے لیے ہم صرف مکمل گاڑی (Full Truckload) فراہم کرتے ہیں۔ کسی بھی روٹ پر روانگی سے پہلے پروپرائٹر زاہدان نصر وڑائچ کی نگرانی میں گاڑی، ٹائرز اور ڈبل واٹر پروف ترپال کا معائنہ کیا جاتا ہے تاکہ آپ کا مال بارش، دھوپ اور گرد و غبار سے محفوظ رہے۔'
-                : 'Whether you are moving factory raw materials from Faisalabad textile corridors, agricultural produce from Samundri and Tandlianwala grain mandis, or household furniture to another province, every Shahzor, JAC, Mazda (12–20 ft), Sample truck, and Bedford truck is reserved exclusively for one customer with zero parcel mixing.'}
+                : 'Whether you are moving factory raw materials to Faisalabad textile corridors, agricultural produce from Samundri and Tandlianwala grain mandis, or household furniture to another province, every Shahzor, JAC, Mazda (12–20 ft), Sample truck, and Bedford truck is reserved exclusively for one customer with zero parcel mixing.'}
             </p>
             <p className="text-sm text-slate-700 leading-relaxed">
               {isUrdu
@@ -77,8 +77,8 @@ export const HomeSeoAuthoritySection: React.FC = () => {
             </p>
             <p className="text-sm text-slate-700 leading-relaxed">
               {isUrdu
-                ? 'ہم نہ صرف سمندری اور فیصل آباد سے لاہور، کراچی، اسلام آباد، راولپنڈی، ملتان، پشاور اور کوئٹہ کے لیے گاڑیاں بھجواتے ہیں بلکہ ان بڑے شہروں سے سمندری واپسی لوڈ (بیک ہال) کے لیے بھی مناسب کرایہ پر ٹرک مہیا کرتے ہیں۔'
-                : 'Alongside outbound shipments from Samundri and Faisalabad, we arrange cost-effective return backhaul trucks from Karachi Port, Lahore, Islamabad, Rawalpindi, Multan, and Peshawar straight back to Samundri, Gojra, Jaranwala, and Toba Tek Singh.'}
+                ? 'ہم نہ صرف سمندری اور قریبی لوڈنگ شہروں سے لاہور، کراچی، اسلام آباد، راولپنڈی، ملتان، پشاور اور کوئٹہ کے لیے گاڑیاں بھجواتے ہیں بلکہ ان بڑے شہروں سے سمندری واپسی لوڈ (بیک ہال) کے لیے بھی مناسب کرایہ پر ٹرک مہیا کرتے ہیں۔'
+                : 'Alongside outbound shipments from Samundri and nearby pickup cities, we arrange cost-effective return backhaul trucks from Karachi Port, Lahore, Islamabad, Rawalpindi, Multan, and Peshawar straight back to Samundri, Gojra, Jaranwala, and Toba Tek Singh.'}
             </p>
           </article>
         </div>

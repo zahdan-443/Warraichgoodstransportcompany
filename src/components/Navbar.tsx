@@ -130,6 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         { label: 'بکنگ', to: '/booking/' },
         { label: 'سوالات', to: '/faq/' },
         { label: 'تعارف', to: '/about/' },
+        { label: 'رابطہ', to: '/contact/' },
       ]
     : [
         { label: 'Home', to: '/' },
@@ -139,6 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         { label: 'Booking', to: '/booking/' },
         { label: 'FAQ', to: '/faq/' },
         { label: 'About', to: '/about/' },
+        { label: 'Contact', to: '/contact/' },
       ];
 
   const mobileNavLinks = isUrdu
@@ -322,7 +324,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="lang-toggle-btn-desktop"
               onClick={toggleLanguage}
-              className="hidden sm:inline-flex items-center gap-1 bg-white hover:bg-amber-50 text-slate-800 px-2.5 py-2 rounded-xl transition-all border border-slate-200 hover:border-amber-200 text-xs font-bold cursor-pointer shadow-xs active:scale-95 whitespace-nowrap shrink-0 min-h-[36px]"
+              className="inline-flex items-center gap-1 bg-white hover:bg-amber-50 text-slate-800 px-2.5 py-2 rounded-xl transition-all border border-slate-200 hover:border-amber-200 text-xs font-bold cursor-pointer shadow-xs active:scale-95 whitespace-nowrap shrink-0 min-h-[44px]"
               aria-label={`Switch language to ${isUrdu ? 'English' : 'Urdu'}`}
               title={isUrdu ? 'Switch to English' : 'اردو میں دیکھیں'}
             >
@@ -363,7 +365,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="mobile-menu-toggle-btn"
               onClick={handleToggle}
-              className="inline-flex lg:hidden items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#d9a441] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
+              className="inline-flex lg:hidden items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-gradient-to-br from-[#d9a441] to-amber-500 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold shadow-sm transition-all active:scale-95 cursor-pointer"
               aria-label="Toggle Navigation Menu"
               aria-expanded={isMenuVisible}
               title={isMenuVisible ? 'Close Menu' : 'Open Menu'}
@@ -390,7 +392,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div
             className={`${
               MOTION_CONFIG.navbarScrollAndUnderline ? 'mobile-drawer-enter ' : ''
-            }absolute top-full left-0 right-0 z-40 lg:hidden bg-white border-b border-slate-200 shadow-xl px-4 pt-4 pb-6 max-h-[calc(100vh-64px)] overflow-y-auto`}
+            }absolute top-full left-0 right-0 z-40 lg:hidden bg-white border-b border-slate-200 shadow-xl px-4 pt-4 pb-24 max-h-[calc(100dvh-140px)] overflow-y-auto overscroll-contain`}
           >
             {/* Language Toggle inside Mobile Drawer */}
             <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
@@ -489,7 +491,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={COMPANY_INFO.webAppUrl}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                className="w-full min-h-[42px] flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold py-2 rounded-lg text-center text-xs transition"
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-semibold py-2 rounded-lg text-center text-xs transition"
                 aria-label="Open Driver Web App Portal"
               >
                 <span>{isUrdu ? 'ڈرائیور ویب پورٹل' : 'Driver Web Portal'}</span>

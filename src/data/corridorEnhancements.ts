@@ -35,9 +35,9 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     directionLabelEn: 'Local HQ Belt & Two-Way',
     directionLabelUr: 'مرکزی دفتر بیلٹ و دو طرفہ',
     directionIntentEn:
-      'Direct dispatch from our 466 Chowk Samundri yard into District Faisalabad mills and our named pickup cities (Samundri, Faisalabad, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, مرید والا, Kanjwani and کھدر والا), plus return pickups into Samundri.',
+      'Direct dispatch from our 466 Chowk Samundri yard into District Faisalabad mills and our named pickup cities (Samundri, Gojra, Tandlianwala, Dijkot, Rajana, Kamalia, Mamun Kanjan, Mureedwala, Kanjwani and Khiderwala), plus return pickups into Samundri.',
     directionIntentUr:
-      '466 چوک سمندری دفتر سے ضلع فیصل آباد کی فیکٹریوں اور قریبی لوڈنگ شہروں (سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا) تک براہِ راست ترسیل اور سمندری واپسی لوڈنگ۔',
+      '466 چوک سمندری دفتر سے ضلع فیصل آباد کی فیکٹریوں اور قریبی لوڈنگ شہروں (سمندری، گوجرہ، تاندلیانوالہ، ڈجکوٹ، رجانہ، کمالیہ، ماموں کانجن، مرید والا، کنجوانی اور کھدر والا) تک براہِ راست ترسیل اور سمندری واپسی لوڈنگ۔',
     pickupAreasEn: [
       '466 Chowk & Ashrafabad, Samundri',
       'Samundri Ghalla Mandi & Dijkot Belt',
@@ -53,7 +53,7 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     dropAreasEn: [
       'Jhang Rd & Abdullahpur Yarn Markets',
       'Makkuana Bypass & Chak Jhumra Mills',
-      'Mureed Wala, Rajana & Mamun Kanjan',
+      'Mureedwala, Rajana & Mamun Kanjan',
       'Khiderwala, Gojra & Tandlianwala',
     ],
     dropAreasUr: [
@@ -77,17 +77,17 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     directionLabelEn: 'Nationwide FTL & Return Loads',
     directionLabelUr: 'ملک گیر فل ٹرک لوڈ و بیک ہال',
     directionIntentEn:
-      'Outbound full-vehicle dispatch with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities to destinations across Pakistan, plus dedicated backhaul returns to Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities.',
+      'Outbound full-vehicle dispatch with pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities to destinations across Pakistan, plus dedicated backhaul returns to Samundri, Dijkot, Gojra, Tandlianwala and nearby cities.',
     directionIntentUr:
-      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری، اور پاکستان کے کسی بھی شہر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں کے لیے واپسی لوڈ۔',
+      'سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری، اور پاکستان کے کسی بھی شہر سے سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ اور قریبی شہروں کے لیے واپسی لوڈ۔',
     pickupAreasEn: [
-      'Pickup Cities: Samundri, Faisalabad, Gojra, Tandlianwala & Nearby',
+      'Pickup Cities: Samundri, Dijkot, Gojra, Tandlianwala & Nearby',
       'Faisalabad Industrial Estates',
       'Lahore, Multan & Islamabad Hubs',
       'Karachi Port & Peshawar Terminals',
     ],
     pickupAreasUr: [
-      'لوڈنگ شہر: سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہر',
+      'لوڈنگ شہر: سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ اور قریبی شہر',
       'فیصل آباد انڈسٹریل اسٹیٹس',
       'لاہور، ملتان اور اسلام آباد حبز',
       'کراچی پورٹ اور پشاور ٹرمینلز',
@@ -371,7 +371,7 @@ export const CORRIDOR_ENHANCEMENTS: Record<string, CorridorEnhancement> = {
     directionLabelEn: 'Pickup Cities · Outbound & Return',
     directionLabelUr: 'لوڈنگ شہر · دو طرفہ',
     directionIntentEn:
-      'Fast dispatch between Gojra and Samundri HQ (38 km) for M-4 nationwide freight outbound from Gojra and return loads arriving into Gojra mandis.',
+      'Fast dispatch between Gojra and Samundri HQ (28 km) for M-4 nationwide freight outbound from Gojra and return loads arriving into Gojra mandis.',
     directionIntentUr:
       'گوجرہ اور سمندری دفتر (38 کلومیٹر) کے درمیان تیز ترسیل، M-4 سے ملک گیر روانگی اور گوجرہ منڈیوں کے لیے واپسی لوڈ۔',
     pickupAreasEn: [

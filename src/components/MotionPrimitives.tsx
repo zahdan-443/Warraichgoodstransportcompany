@@ -383,7 +383,7 @@ export const TrustCarousel: React.FC<TrustCarouselProps> = ({ headingAs = 'h3' }
             type="button"
             onClick={isRtl ? goNext : goPrev}
             aria-label={isUrdu ? 'پچھلی سلائیڈ' : 'Previous guarantee'}
-            className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -391,7 +391,7 @@ export const TrustCarousel: React.FC<TrustCarouselProps> = ({ headingAs = 'h3' }
             type="button"
             onClick={isRtl ? goPrev : goNext}
             aria-label={isUrdu ? 'اگلی سلائیڈ' : 'Next guarantee'}
-            className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer active:scale-95"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -445,10 +445,15 @@ export const TrustCarousel: React.FC<TrustCarouselProps> = ({ headingAs = 'h3' }
             aria-selected={activeIndex === idx}
             aria-label={`Slide ${idx + 1}: ${isUrdu ? slide.tagUr : slide.tagEn}`}
             onClick={() => setActiveIndex(idx)}
-            className={`h-2 rounded-full transition-all cursor-pointer ${
-              activeIndex === idx ? 'w-6 bg-amber-500' : 'w-2 bg-slate-300 hover:bg-slate-400'
-            }`}
-          />
+            className="flex min-w-[44px] min-h-[44px] items-center justify-center cursor-pointer"
+          >
+            <span
+              aria-hidden="true"
+              className={`h-2 rounded-full transition-all ${
+                activeIndex === idx ? 'w-6 bg-amber-500' : 'w-2 bg-slate-300'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

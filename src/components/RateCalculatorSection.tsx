@@ -45,6 +45,8 @@ import { trackEvent } from '../utils/analytics';
 import { getAssetUrl } from '../utils/assetPath';
 
 interface BookingFormErrors {
+  intent?: string;
+  vehicle?: string;
   companyName?: string;
   route?: string;
   otherOriginCity?: string;
@@ -112,7 +114,7 @@ interface RateCalculatorSectionProps {
   selectedBackhaul?: boolean;
 }
 
-export const BACKHAUL_DESTINATION_IDS = ['samundri', 'faisalabad', 'gojra', 'tandlianwala'];
+export const BACKHAUL_DESTINATION_IDS = ['samundri', 'dijkot', 'gojra', 'tandlianwala'];
 
 type Intent = 'quote' | 'booking' | 'message';
 
@@ -127,7 +129,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   const isUrdu = language === 'ur';
   const fontClass = isUrdu ? 'font-urdu' : 'font-sans';
 
-  const [intent, setIntent] = useState<Intent>('quote');
+  const [intent, setIntent] = useState<Intent | ''>('');
   const [step, setStep] = useState(0);
   const [isCorporateMode, setIsCorporateMode] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
@@ -136,18 +138,20 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   const [todayDate, setTodayDate] = useState('');
   const [displayDate, setDisplayDate] = useState('');
   const nativeDateRef = useRef<HTMLInputElement>(null);
+  const formTopRef = useRef<HTMLDivElement>(null);
+  const firstStepRef = useRef(true);
   const mountTimeRef = useRef<number>(Date.now());
   const lastCopyTimeRef = useRef<number>(0);
 
   const [formData, setFormData] = useState<BookingFormData>({
-    originCityId: 'samundri',
-    destinationCityId: 'lahore',
+    originCityId: '',
+    destinationCityId: '',
     otherOriginCity: '',
     otherDestinationCity: '',
     pickupAddress: '',
     dropAddress: '',
-    vehicleType: 'mazda-16ft',
-    goodsTypeId: GOODS_TYPES[0].id,
+    vehicleType: '',
+    goodsTypeId: '',
     weight: '',
     goodsDimensions: '',
     shiftingFloorAccess: '',
@@ -165,13 +169,9 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   });
 
   useEffect(() => {
-    const today = getTodayIsoDate();
-    setTodayDate(today);
-    setFormData((prev) => {
-      const nextIso = prev.loadingDate || today;
-      setDisplayDate(formatDateDdMmYyyy(nextIso));
-      return prev.loadingDate ? prev : { ...prev, loadingDate: today };
-    });
+    // Only record today for validation; never silently pre-fill the
+    // loading date — the customer must choose it.
+    setTodayDate(getTodayIsoDate());
   }, []);
 
   // Preselection is ID-based, so switching language never blanks a select.
@@ -204,7 +204,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
       setFormData((p) => ({
         ...p,
         isBackhaul: true,
-        // Backhaul direction: destination must be Samundri / Faisalabad /
+        // Backhaul direction: destination must be Samundri / Dijkot /
         // Gojra / Tandlianwala (or nearby, chosen as Other city).
         destinationCityId: BACKHAUL_DESTINATION_IDS.includes(p.destinationCityId)
           ? p.destinationCityId
@@ -230,7 +230,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
       };
       // Ticking backhaul fixes the direction: if the destination is not a
       // backhaul destination, point it at Samundri (user can change it to
-      // Faisalabad/Gojra/Tandlianwala/Other nearby city afterwards).
+      // Dijkot/Gojra/Tandlianwala/Other nearby city afterwards).
       if (
         name === 'isBackhaul' &&
         (target as HTMLInputElement).checked &&
@@ -316,18 +316,37 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
     }
   };
 
-  const currentVehicle =
-    FLEET_DATA.find((v) => v.id === formData.vehicleType) || FLEET_DATA[0];
-  const vehicleName = isUrdu ? currentVehicle.nameUrdu : currentVehicle.nameEnglish;
-  const vehicleSize = isUrdu ? currentVehicle.sizeBadgeUr : currentVehicle.sizeBadgeEn;
-  const originLabel = cityLabelById(formData.originCityId, isUrdu, formData.otherOriginCity);
-  const destinationLabel = cityLabelById(
-    formData.destinationCityId,
-    isUrdu,
-    formData.otherDestinationCity
-  );
-  const goodsEntry = GOODS_TYPES.find((g) => g.id === formData.goodsTypeId) || GOODS_TYPES[0];
-  const goodsLabel = isUrdu ? goodsEntry.urdu : goodsEntry.en;
+  const currentVehicle = FLEET_DATA.find((v) => v.id === formData.vehicleType);
+  const vehicleName = currentVehicle
+    ? isUrdu
+      ? currentVehicle.nameUrdu
+      : currentVehicle.nameEnglish
+    : isUrdu
+      ? 'گاڑی منتخب کریں'
+      : 'Select vehicle';
+  const vehicleSize = currentVehicle
+    ? isUrdu
+      ? currentVehicle.sizeBadgeUr
+      : currentVehicle.sizeBadgeEn
+    : '';
+  const originLabel = formData.originCityId
+    ? cityLabelById(formData.originCityId, isUrdu, formData.otherOriginCity)
+    : isUrdu
+      ? 'روانگی شہر منتخب کریں'
+      : 'Select from city';
+  const destinationLabel = formData.destinationCityId
+    ? cityLabelById(formData.destinationCityId, isUrdu, formData.otherDestinationCity)
+    : isUrdu
+      ? 'منزل شہر منتخب کریں'
+      : 'Select to city';
+  const goodsEntry = GOODS_TYPES.find((g) => g.id === formData.goodsTypeId);
+  const goodsLabel = goodsEntry
+    ? isUrdu
+      ? goodsEntry.urdu
+      : goodsEntry.en
+    : isUrdu
+      ? 'سامان منتخب کریں'
+      : 'Select cargo';
   const preferredTimeLabel =
     formData.preferredTime === 'morning'
       ? isUrdu
@@ -368,6 +387,15 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
     }
     return base;
   }, [intent, isUrdu]);
+
+  useEffect(() => {
+    if (firstStepRef.current) {
+      firstStepRef.current = false;
+      return;
+    }
+    formTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    formTopRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
   const progress = Math.round(((step + 1) / steps.length) * 100);
   const stepKey = steps[step]?.key;
@@ -436,7 +464,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
   const quickRoutes = [
     { originId: 'samundri', destinationId: 'lahore', label: isUrdu ? 'سمندری ← لاہور' : 'Samundri → Lahore' },
     { originId: 'samundri', destinationId: 'karachi', label: isUrdu ? 'سمندری ← کراچی' : 'Samundri → Karachi' },
-    { originId: 'faisalabad', destinationId: 'lahore', label: isUrdu ? 'فیصل آباد ← لاہور' : 'Faisalabad → Lahore' },
+    { originId: 'gojra', destinationId: 'lahore', label: isUrdu ? 'گوجرہ ← لاہور' : 'Gojra → Lahore' },
     { originId: 'islamabad', destinationId: 'samundri', label: isUrdu ? 'اسلام آباد ← سمندری' : 'Islamabad → Samundri', backhaul: true },
   ];
 
@@ -451,7 +479,18 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
       return false;
     }
 
+    if (stepKey === 'intent' && !intent) {
+      errors.intent = isUrdu
+        ? 'براہِ کرم ایک آپشن منتخب کریں۔'
+        : 'Please choose one option to continue.';
+    }
+
     if (stepKey === 'route' && intent !== 'message') {
+      if (!formData.originCityId || !formData.destinationCityId) {
+        errors.route = isUrdu
+          ? 'روانگی اور منزل دونوں شہر منتخب کریں۔'
+          : 'Please select both From and To cities.';
+      }
       const sameCity =
         formData.originCityId === formData.destinationCityId &&
         (formData.originCityId !== OTHER_CITY_ID ||
@@ -489,6 +528,11 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
     }
 
     if (stepKey === 'load' && intent !== 'message') {
+      if (!isValidVehicleId(formData.vehicleType)) {
+        errors.vehicle = isUrdu
+          ? 'براہِ کرم گاڑی منتخب کریں۔'
+          : 'Please select a vehicle.';
+      }
       if (!isValidGoodsTypeId(formData.goodsTypeId)) {
         errors.goodsType = isUrdu
           ? 'سامان کی قسم منتخب کریں۔'
@@ -601,7 +645,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
 
       {/* Main 5-Step Card */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 -mt-2 pb-12 sm:pb-16">
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
+        <div ref={formTopRef} tabIndex={-1} className="rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden scroll-mt-24 outline-none">
           {/* Progress Bar + Strictly Disabled Future Steps */}
           <div className="border-b border-slate-200 bg-slate-50 px-4 sm:px-6 py-4">
             <div className="flex items-center justify-between gap-4 mb-3">
@@ -646,7 +690,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                     }}
                     aria-current={active ? 'step' : undefined}
                     aria-disabled={isFuture}
-                    className={`flex items-center gap-1.5 min-w-0 min-h-[36px] text-start transition-opacity ${
+                    className={`flex items-center gap-1.5 min-w-0 min-h-[44px] text-start transition-opacity ${
                       done
                         ? 'cursor-pointer hover:opacity-80'
                         : isFuture
@@ -788,8 +832,13 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                       })}
                     </div>
 
+                    {formErrors.intent && (
+                      <p role="alert" className="text-xs text-red-700 font-semibold">
+                        {formErrors.intent}
+                      </p>
+                    )}
                     {/* Backhaul / Return Load Toggle */}
-                    {intent !== 'message' && (
+                    {intent !== '' && intent !== 'message' && (
                       <label className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 cursor-pointer hover:border-amber-400 transition-colors">
                         <input
                           type="checkbox"
@@ -802,13 +851,13 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                           <span className={`inline-flex items-center gap-1.5 text-sm font-bold text-slate-900 ${fontClass}`}>
                             <RotateCcw className="w-4 h-4 text-amber-700" />
                             {isUrdu
-                              ? 'یہ واپسی لوڈ (Backhaul) ہے — پاکستان کے کسی شہر سے سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ یا قریبی شہر کی طرف'
-                              : 'This is a Backhaul / Return Load (anywhere in Pakistan to Samundri, Faisalabad, Gojra, Tandlianwala or nearby)'}
+                              ? 'یہ واپسی لوڈ (Backhaul) ہے — پاکستان کے کسی شہر سے سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ یا قریبی شہر کی طرف'
+                              : 'This is a Backhaul / Return Load (anywhere in Pakistan to Samundri, Dijkot, Gojra, Tandlianwala or nearby)'}
                           </span>
                           <span className={`block text-xs text-slate-600 mt-0.5 ${fontClass}`}>
                             {isUrdu
                               ? 'واپسی گاڑی کی دستیابی اور کرایہ لوڈ تفصیلات کے بعد کنفرم کیا جاتا ہے۔'
-                              : 'Tick this if you are shipping return cargo toward Samundri, Faisalabad, Gojra, Tandlianwala or a nearby city. The rate is confirmed after load details.'}
+                              : 'Tick this if you are shipping return cargo toward Samundri, Dijkot, Gojra, Tandlianwala or a nearby city. The rate is confirmed after load details.'}
                           </span>
                         </div>
                       </label>
@@ -849,7 +898,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                             }));
                             setFormErrors((p) => ({ ...p, route: undefined }));
                           }}
-                          className={`min-h-[38px] text-xs bg-white hover:bg-amber-50 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-amber-300 font-semibold cursor-pointer ${fontClass}`}
+                          className={`min-h-[44px] text-xs bg-white hover:bg-amber-50 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-amber-300 font-semibold cursor-pointer ${fontClass}`}
                         >
                           {r.label}
                         </button>
@@ -876,6 +925,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                             formErrors.route ? 'border-red-500' : 'border-slate-300'
                           }`}
                         >
+                          <option value="">{isUrdu ? 'روانگی کا شہر منتخب کریں' : 'Select From City'}</option>
                           {PAKISTAN_CITIES.map((city) => (
                             <option key={city.id} value={city.id}>
                               {isUrdu ? city.urdu : city.en}
@@ -912,6 +962,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                             formErrors.route ? 'border-red-500' : 'border-slate-300'
                           }`}
                         >
+                          <option value="">{isUrdu ? 'منزل کا شہر منتخب کریں' : 'Select To City'}</option>
                           {PAKISTAN_CITIES.map((city) => (
                             <option key={city.id} value={city.id}>
                               {isUrdu ? city.urdu : city.en}
@@ -1115,6 +1166,11 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                       </div>
                     </div>
 
+                    {formErrors.vehicle && (
+                      <p role="alert" className="text-xs text-red-700 font-semibold">
+                        {formErrors.vehicle}
+                      </p>
+                    )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label
@@ -1134,6 +1190,7 @@ export const RateCalculatorSection: React.FC<RateCalculatorSectionProps> = ({
                           onChange={handleChange}
                           className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-3 text-slate-900 text-sm min-h-[48px]"
                         >
+                          <option value="">{isUrdu ? 'سامان کی قسم منتخب کریں' : 'Select Cargo Type'}</option>
                           {GOODS_TYPES.map((g) => (
                             <option key={g.id} value={g.id}>
                               {isUrdu ? g.urdu : g.en}

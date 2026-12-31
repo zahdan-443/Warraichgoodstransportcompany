@@ -23,6 +23,7 @@ import { CorridorSeoPage } from '../src/pages/CorridorSeoPage';
 import { PrivacyPolicyPage } from '../src/pages/PrivacyPolicyPage';
 import { TermsPage } from '../src/pages/TermsPage';
 import { RoadConditionsPage } from '../src/pages/RoadConditionsPage';
+import { ContactPage } from '../src/pages/ContactPage';
 
 const SSR_PAGES: SsrPagesMap = {
   '/fleet': FleetPage,
@@ -35,6 +36,7 @@ const SSR_PAGES: SsrPagesMap = {
   '/privacy-policy': PrivacyPolicyPage,
   '/terms': TermsPage,
   '/motorway-road-conditions-pakistan': RoadConditionsPage,
+  '/contact': ContactPage,
   corridor: CorridorSeoPage,
 };
 
@@ -94,11 +96,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'index.html',
     title: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     description:
-      'Goods transport with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
+      'Goods transport with pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     canonicalUrl: `${BASE_SITE_URL}/`,
     ogTitle: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
     ogDescription:
-      'Goods transport with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
+      'Goods transport with pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 1120,
@@ -137,11 +139,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'services/index.html',
     title: 'Goods Transport & Shifting Services | Warraich Goods',
     description:
-      'Dedicated truck transport, home shifting, and office moving services from Samundri & Faisalabad to all cities in Pakistan. NTN 7779394-1.',
+      'Dedicated truck transport, home shifting, and office moving services from Samundri and nearby pickup cities to all cities in Pakistan. NTN 7779394-1.',
     canonicalUrl: `${BASE_SITE_URL}/services/`,
     ogTitle: 'Goods Transport & Shifting Services | Warraich Goods',
     ogDescription:
-      'Dedicated truck transport, home shifting, and office moving services from Samundri & Faisalabad to all cities in Pakistan. NTN 7779394-1.',
+      'Dedicated truck transport, home shifting, and office moving services from Samundri and nearby pickup cities to all cities in Pakistan. NTN 7779394-1.',
     ogImage: `${BASE_SITE_URL}/images/corporate-factory-dispatch.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 720,
@@ -179,11 +181,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'service-areas/index.html',
     title: 'Service Areas Across Pakistan | Warraich Goods',
     description:
-      'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
+      'Pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
     canonicalUrl: `${BASE_SITE_URL}/service-areas/`,
     ogTitle: 'Service Areas Across Pakistan | Warraich Goods',
     ogDescription:
-      'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
+      'Pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 1120,
@@ -200,11 +202,11 @@ const CORE_ROUTES: RouteConfig[] = [
     outputFile: 'faq/index.html',
     title: 'Truck Transport Cost & FAQs | Warraich Goods',
     description:
-      'Answers to what is the cost of transporting goods by truck in Pakistan, Faisalabad & Gojra dispatch, bilty receipts, and FTL rules.',
+      'Answers to what is the cost of transporting goods by truck in Pakistan, Samundri & Gojra dispatch, bilty receipts, and FTL rules.',
     canonicalUrl: `${BASE_SITE_URL}/faq/`,
     ogTitle: 'Truck Transport Cost & FAQs | Warraich Goods',
     ogDescription:
-      'Answers to what is the cost of transporting goods by truck in Pakistan, Faisalabad & Gojra dispatch, bilty receipts, and FTL rules.',
+      'Answers to what is the cost of transporting goods by truck in Pakistan, Samundri & Gojra dispatch, bilty receipts, and FTL rules.',
     ogImage: `${BASE_SITE_URL}/images/safety-waterproof-tarpaulin.webp`,
     ogImageType: 'image/webp',
     ogImageWidth: 720,
@@ -300,6 +302,27 @@ const CORE_ROUTES: RouteConfig[] = [
       { name: 'Terms & Conditions', item: `${BASE_SITE_URL}/terms/` },
     ],
     expectedText: 'Commercial Freight Terms & Conditions',
+  },
+  {
+    path: '/contact',
+    outputFile: 'contact/index.html',
+    title: 'Contact Us | Warraich Goods Transport Samundri',
+    description:
+      'Contact Warraich Goods Transport Company in Samundri: call, WhatsApp, email, office address and hours for dedicated full-truck booking across Pakistan.',
+    canonicalUrl: `${BASE_SITE_URL}/contact/`,
+    ogTitle: 'Contact Us | Warraich Goods Transport Samundri',
+    ogDescription:
+      'Contact Warraich Goods Transport Company in Samundri: call, WhatsApp, email, office address and hours for dedicated full-truck booking across Pakistan.',
+    ogImage: `${BASE_SITE_URL}/images/logo.png`,
+    ogImageType: 'image/png',
+    ogImageWidth: 503,
+    ogImageHeight: 496,
+    ogImageAlt: 'Contact Warraich Goods Transport Company',
+    breadcrumbList: [
+      { name: 'Home', item: `${BASE_SITE_URL}/` },
+      { name: 'Contact', item: `${BASE_SITE_URL}/contact/` },
+    ],
+    expectedText: 'Contact Warraich Goods',
   },
   {
     path: '/motorway-road-conditions-pakistan',
@@ -651,19 +674,27 @@ async function prerender() {
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <style>
-      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
+      body { margin: 0; padding-bottom: 76px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
       .card { max-width: 560px; width: 100%; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); }
       .badge { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #b45309; background: #fef3c7; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
       h1 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; color: #0f172a; }
       p { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #475569; }
       .links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-      a.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
+      a.btn { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; }
       a.primary { background: #0f172a; color: #ffffff; }
       a.secondary { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
       .contact { font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 16px; }
+      header.top { position: fixed; top: 0; left: 0; right: 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 20px; font-weight: 800; }
+      header.top a { color: #0f172a; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+      nav.stickybar { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 8px; background: #ffffff; border-top: 1px solid #e2e8f0; }
+      nav.stickybar a { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; font-weight: 800; font-size: 13px; text-decoration: none; }
+      nav.stickybar a.call { background: #0f172a; color: #ffffff; }
+      nav.stickybar a.wa { background: #25d366; color: #0f172a; }
+      nav.stickybar a.quote { background: #f59e0b; color: #0f172a; }
     </style>
   </head>
   <body>
+    <header class="top"><a href="${BASE_SITE_URL}/">Warraich Goods Transport Company</a></header>
     <main class="card">
       <div class="badge">404 — Page Not Found</div>
       <h1>This page could not be found</h1>
@@ -674,11 +705,17 @@ async function prerender() {
         <a class="btn secondary" href="${BASE_SITE_URL}/booking/">Rates &amp; Booking</a>
         <a class="btn secondary" href="${BASE_SITE_URL}/service-areas/">Service Areas</a>
         <a class="btn secondary" href="${BASE_SITE_URL}/faq/">FAQs</a>
+        <a class="btn secondary" href="${BASE_SITE_URL}/contact/">Contact</a>
       </nav>
       <div class="contact">
         Warraich Goods Transport Company · Okara - Faisalabad Rd, near 466 Chowk, Ashrafabad, Samundri 37300 · Office: Mon–Sun 9:00 AM – 6:00 PM · 0300-5370443
       </div>
     </main>
+    <nav class="stickybar" aria-label="Quick actions">
+      <a class="call" href="tel:+923005370443">Call</a>
+      <a class="wa" href="https://wa.me/923005370443" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="quote" href="${BASE_SITE_URL}/booking/">Get Quote</a>
+    </nav>
   </body>
 </html>
 `;
@@ -757,6 +794,39 @@ async function prerender() {
       console.log(`   - Synced ${file} to dist/`);
     }
   }
+
+  // Legacy URL redirect stubs (GitHub Pages has no server redirects).
+  // Old dedicated-page/sitemap URLs found 404ing in the 2026-12-31 mobile
+  // audit point at the closest live route; noindex + canonical to target.
+  const LEGACY_REDIRECTS: Record<string, string> = {
+    'samundri-truck-rental': '/fleet/',
+    'house-shifting-faisalabad-samundri': '/services/',
+    'goods-transport-faisalabad-lahore': '/lahore-to-samundri/',
+    'goods-transport-faisalabad-karachi': '/karachi-to-samundri/',
+    'goods-transport-samundri-lahore': '/lahore-to-samundri/',
+    'goods-transport-samundri-multan': '/multan-to-samundri/',
+    'goods-transport-samundri-karachi': '/karachi-to-samundri/',
+    faqs: '/faq/',
+    'services/house-shifting': '/services/',
+    'goods-transport-samundri': '/service-areas/',
+  };
+  for (const [legacyPath, targetPath] of Object.entries(LEGACY_REDIRECTS)) {
+    const targetUrl = `${BASE_SITE_URL}${targetPath}`;
+    const redirectHtml = `<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="${targetUrl}" />
+<meta http-equiv="refresh" content="0; url=${targetUrl}" />
+<title>Redirecting | Warraich Goods</title></head>
+<body><p>This page has moved. <a href="${targetUrl}">Continue to ${targetUrl}</a></p>
+<script>window.location.replace(${JSON.stringify(targetUrl)});</script>
+</body></html>
+`;
+    const outPath = path.join(distDir, legacyPath, 'index.html');
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, redirectHtml, 'utf-8');
+  }
+  console.log(`   - Created ${Object.keys(LEGACY_REDIRECTS).length} legacy redirect stubs`);
 
   // Generate sitemaps from ALL_SEO_ENTRIES (single source: every indexable
   // route incl. /verify/, /privacy-policy/, /terms/). IndexNow reads the

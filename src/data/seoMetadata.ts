@@ -33,11 +33,11 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
   {
     path: '/',
     titleEn: 'Warraich Goods | Goods Transport in Samundri & Pakistan',
-    titleUr: 'وڑائچ گڈز ٹرانسپورٹ کمپنی | سمندری و فیصل آباد',
+    titleUr: 'وڑائچ گڈز ٹرانسپورٹ کمپنی | سمندری و قریبی شہر',
     descriptionEn:
-      'Goods transport with pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
+      'Goods transport with pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities. Shahzor, JAC, Mazda, Bedford & Sample trucks across Pakistan. Call 0300-5370443.',
     descriptionUr:
-      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے پورے پاکستان کے لیے محفوظ مال برداری۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
+      'سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے پورے پاکستان کے لیے محفوظ مال برداری۔ شہزور، مزدا، سیمپل اور بیڈفورڈ ٹرک بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/`,
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
@@ -65,9 +65,9 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'Goods Transport & Shifting Services | Warraich Goods',
     titleUr: 'گڈز ٹرانسپورٹ اور گھریلو شفٹنگ سروسز | وڑائچ گڈز',
     descriptionEn:
-      'Dedicated truck transport, home shifting, and office moving services from Samundri & Faisalabad to all cities in Pakistan. NTN 7779394-1.',
+      'Dedicated truck transport, home shifting, and office moving services from Samundri and nearby pickup cities to all cities in Pakistan. NTN 7779394-1.',
     descriptionUr:
-      'وڑائچ گڈز کی جانب سے سمندری و فیصل آباد سے ملک بھر میں فل ٹرک لوڈ مال برداری، گھریلو و دفتری شفٹنگ اور کارپوریٹ انوائسنگ (NTN 7779394-1)۔',
+      'وڑائچ گڈز کی جانب سے سمندری اور قریبی لوڈنگ شہروں سے ملک بھر میں فل ٹرک لوڈ مال برداری، گھریلو و دفتری شفٹنگ اور کارپوریٹ انوائسنگ (NTN 7779394-1)۔',
     canonicalUrl: `${BASE_SITE_URL}/services/`,
     ogImage: `${BASE_SITE_URL}/images/corporate-factory-dispatch.webp`,
     ogImageType: 'image/webp',
@@ -82,7 +82,7 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     descriptionEn:
       'Get a WhatsApp quote for Shahzor, JAC, Mazda, Bedford or Sample trucks. Home shifting, commercial cargo & return loads to Samundri. Call 0300-5370443.',
     descriptionUr:
-      'پاکستان میں گڈز ٹرانسپورٹ کا کرایہ معلوم کرنے کے اصول سمجھیں اور سمندری و فیصل آباد سے مکمل گاڑی بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
+      'پاکستان میں گڈز ٹرانسپورٹ کا کرایہ معلوم کرنے کے اصول سمجھیں اور سمندری اور قریبی لوڈنگ شہروں سے مکمل گاڑی بکنگ کے لیے 0300-5370443 پر رابطہ کریں۔',
     canonicalUrl: `${BASE_SITE_URL}/booking/`,
     ogImage: `${BASE_SITE_URL}/images/workflow-motorway-corridor.webp`,
     ogImageType: 'image/webp',
@@ -95,9 +95,9 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'Service Areas Across Pakistan | Warraich Goods',
     titleUr: 'پاکستان بھر میں ٹرانسپورٹ سروس کے علاقے | وڑائچ گڈز',
     descriptionEn:
-      'Pickup from Samundri, Faisalabad, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
+      'Pickup from Samundri, Dijkot, Gojra, Tandlianwala and nearby cities, dedicated FTL delivery across Pakistan, and return backhaul loads.',
     descriptionUr:
-      'سمندری، فیصل آباد، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری اور واپسی لوڈ (بیک ہال) کی سہولت۔',
+      'سمندری، ڈجکوٹ، گوجرہ، تاندلیانوالہ اور قریبی شہروں سے لوڈنگ، پورے پاکستان میں ڈلیوری اور واپسی لوڈ (بیک ہال) کی سہولت۔',
     canonicalUrl: `${BASE_SITE_URL}/service-areas/`,
     ogImage: `${BASE_SITE_URL}/images/hero-highway-background.webp`,
     ogImageType: 'image/webp',
@@ -110,9 +110,9 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     titleEn: 'Truck Transport Cost & FAQs | Warraich Goods',
     titleUr: 'ٹرک کرایہ اور بلٹی سوالات | وڑائچ گڈز',
     descriptionEn:
-      'Answers to what is the cost of transporting goods by truck in Pakistan, Faisalabad & Gojra dispatch, bilty receipts, and FTL rules.',
+      'Answers to what is the cost of transporting goods by truck in Pakistan, Samundri & Gojra dispatch, bilty receipts, and FTL rules.',
     descriptionUr:
-      'پاکستان میں ٹرک مال برداری کا کرایہ، فیصل آباد و گوجرہ ڈسپیچ، واپسی لوڈ (بیک ہال)، ترپال اور بلٹی رسید سے متعلق عام سوالات کے جوابات۔',
+      'پاکستان میں ٹرک مال برداری کا کرایہ، سمندری و گوجرہ ڈسپیچ، واپسی لوڈ (بیک ہال)، ترپال اور بلٹی رسید سے متعلق عام سوالات کے جوابات۔',
     canonicalUrl: `${BASE_SITE_URL}/faq/`,
     ogImage: `${BASE_SITE_URL}/images/safety-waterproof-tarpaulin.webp`,
     ogImageType: 'image/webp',
@@ -179,6 +179,21 @@ const CORE_SEO_ENTRIES: RouteSeoEntry[] = [
     ogImageWidth: 503,
     ogImageHeight: 496,
     ogImageAlt: 'Warraich Goods Transport Company Terms & Conditions',
+  },
+  {
+    path: '/contact',
+    titleEn: 'Contact Us | Warraich Goods Transport Samundri',
+    titleUr: 'رابطہ کریں | وڑائچ گڈز ٹرانسپورٹ سمندری',
+    descriptionEn:
+      'Contact Warraich Goods Transport Company in Samundri: call, WhatsApp, email, office address and hours for dedicated full-truck booking across Pakistan.',
+    descriptionUr:
+      'وڑائچ گڈز ٹرانسپورٹ کمپنی سمندری سے رابطہ کریں: کال، واٹس ایپ، ای میل، دفتر کا پتہ اور اوقات۔',
+    canonicalUrl: `${BASE_SITE_URL}/contact/`,
+    ogImage: `${BASE_SITE_URL}/images/logo.png`,
+    ogImageType: 'image/png',
+    ogImageWidth: 503,
+    ogImageHeight: 496,
+    ogImageAlt: 'Contact Warraich Goods Transport Company',
   },
   {
     path: '/motorway-road-conditions-pakistan',
